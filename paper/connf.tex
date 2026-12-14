@@ -96,8 +96,8 @@ relevant model.
 \label{sec:sequence}
 
 Countable Henkin completeness supplies a countable model of $\ZF$ from
-$\Con(\ZF)$. Its empty-seed constructible hierarchy is a countable
-model of $\ZFC$. The $\ZF$ argument for the hierarchy in
+$\Con(\ZF)$ \cite[Ch.~3]{marker}. Its empty-seed constructible hierarchy
+is a countable model of $\ZFC$. The $\ZF$ argument for the hierarchy in
 Section~\ref{sec:support} applies to the empty seed and uses only $\ZF$
 in the ambient model. To obtain Choice, define set satisfaction for its own
 finite instruction programs. The empty-seed inner model computes the same
@@ -125,12 +125,15 @@ type as $s$.
 
 \begin{proof}
 Begin with a countable model of $\ZFC$ and a free ultrafilter on its
-$\omega$. Use the tree forcing of finite increasing sequences, with
-subtrees stronger and an ultrafilter-large set of immediate successors
-at each splitting node. The union of generic stems gives a total,
+$\omega$. Use the constant-ultrafilter case of ultralaver forcing
+\cite[\S1.A]{tree}, with trees of finite increasing sequences, subtrees
+stronger, and an ultrafilter-large set of immediate successors at each
+node at or above the stem. The union of generic stems gives a total,
 strictly increasing branch $r$.
 
-Pure decision keeps the stem fixed \cite{tree}. To see the role of
+Pure decision keeps the stem fixed by Blass's theorem
+\cite[Theorem~9]{blass}, in the ultralaver formulation of Goldstern
+et~al.\ \cite[Lemma~1.10]{tree}. To see the role of
 the ultrafilter, mark a node if some subtree with that node as stem
 decides the formula. If a large set of successors is marked, a large
 subset gives the same decision. Joining the witnessing trees then gives
@@ -161,9 +164,9 @@ Introduce names for $s$ and $s^{-}$ and require $\ZFC$, the sequence
 and tail conditions, and the equivalence of each unary pure formula
 on the two named objects. The preceding construction gives finite
 satisfiability. Compactness and downward L\"owenheim--Skolem give the
-countable $W$ with full type agreement. The formalization implements
-the compactness step by an ultraproduct and a countable elementary
-substructure.
+countable $W$ with full type agreement \cite[Ch.~3]{marker}.
+The formalization implements the compactness step by an ultraproduct
+and a countable elementary substructure.
 \end{proof}
 
 \section{A uniformly defined colored graph}
@@ -230,7 +233,8 @@ of length below $\kappa$ and successively decide each membership
 test. At limits and at the end take the union of the conditions.
 Regularity of $\kappa$ keeps each union a condition. This gives,
 densely, a condition forcing that the named subset equals an old
-subset of $D$.
+subset of $D$. This is the usual preservation argument by closure
+\cite[Ch.~15]{jech}.
 
 Externally, countability of $W$ lets us choose $K$ by descending
 through its dense sets. For a possibly ill-founded $W$, the
@@ -238,8 +242,10 @@ extension uses ground names modulo equality forced by a condition
 in $K$, and membership is defined by the corresponding atomic
 forcing relation. The name recursions are ground recursions. The
 truth lemma for the quotient is applied externally to each standard
-formula. In particular $Q$ satisfies $\ZFC$ and has no new subsets
-of $D$.
+formula. See Jech for the forcing theorem \cite[Ch.~14]{jech} and
+Hamkins and Seabold for the Boolean-valued form of the name quotient
+and its truth lemma \cite[\S2, Lemma~10]{hamkinsseabold}.
+In particular $Q$ satisfies $\ZFC$ and has no new subsets of $D$.
 
 For $x\in I$ and $i<\kappa$ let $r_{x,i}$ be the row of the generic
 bit function at $(x,i)$. Two distinct rows can be given different
@@ -249,7 +255,8 @@ and colors in the graph code $A$. The copying map is a set in $Q$.
 
 Let $N=L^Q(A)$, starting from $\TC(\{A\})$, taking set-definable
 subsets at successors, and taking unions at limits. The standard
-reflection argument applies inside $Q$ with this seed \cite{jech}.
+reflection argument applies inside $Q$ with this seed
+\cite[Ch.~13, p.~193]{jech}.
 For a fixed finite set of formulas closed under subformulas,
 bound the stages of witnesses for the existential subformulas on
 each stage under consideration. Such bounds exist by Replacement
@@ -332,8 +339,9 @@ $\sigma_x$ fixes the protected indices. The two conditions can
 overlap only on protected rows, where they assign the same bits.
 The action on hereditary names sends the name of $A_x$ to that of
 $A_{gx}$, fixes the graph name, and fixes all the named parameters
-of the definition. It carries the forced readout for $\bar x$ to the
-readout for $g\bar x$. The union of $p$ and its translate compares
+of the definition. The forcing symmetry lemma
+\cite[Lemma~2.4]{karagila} carries the forced readout for $\bar x$ to
+the readout for $g\bar x$. The union of $p$ and its translate compares
 the two readouts at the latter tuple. Since $Y$ is old, this gives
 $\bar x\in Y$ if and only if $g\bar x\in Y$.
 
@@ -389,25 +397,26 @@ decodes exactly $Z$. Thus the decoder is onto the internal power set.
 Taking direct images along $f$ and inverse images along $d$ gives
 injections both ways between $\Pow^N(X_t)$ and
 $\Pow^N(\Pow^N(X_u))$. Internal Cantor--Bernstein gives their
-equinumerosity. If $c_u=\Sc^N(\Pow^N(X_u))$, this says
+equinumerosity \cite[Ch.~3]{jech}. If $c_u=\Sc^N(\Pow^N(X_u))$, this says
 \[
 c_{u^{-}}=2^{c_u}\quad\text{in }N.
 \]
-This is the cardinal assignment along the tail arrows. \cite{holmes}
+This is the cardinal assignment along the tail arrows \cite[\S5]{holmes}.
 
 For each standard membership formula $\varphi(v,w)$, the assertion
 that the top condition forces $L(\dot A)\models\varphi(\check u,\dot A)$
 is expressed by a parameter-free ground formula in $u$. To form it,
 use the class-membership formula for the hierarchy to relativize
 $\varphi$ in the extension, then apply definability of the forcing
-relation to that fixed formula. The graph, the poset built from its
-rank reservoir, and the canonical graph name are uniformly defined
-in the ground model. Quantifying over these uniquely specified data
-leaves $u$ as the only free variable. The top condition decides the
+relation to that fixed formula \cite[Ch.~14]{jech}. The graph, the
+poset built from its rank reservoir, and the canonical graph name
+are uniformly defined in the ground model. Quantifying over these
+uniquely specified data leaves $u$ as the only free variable. The top condition decides the
 assertion. A row-label
 permutation can make any given pair of conditions compatible while
 fixing the named graph and every checked parameter. Two opposite
-decisions would contradict forcing symmetry. Lemma~\ref{lem:tail}
+decisions would contradict forcing symmetry \cite[Lemma~2.4]{karagila}.
+Lemma~\ref{lem:tail}
 therefore transfers the type agreement to $(s,A)$ and $(s^{-},A)$
 in $N$. In detail,
 \[
@@ -423,10 +432,10 @@ Extend the partial elementary map $(s,A)\mapsto(s^{-},A)$ to a single
 automorphism $j$ of a countable elementary extension $M$ of $N$.
 At a domain step realize the transported type in a countable
 elementary extension, using finite satisfiability over the elementary
-diagram. Alternate with range steps for the inverse map and take the
-elementary union. The tuple domains are uniformly defined from their
-indices and $A$, so $j$ carries the image of $X_s$ to the image of
-$X_{s^{-}}$. Elementarity preserves the internal power-set relations,
+diagram \cite[Ch.~3]{marker}. Alternate with range steps for the
+inverse map and take the elementary union. The tuple domains are
+uniformly defined from their indices and $A$, so $j$ carries the image
+of $X_s$ to the image of $X_{s^{-}}$. Elementarity preserves the internal power-set relations,
 the two maps, and their cardinal comparison. The unique Scott cardinal
 defined from $\Pow(X_s)$ is carried to the one defined from
 $\Pow(X_{s^{-}})$. The displayed cardinal calculation now gives the
@@ -585,7 +594,8 @@ already supplies that data. Thus
  \Con(\ZF)\ \Longrightarrow\ \Con(T_{\mathrm B})\
  \Longrightarrow\ \Con(\NF),
 \]
-which proves Theorem~\ref{thm:nf}.
+which proves Theorem~\ref{thm:nf}. Specker's theorem that $\NF$ refutes
+the Axiom of Choice applies to the resulting model \cite{speckerchoice}.
 
 \section{Further consequences of the shift}
 
@@ -741,6 +751,7 @@ consistency. The extended probes state the $\NF$ schema independently,
 check the collapse inside the supplied ambient model, and verify
 the final nonderivability statement for that reference theory.
 
+\clearpage
 \begin{thebibliography}{99}
 \setlength{\itemsep}{.3em}
 \bibitem{original}
@@ -750,21 +761,48 @@ Consistency of ZF}. \href{https://github.com/zaljohar/HANSON-PROOF/blob/51eb7bde
 Z. Al-Johar, MathOverflow question 516329, with comments by R. Holmes
 and J. D. Hamkins.
 \href{https://mathoverflow.net/q/516329}{MathOverflow discussion.}
+\bibitem{marker}
+D. Marker, \emph{Model Theory: An Introduction}, Graduate Texts in
+Mathematics 217, Springer, 2002.
+\href{https://doi.org/10.1007/0-387-22734-2_3}{Chapter 3, ``Basic Techniques.''}
+\bibitem{jech}
+T. Jech, \emph{Set Theory}, third millennium edition, revised and
+expanded, Springer, 2003. Chapter 3, ``Cardinal Numbers,'' and Chapters
+\href{https://doi.org/10.1007/3-540-44761-X_13}{13, ``Constructible Sets,''}
+\href{https://doi.org/10.1007/3-540-44761-X_14}{14, ``Forcing,''} and
+\href{https://doi.org/10.1007/3-540-44761-X_15}{15, ``Applications of Forcing.''}
 \bibitem{tree}
 M. Goldstern, J. Kellner, S. Shelah, and W. Wohofsky,
-\emph{Borel conjecture and dual Borel conjecture}, Lemma 1.10.
+\emph{Borel Conjecture and Dual Borel Conjecture}, Trans. Amer. Math. Soc.
+\textbf{366} (2014), no.~1, 245--307.
+\href{https://doi.org/10.1090/S0002-9947-2013-05783-2}{DOI}.
+\bibitem{blass}
+A. Blass, \emph{Selective ultrafilters and homogeneity}, Ann. Pure Appl. Logic
+\textbf{38} (1988), no.~3, 215--255.
+\href{https://doi.org/10.1016/0168-0072(88)90027-9}{DOI}.
+\bibitem{hamkinsseabold}
+J. D. Hamkins and D. E. Seabold, \emph{Well-founded Boolean ultrapowers as
+large cardinal embeddings}, 2012.
+\href{https://arxiv.org/abs/1206.6075}{arXiv:1206.6075}.
+\bibitem{karagila}
+A. Karagila, \emph{Iterating symmetric extensions}, J. Symbolic Logic
+\textbf{84} (2019), no.~1, 123--159.
+\href{https://doi.org/10.1017/jsl.2018.73}{DOI}.
 \bibitem{holmes}
-M. R. Holmes, \emph{The equivalence of NF-style set theories with tangled
-type theories}, Section 5.
-\bibitem{jech}
-T. Jech, \emph{Set Theory}, third millennium edition, Chapter 13,
-on constructible hierarchies over sets.
+M. R. Holmes, \emph{The equivalence of NF-style set theories with
+``tangled'' type theories; the construction of $\omega$-models of
+predicative NF (and more)}, J. Symbolic Logic \textbf{60} (1995),
+no.~1, 178--190. \href{https://doi.org/10.2307/2275515}{DOI}.
 \bibitem{specker}
 E. P. Specker, \emph{Typical Ambiguity}, in Logic, Methodology and
 Philosophy of Science, Stanford University Press, 1962, pp.\ 116--123.
 \href{https://doi.org/10.1007/978-3-0348-9259-9_17}{Reprint}.
+\bibitem{speckerchoice}
+E. P. Specker, \emph{The Axiom of Choice in Quine's New Foundations for
+Mathematical Logic}, Proc. Natl. Acad. Sci. USA \textbf{39} (1953), no.~9,
+972--975. \href{https://doi.org/10.1073/pnas.39.9.972}{DOI}.
 \bibitem{holmeswilshaw}
-M. R. Holmes and S. Wilshaw, \emph{New Foundations is consistent},
+M. R. Holmes and S. Wilshaw, \emph{NF is Consistent},
 \href{https://arxiv.org/abs/1503.01406}{arXiv:1503.01406}.
 \bibitem{repository}
 \emph{HANSON-PROOF}, Lean source repository, branch \code{complete},
