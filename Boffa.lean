@@ -123,3 +123,4 @@ import Boffa.BoffaForward
 import Boffa.BoffaDiagonal
 import Boffa.BoffaGraphUndefinability
 import Boffa.BoffaScottOrbit
+import Boffa.NewFoundations

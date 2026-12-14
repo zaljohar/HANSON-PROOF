@@ -20,3 +20,9 @@ import Boffa
 #print axioms Boffa.BoffaTheory.exists_unrepresented_graph_restriction
 #print axioms Boffa.BoffaTheory.countable_scott_orbit_of_conZF
 #print axioms Boffa.BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF
+
+#check Boffa.NewFoundations.countable_model_of_conZF
+#check Boffa.NewFoundations.conNF_of_conBoffa
+#check Boffa.NewFoundations.conNF_of_conZF
+#print axioms Boffa.NewFoundations.conNF_of_conBoffa
+#print axioms Boffa.NewFoundations.conNF_of_conZF

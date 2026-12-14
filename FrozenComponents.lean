@@ -106,3 +106,21 @@ example : BoffaTheory.ConZF →
   BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF
 
 end FrozenBoffaEndpoints
+
+namespace FrozenNFEndpoints
+
+open Boffa MembershipLanguage
+
+example : BoffaTheory.ConZF → RelationalLogic.Consistent NewFoundations.theory :=
+  NewFoundations.conNF_of_conZF
+
+example : BoffaTheory.ConZF →
+    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop),
+      (∀ a b : M, (∀ x, E x a ↔ E x b) → a = b) ∧
+      ∀ (n : ℕ) (p : Formula (n + 1)), NewFoundations.Stratified p → ∀ a : Fin n → M,
+        ∃ y : M, ∀ x : M, E x y ↔ Realize E p (extend x a) := by
+  intro h
+  obtain ⟨M, hM, E, c, hNF⟩ := NewFoundations.countable_model_of_conZF h
+  exact ⟨M, hM, E, (NewFoundations.models c).mp hNF⟩
+
+end FrozenNFEndpoints

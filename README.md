@@ -2,6 +2,10 @@
 
 The forward theorem `Boffa.BoffaTheory.conBoffa_of_conZF` proves `Boffa.BoffaTheory.ConZF → Boffa.BoffaTheory.ConBoffa`. The checked consequences include the countable-model automorphism, the syntactic converse, and the failure of Separation with the automorphism graph. On a particular internal set, the graph is undefinable by pure membership formulas with parameters and has no representation by a set in the model. The same automorphism advances a strictly increasing orbit of internal Scott cardinals indexed by all external integers. The proof report and semantic probes give the exact statements. [Proof status](PROOF_STATUS.md) · [Semantic audit](SEMANTIC_AUDIT.md)
 
+## NF consistency
+
+The NF extension proves $\operatorname{Con}(\mathrm{ZF}) \to \operatorname{Con}(\mathrm{NF})$ in `Boffa.NewFoundations.conNF_of_conZF`. `countable_model_of_conZF` constructs a countable model with full extensionality and every stratified comprehension instance. The proof transports an internal bijection along the Boffa automorphism and translates each stratified formula into a pure membership formula. Ordinary Separation in the ZF model supplies the comprehension witnesses. [Lean source](Boffa/NewFoundations.lean)
+
 ## Build and check
 
 Use Lean 4.19.0 and its Lake on Linux. The version and the Mathlib revision are pinned by `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json`.
@@ -17,7 +21,7 @@ The **Verify Boffa** GitHub Actions workflow runs the same verifier on Linux wit
 
 The script builds the aggregate with Lake, checks the entry point and signatures with trust level zero, audits transitive axiom dependencies, and checks the frozen component statements and semantic interfaces. It also scans project sources for proof holes and unauthorized declarations, checks local import coverage and cycles, and records source hashes. It writes receipts to verification/current.
 
-The tracked receipts in this source checkout record checkpoint 41. Run the verifier to generate receipts for the current tree. Checkpoint 46 has the independent checker logs and exports. [Download the complete checkpoint 46 archive](https://drive.google.com/uc?export=download&id=15aDsCIR9Mbi3R_kUt-sQofhhNd--UJob)
+The tracked receipts in this source checkout record checkpoint 41. Run the verifier to generate receipts for the current tree, including the NF extension. Checkpoint 46 contains the independent checker logs and exports for the Boffa proof. [Download the complete checkpoint 46 archive](https://drive.google.com/uc?export=download&id=15aDsCIR9Mbi3R_kUt-sQofhhNd--UJob)
 
 ## Main proof files
 

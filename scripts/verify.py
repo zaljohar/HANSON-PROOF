@@ -114,7 +114,7 @@ assert len(list(graphlib.TopologicalSorter(edges).static_order())) == len(module
 result = {
     "local_import_cycles": 0,
     "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-    "scope": "Forward and converse consistency implications, one-model Scott-cardinal shift, and all component modules.",
+    "scope": "Boffa consistency, the one-model Scott-cardinal shift, NF consistency, and all component modules.",
     "dependency_manifest": "local.json" if has_source_bundle else "lake-manifest.json",
     "component_module_count": len(sources),
     "named_source_theorems": named_theorems,
