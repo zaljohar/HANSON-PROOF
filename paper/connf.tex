@@ -1,0 +1,781 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={From a Scott-Cardinal Shift to the Consistency of New Foundations},
+  pdfsubject={A self-contained relative-consistency argument verified in Lean 4}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\NF}{\mathrm{NF}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Sc}{\operatorname{Sc}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\code}[1]{\texttt{#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\title{From a Scott-Cardinal Shift to the\\
+  Consistency of New Foundations\\[.45em]
+  \large Boffa's Question and a Lean 4 Relative-Consistency Proof}
+\author{}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove $\Con(\ZF)\Rightarrow\Con(\NF)$ by constructing a countable model
+of Quine's New Foundations. First we obtain a countable $\ZF$ model with an
+external membership automorphism sending a Scott cardinal to the Scott
+cardinal of the internal power set of a representative. A sequence with the
+same type as its tail supplies the type agreement, and a finite-support
+argument in a hierarchy over a generic colored graph transfers it to
+cardinals. We then use the same automorphism and an internal bijection to
+construct the membership relation of the $\NF$ model. A translation of
+stratified formulas into the ambient pure membership language proves the
+entire comprehension scheme by ordinary Separation. Lean verifies both
+implications, the countable-model statements, and the resulting consistency
+theorem.
+\end{abstract}
+
+\section{The consistency statements}
+
+Write $\Con(T)$ for nonderivability of falsity from the first-order
+theory $T$. Throughout, formulas are standard first-order formulas in
+the external metatheory. The sets, ordinal ranks, and finite sequences
+used in the constructions are computed in the indicated model.
+
+\begin{theorem}[Relative consistency of New Foundations]\label{thm:nf}
+If $\Con(\ZF)$, there is a countable model of Quine's $\NF$. In
+particular, $\Con(\ZF)$ implies $\Con(\NF)$.
+\end{theorem}
+
+The proof constructs a model of the intermediate theory $T_{\mathrm B}$
+and then constructs the $\NF$ model directly from its data.
+The two constructions are given below, including the translation of
+every instance of stratified comprehension. This is an automorphism
+route to $\NF$ consistency. For the route through tangled type theory,
+see Holmes and Wilshaw \cite{holmeswilshaw}.
+
+For a set $x$ in a model $M$ of $\ZF$, write $\Sc^M(x)$ for the set of all
+sets of least internal rank that $M$ regards as equipotent to $x$. It is
+uniquely specified by a formula of pure set theory. Internal equinumerosity
+preserves the Scott cardinal, so $2^{\Sc^M(x)}$ denotes
+$\Sc^M(\Pow^M(x))$. This is the sense of cardinal exponentiation
+used in the original manuscript and in the discussion of Boffa’s question.
+\cite{original,question}
+
+\begin{theorem}[Boffa's Scott-cardinal shift]\label{thm:main}
+If $\Con(\ZF)$, there are a countable $M\models\ZF$, an external
+membership automorphism $j\colon M\to M$, and an $x\in M$ such that
+\[
+j\bigl(\Sc^M(x)\bigr)=\Sc^M\bigl(\Pow^M(x)\bigr).
+\]
+The theory $T_{\mathrm B}$ consisting of the pure membership axioms of $\ZF$
+and a sentence asserting the existence of this shift in the expanded
+structure is equiconsistent with $\ZF$.
+\end{theorem}
+
+The expansion has a binary predicate for the graph of $j$. Its additional
+sentence says that the predicate is a total bijection, that it preserves and
+reflects membership, and that it witnesses the displayed shift. Separation
+and Replacement range over formulas in the pure membership language. The
+predicate for $j$ occurs only in the expansion. The model may be ill-founded
+and may have nonstandard natural numbers. The finite sequences used to
+code graph data, the ranks, and the set recursions are internal to the
+relevant model.
+
+\section{Constructible Choice and the sequence lemma}
+\label{sec:sequence}
+
+Countable Henkin completeness supplies a countable model of $\ZF$ from
+$\Con(\ZF)$. Its empty-seed constructible hierarchy is a countable
+model of $\ZFC$. The $\ZF$ argument for the hierarchy in
+Section~\ref{sec:support} applies to the empty seed and uses only $\ZF$
+in the ambient model. To obtain Choice, define set satisfaction for its own
+finite instruction programs. The empty-seed inner model computes the same
+program satisfaction and hierarchy stages. At each set-sized satisfaction
+calculation, quantifiers range over the same set and the recursion on the
+formula code is absolute. The hierarchy stages then agree by internal
+ordinal recursion. The inner model therefore sees each of its sets as
+constructible. Within that model, any set of elements
+represented by such programs has a set of program witnesses by Collection.
+The ordinal parameters in these witnesses lie below a common ordinal.
+The admissible instructions and the internally finite programs built from
+them can be well-ordered using lexicographic products and length-first
+lexicographic order. Ordering the represented objects by their least
+witnesses yields an internal well-order of the given set. Given a family
+of nonempty sets, well-order its union and take the least element of
+each member. This proves the bridge
+$\Con(\ZF)\Rightarrow\Con(\ZFC)$ within the same development.
+
+\begin{lemma}[Sequence and tail]\label{lem:tail}
+Assume $\Con(\ZFC)$. There is a countable $W\models\ZFC$ with an
+internally strictly increasing $s\colon\omega^W\to\omega^W$ whose
+internal tail $s^{-}(n)=s(n+1)$ has the same parameter-free membership
+type as $s$.
+\end{lemma}
+
+\begin{proof}
+Begin with a countable model of $\ZFC$ and a free ultrafilter on its
+$\omega$. Use the tree forcing of finite increasing sequences, with
+subtrees stronger and an ultrafilter-large set of immediate successors
+at each splitting node. The union of generic stems gives a total,
+strictly increasing branch $r$.
+
+Pure decision keeps the stem fixed \cite{tree}. To see the role of
+the ultrafilter, mark a node if some subtree with that node as stem
+decides the formula. If a large set of successors is marked, a large
+subset gives the same decision. Joining the witnessing trees then gives
+that decision at the node. An unmarked stem would allow an internally
+defined pruning that keeps only unmarked successors, contradicting the
+density of decisions.
+
+Given a finite list of unary formulas, choose a single tree $T$ with
+empty stem that decides every test on the branch. For a first entry $a$
+of $T$, put $T_a=\{v:\langle a\rangle\mathbin{\smallfrown}v\in T\}$
+and $R=T\cap T_a$. The immediate successors in the intersection are
+ultrafilter-large, so $R$ is an empty-stem condition. Prefixing $a$
+to $R$ and adjoining the empty node gives a condition $R^a$ below
+$T$. Prefixing and deleting the initial $a$ are inverse order
+isomorphisms between the cones below $R$ and $R^a$. Transport a
+hereditary name by replacing its conditions by their images and
+recursively transporting its subnames. The recursion for atomic
+forcing is equivariant under this operation. The Boolean and
+quantifier clauses preserve equivariance by induction on each
+standard formula, using the inverse transport for the quantifiers.
+The transported branch name from the first cone evaluates to the
+tail of the branch in the second cone. Since both tops refine $T$,
+each formula has the same forced truth value on the branch and its
+tail below $R^a$. A generic extension through $R^a$ therefore realizes
+the entire finite list of equivalences.
+
+Introduce names for $s$ and $s^{-}$ and require $\ZFC$, the sequence
+and tail conditions, and the equivalence of each unary pure formula
+on the two named objects. The preceding construction gives finite
+satisfiability. Compactness and downward L\"owenheim--Skolem give the
+countable $W$ with full type agreement. The formalization implements
+the compactness step by an ultraproduct and a countable elementary
+substructure.
+\end{proof}
+
+\section{A uniformly defined colored graph}
+\label{sec:graph}
+
+In $W$ let $S$ be the set of internal strictly increasing functions
+$\omega\to\omega$. Write $\gamma_n=\omega\cdot(n+2)$ and use colors
+$(v,d)$ with $v\in S$ and $d\in V_{\gamma_{v(0)}}$. Two colors with
+indices $v,w$ are compatible when $v\leq w^{-}$ and $w\leq v^{-}$,
+where inequalities are pointwise.
+
+At stage $n$ add all vertices $(n,b,F,k)$ with color $b$, with an
+internally finite set $F$ of earlier vertices of compatible colors,
+and with $k<\omega$. The vertex has exactly $F$ as its earlier
+neighbors. There are no edges within one stage. Let $I$ be the vertex
+set and $G$ the internal group of color-preserving automorphisms.
+The recursion gives a parameter-free definition of the graph data.
+Every allowed finite neighbor pattern is realized at a later stage.
+
+An internally finite color-preserving partial isomorphism extends to
+an element of $G$. To see this, alternately cover the next stage on
+the domain and range sides. Keep the stages of all matched vertices
+bounded at each step, and require every matched vertex outside the
+original finite domain and range to have all its earlier neighbors
+already matched. When covering a domain stage $n$, all earlier
+stages on that side have been covered. For a new vertex $(n,b,F,k)$,
+its already matched neighbors consist of its earlier neighbors $F$
+and possibly some of the original finite domain at later stages.
+A later matched neighbor outside that domain would already have
+required this vertex to be matched. Thus the set of matched neighbors
+is internally finite. Put the image of that set into the earlier
+neighbor slot of a vertex at a range stage above all matched range
+stages, and keep $b$ and $k$. These targets are distinct because
+restricting their pulled-back neighbor sets to stages below $n$
+recovers $F$. The new vertices have no edges among themselves on
+either side. Both the partial isomorphism and the invariant are
+therefore preserved. Interchanging the sides gives the reverse step,
+and the union along the model's $\omega$ is the required internal
+automorphism.
+
+For $u\in S$, let $U_u$ be the vertices whose color index is at most
+$u$, and put $X_u^0=U_u^{<\omega}$. If $t=u^{-}$, a vertex has a
+possible neighbor in $U_u$ exactly when it belongs to $U_t$.
+Compatibility gives one direction. For a color index $v\leq t$,
+$w=\min(u,v)$ is a compatible index in $U_u$, since
+$w\leq v^{-}$ and $v\leq w^{-}=\min(t,v^{-})$.
+
+\section{The copied graph and finite support}
+\label{sec:support}
+
+Put $D=V_{\omega^2}^W$ and $\kappa=(|D|^+)^W$. Every ground vertex and
+every internally finite vertex tuple belongs to $D$. The color ranks
+are below $\omega^2$, and each of the stage constructions and tuple
+codes adds only internally finite coding to the ranks of a finite set
+of inputs. Work in the full generic
+quotient $Q=W[K]$ for
+\[
+\mathbb P=\Fn_{<\kappa}(I\times\kappa\times\kappa,2)^W,
+\]
+ordered by reverse inclusion. All closure and decision recursions
+here are in $W$. Given a name for a subset of $D$ and a condition
+forcing that it is such a subset, enumerate $D$ by a well-order
+of length below $\kappa$ and successively decide each membership
+test. At limits and at the end take the union of the conditions.
+Regularity of $\kappa$ keeps each union a condition. This gives,
+densely, a condition forcing that the named subset equals an old
+subset of $D$.
+
+Externally, countability of $W$ lets us choose $K$ by descending
+through its dense sets. For a possibly ill-founded $W$, the
+extension uses ground names modulo equality forced by a condition
+in $K$, and membership is defined by the corresponding atomic
+forcing relation. The name recursions are ground recursions. The
+truth lemma for the quotient is applied externally to each standard
+formula. In particular $Q$ satisfies $\ZFC$ and has no new subsets
+of $D$.
+
+For $x\in I$ and $i<\kappa$ let $r_{x,i}$ be the row of the generic
+bit function at $(x,i)$. Two distinct rows can be given different
+bits at a fresh coordinate, so they are forced to differ. Replace
+$x$ by the pure set $A_x=\{r_{x,i}:i<\kappa\}$ and retain the edges
+and colors in the graph code $A$. The copying map is a set in $Q$.
+
+Let $N=L^Q(A)$, starting from $\TC(\{A\})$, taking set-definable
+subsets at successors, and taking unions at limits. The standard
+reflection argument applies inside $Q$ with this seed \cite{jech}.
+For a fixed finite set of formulas closed under subformulas,
+bound the stages of witnesses for the existential subformulas on
+each stage under consideration. Such bounds exist by Replacement
+in $Q$, using the least witnessing ordinal for each tuple that has
+a witness in the hierarchy. Iterate the bounds along the internal
+$\omega$ and take their supremum. The resulting stage reflects the
+formulas by induction on their standard syntax. Separation in $N$
+then forms subsets of a given set by definability over a sufficiently
+large reflecting stage. For Replacement, the reflected stage contains
+the unique output for every input from the given domain. The range
+is definable over that stage and occurs at its successor. The
+stages are transitive and increasing. Extensionality and Foundation are
+inherited from $Q$ by transitivity. The empty set, pairs, and unions
+are definable subsets of suitable stages. The ordinals in each
+stage form an initial segment of the ambient ordinals. That segment,
+as an ordinal, occurs at the next stage since being an ordinal is
+absolute and defines the segment over the current stage. Thus all
+ambient ordinals occur, including $\omega$, which witnesses Infinity.
+For Power Set, the ambient power set bounds the subsets that occur
+in $N$. Replacement in $Q$ bounds their least stages. Their
+collection is definable over a stage containing all those subsets
+and the original set.
+
+Write $X_u$ for the copy of $X_u^0$ in $N$. The color indices $u$ occur
+in $A$, and the tuple sets are definable from $u$ and $A$. The inner
+model and its ambient model have the same internal $\omega$. Internal
+induction using closure of $N$ under adjoining one entry shows that
+the internally finite tuples of members of a set of $N$ agree in
+the two models.
+
+\begin{lemma}[Finite support]\label{lem:support}
+For $Z\subseteq X_u$ in $N$, the pullback
+\[
+Y=\{\bar x\in X_u^0:\widehat{\bar x}\in Z\}
+\]
+belongs to $W$. Some internally finite tuple $\bar c$ of vertices
+has the property that every $g\in G$ fixing $\bar c$ pointwise
+preserves $Y$.
+\end{lemma}
+
+\begin{proof}
+The pullback is a subset of $D$ in the full extension, so it is old.
+Internally, induction on the hierarchy stages gives a finite
+definition program for each element. At the initial stage the
+program reads a seed object. At a successor stage concatenate
+programs for the internally finite tuple of parameters and append
+an instruction recording the ordinal stage, the defining formula
+code, and the positions of its parameters. At a limit stage use
+a program from an earlier stage. A single first-order evaluation
+formula checks the program using set satisfaction at the indicated
+stages. The internal finite recursion applies to every code that
+the model regards as finite.
+
+Seed objects are obtained from the graph code, its tuple and relation
+codes, colors, copied vertices, individual rows, and old elements
+of these objects. The rows of distinct copied vertices are disjoint,
+so a copied vertex is recoverable from any of its rows as the unique
+vertex of $A$ containing that row. Consequently the seed references
+needed by the program for $Z$ can be expressed using $A$, old data,
+and an internally finite tuple of rows $r_{x,i}$. The ordinal and
+formula codes and the tuple of row indices are old, by the
+closure of the forcing under sequences of old objects of length
+below $\kappa$. The evaluation formula gives a unique value from
+these parameters. By the truth lemma a single condition $p\in K$
+forces both this readout and the assertion that its pullback is
+$\check Y$.
+
+Let $\bar c$ list the first coordinates of the rows used by the
+definition. Given $g\in G$ fixing $\bar c$ pointwise, extend it to a
+coordinate permutation
+\[
+(x,i,\xi)\longmapsto(gx,\sigma_x(i),\xi)
+\]
+that fixes the chosen row coordinates and makes the translate of $p$
+compatible with $p$. For each $x$, the row indices used by $p$ at
+$x$ form a set of size below $\kappa$. Swap each unprotected such
+index with a distinct fresh index outside the rows used by $p$ at
+either $x$ or $gx$ and outside the protected indices. The resulting
+$\sigma_x$ fixes the protected indices. The two conditions can
+overlap only on protected rows, where they assign the same bits.
+The action on hereditary names sends the name of $A_x$ to that of
+$A_{gx}$, fixes the graph name, and fixes all the named parameters
+of the definition. It carries the forced readout for $\bar x$ to the
+readout for $g\bar x$. The union of $p$ and its translate compares
+the two readouts at the latter tuple. Since $Y$ is old, this gives
+$\bar x\in Y$ if and only if $g\bar x\in Y$.
+
+The Lean proof constructs and checks the name action by internal
+recursion and transports the ground-coded witnesses for atomic forcing.
+It carries out the compatibility comparison on actual ground
+conditions.
+\end{proof}
+
+\section{Coding the power set and realizing the shift}
+\label{sec:shift}
+
+Fix $u\in S$ and $t=u^{-}$. The graph defines two maps in $N$:
+\[
+ f\colon X_t\hookrightarrow\Pow^N(X_u),\qquad
+ d\colon X_t\twoheadrightarrow\Pow^N(X_u).
+\]
+For a tuple $(b_i)_{i<m}$, the first map records the neighbors in $U_u$
+of $b_i$ as constant tuples of length $i+1$. Each neighbor set is
+nonempty by the criterion in Section~\ref{sec:graph}. For distinct
+vertices in $U_t$, a later vertex of a color compatible with the first
+can be joined to that vertex alone among the pair. This distinguishes
+their neighbor sets within $U_u$. The code therefore recovers the
+length and then each entry. These rules are interpreted on the copied
+graph by a formula in $N$, so the injection is internal to $N$.
+
+For the decoder, let $R(\bar a,\bar b)$ record both lengths, the colors
+of the input tuple $\bar a$, equality and adjacency within $\bar a$,
+and its equality and adjacency incidences with the parameter tuple
+$\bar b$. Omit the colors of $\bar b$. Input colors lie in
+$V_{\gamma_{u(0)}}$, and that limit level is closed under internally
+finite coding, so the whole record lies there. For a fixed tuple
+$\bar b$ in $X_t^0$, the decoder reads a tuple of the form
+$(z)^\frown\bar b$ whose first vertex has color $(t,H)$ and returns
+the subset described by $R(\bar a,\bar b)\in H$ on the copied tuples.
+It returns the empty set in the other cases. This definition uses
+the copied colors and relation, so its graph is a set of $N$.
+
+For any proposed output $Z$, Lemma~\ref{lem:support} gives a ground
+pullback $Y$ supported by an internally finite tuple $\bar c$.
+Retain as $\bar b$ the entries of $\bar c$ in $U_t$. The omitted
+vertices can neither equal an input vertex nor have a neighbor in
+$U_u$. Equal records therefore give a partial isomorphism of the input
+tuples together with the identity on $\bar c$, preserving equality,
+edges, and colors. Homogeneity extends it to a ground automorphism
+fixing $\bar c$. Hence membership in $Y$ is constant on each record.
+In $W$ form $H=\{R(\bar a,\bar b):\bar a\in Y\}$. It belongs to
+$V_{\gamma_{u(0)}+1}$, which is contained in $V_{\gamma_{t(0)}}$
+because $t(0)=u(1)>u(0)$. A vertex $z$ of color $(t,H)$ exists.
+The copied tuple beginning with this vertex and followed by $\bar b$
+decodes exactly $Z$. Thus the decoder is onto the internal power set.
+
+Taking direct images along $f$ and inverse images along $d$ gives
+injections both ways between $\Pow^N(X_t)$ and
+$\Pow^N(\Pow^N(X_u))$. Internal Cantor--Bernstein gives their
+equinumerosity. If $c_u=\Sc^N(\Pow^N(X_u))$, this says
+\[
+c_{u^{-}}=2^{c_u}\quad\text{in }N.
+\]
+This is the cardinal assignment along the tail arrows. \cite{holmes}
+
+For each standard membership formula $\varphi(v,w)$, the assertion
+that the top condition forces $L(\dot A)\models\varphi(\check u,\dot A)$
+is expressed by a parameter-free ground formula in $u$. To form it,
+use the class-membership formula for the hierarchy to relativize
+$\varphi$ in the extension, then apply definability of the forcing
+relation to that fixed formula. The graph, the poset built from its
+rank reservoir, and the canonical graph name are uniformly defined
+in the ground model. Quantifying over these uniquely specified data
+leaves $u$ as the only free variable. The top condition decides the
+assertion. A row-label
+permutation can make any given pair of conditions compatible while
+fixing the named graph and every checked parameter. Two opposite
+decisions would contradict forcing symmetry. Lemma~\ref{lem:tail}
+therefore transfers the type agreement to $(s,A)$ and $(s^{-},A)$
+in $N$. In detail,
+\[
+ N\models\varphi(s,A)
+ \ \Longleftrightarrow\ W\models\Psi_\varphi(s)
+ \ \Longleftrightarrow\ W\models\Psi_\varphi(s^{-})
+ \ \Longleftrightarrow\ N\models\varphi(s^{-},A),
+\]
+where $\Psi_\varphi$ is the parameter-free ground forcing test for
+the fixed formula $\varphi$.
+
+Extend the partial elementary map $(s,A)\mapsto(s^{-},A)$ to a single
+automorphism $j$ of a countable elementary extension $M$ of $N$.
+At a domain step realize the transported type in a countable
+elementary extension, using finite satisfiability over the elementary
+diagram. Alternate with range steps for the inverse map and take the
+elementary union. The tuple domains are uniformly defined from their
+indices and $A$, so $j$ carries the image of $X_s$ to the image of
+$X_{s^{-}}$. Elementarity preserves the internal power-set relations,
+the two maps, and their cardinal comparison. The unique Scott cardinal
+defined from $\Pow(X_s)$ is carried to the one defined from
+$\Pow(X_{s^{-}})$. The displayed cardinal calculation now gives the
+shift in $M$, with $x$ the image of $\Pow^N(X_s)$.
+
+The model just constructed witnesses the expanded theory
+$T_{\mathrm B}$, proving $\Con(\ZF)\Rightarrow\Con(T_{\mathrm B})$.
+Every pure $\ZF$ derivation translates into a derivation in
+$T_{\mathrm B}$, giving the converse by syntactic reduct.
+This proves Theorem~\ref{thm:main}.
+
+\section{From the Scott-cardinal shift to a model of \texorpdfstring{$\NF$}{NF}}
+\label{sec:nf}
+
+Quine's $\NF$ uses equality and one binary membership relation.
+Its axioms are full Extensionality and the universal closures of
+all instances of stratified Comprehension. A formula is stratified
+if we can assign a natural number to each variable, after renaming
+bound variables to avoid clashes, with equal types in $v=w$ and
+with the type of $w$ one greater than that of $v$ in $v\in w$.
+The formulas to be comprehended may have arbitrary finite tuples
+of parameters. These types are assigned to syntax in the external
+metatheory.
+
+\begin{lemma}[Collapse along a Boffa shift]\label{lem:collapse}
+Let $M$ be a model of $\ZF$ with a membership automorphism $j$ and
+an $x\in M$ satisfying the shift of Theorem~\ref{thm:main}. There is
+a model of $\NF$ whose carrier is the set of elements of $x$ as
+computed by $M$. In particular it is countable if $M$ is countable.
+\end{lemma}
+
+\begin{proof}
+Write $\in^M$ for the membership relation of $M$. The definition of
+Scott cardinal is pure, so $j$ preserves it. The shift gives
+\[
+ \Sc^M(j(x))=j(\Sc^M(x))=\Sc^M(\Pow^M(x)).
+\]
+Equality of the two Scott cardinals gives an internal bijection
+\[
+ b\colon j(x)\longrightarrow\Pow^M(x).
+\]
+Indeed, the common Scott cardinal has a representative belonging to
+both least-rank collections, and the two internal bijections
+with that representative can be composed in $M$.
+
+Let $D=\{a\in M:a\in^M x\}$. On $D$ use the new membership relation
+\begin{equation}\label{eq:nf-membership}
+ a\mathrel{\varepsilon}y \quad\Longleftrightarrow\quad
+ a\in^M b(j(y)).
+\end{equation}
+The expression $b(j(y))$ denotes the unique value of the internal
+graph $b$ at $j(y)$. The empty set of $M$ lies in $\Pow^M(x)$.
+Surjectivity of $b$ and then $j^{-1}$ give an element of $D$,
+so the carrier is nonempty.
+
+Suppose $y,z\in D$ have the same $\varepsilon$-members. Both
+$b(j(y))$ and $b(j(z))$ are subsets of $x$ inside $M$. They agree
+on all members of $x$ by \eqref{eq:nf-membership} and have no
+members outside $x$. By Extensionality in $M$ they are equal.
+Injectivity of $b$ and $j$ gives $y=z$, which is full
+Extensionality for $\varepsilon$.
+
+For each external $n\geq 0$ let
+\[
+ x_n=j^n(x),\qquad b_n=j^n(b),\qquad
+ D_n=\{a\in M:a\in^M x_n\}.
+\]
+Preservation of membership makes $j^n$ a bijection from $D$ onto
+$D_n$. Since graph application and the power-set predicate are
+pure definitions, $b_n$ is an internal bijection from $x_{n+1}$
+to $\Pow^M(x_n)$. Applying $j^n$ to the right side of
+\eqref{eq:nf-membership} yields, for $a,y\in D$,
+\begin{equation}\label{eq:shift-membership}
+ a\mathrel{\varepsilon}y
+ \quad\Longleftrightarrow\quad j^n(a)\in^M b_n(j^{n+1}(y)).
+\end{equation}
+Each $b_n$ and $x_n$ here is a set parameter in $M$.
+
+Fix a stratified formula $\varphi$ and a choice of types $\tau$.
+Translate it to a pure formula in $M$ as follows.
+\begin{itemize}
+\item Keep each equality atom. Its two variables have the same
+type, so applying the same iterate of $j$ to both values preserves
+and reflects equality.
+\item Replace the membership atom $v\mathrel{\varepsilon}w$,
+where $\tau(v)=n$ and $\tau(w)=n+1$, by $v\in^M b_n(w)$.
+This is shorthand for a pure formula asserting that some value
+$r$ is paired with $w$ in the internal graph $b_n$ and $v\in^M r$.
+\item Preserve Boolean connectives and relativize quantifiers
+on a variable of type $n$ to membership in $x_n$. Thus an
+original universal quantifier $\forall v$ becomes
+$\forall v\,(v\in^M x_n\Rightarrow\cdots)$.
+\end{itemize}
+There are only finitely many types in the syntax of $\varphi$,
+including those of bound variables. The translation $\varphi^*$
+uses only the finitely many relevant domain and graph parameters.
+In particular its syntax is the pure language of $\ZF$.
+
+For an assignment $\bar a$ in $D$, transport the value of each
+variable $v$ to $j^{\tau(v)}(a_v)$. Induction on $\varphi$ now
+shows
+\begin{equation}\label{eq:nf-truth}
+ (D,\varepsilon)\models\varphi[\bar a]
+ \quad\Longleftrightarrow\quad
+ M\models\varphi^*[(j^{\tau(v)}(a_v))_v],
+\end{equation}
+with the domain and graph parameters understood on the right.
+Equation~\eqref{eq:shift-membership} proves the membership case.
+The connective clauses follow from the induction hypothesis.
+For a bound variable of type $n$, bijectivity of $j^n\colon D\to D_n$
+makes quantification on $D$ equivalent to the relativized quantifier
+on $D_n$. This establishes the binder step.
+
+Let $\varphi(v,\bar a)$ be the defining formula of a comprehension
+instance, with distinguished variable $v$ of type $k$ and fixed
+parameters $\bar a$ from $D$. Apply ordinary Separation in $M$ to
+$x_k$ using $\varphi^*$ and the transported parameters. This
+gives an internal subset $S$ of $x_k$ with
+\[
+ z\in^M S \quad\Longleftrightarrow\quad
+ z\in^M x_k\ \land\ M\models\varphi^*[z,\bar a^*].
+\]
+The object $j^{-k}(S)$ belongs to $M$ and is an internal subset
+of $x$ by preservation of the pure subset predicate. Thus
+$j^{-k}(S)$ belongs internally to $\Pow^M(x)$. Its unique
+$b$-preimage belongs to $j(x)$, and applying $j^{-1}$ to that
+preimage gives $y\in D$ with $b(j(y))=j^{-k}(S)$. For every
+$a\in D$ we have
+\[
+ \begin{aligned}
+ a\mathrel{\varepsilon}y
+ &\ \Longleftrightarrow\ a\in^M j^{-k}(S)
+ \ \Longleftrightarrow\ j^k(a)\in^M S\\
+ &\ \Longleftrightarrow\ M\models\varphi^*[j^k(a),\bar a^*]
+ \ \Longleftrightarrow\ (D,\varepsilon)\models\varphi[a,\bar a].
+ \end{aligned}
+\]
+This is the required comprehension witness. Only the pure
+translated formula is used in Separation. The iterates of $j$
+are applied externally to particular objects and assignments.
+Since $\varphi$ and its parameters were arbitrary, the
+structure $(D,\varepsilon)$ satisfies every instance of
+stratified Comprehension.
+\end{proof}
+
+The lemma gives the type collapse directly. It is the use of type
+shift associated with Specker's typical ambiguity theorem
+\cite{specker}. From $\Con(T_{\mathrm B})$, countable first-order
+completeness gives a model of $T_{\mathrm B}$, and its graph
+predicate yields precisely a membership automorphism with the
+Scott-cardinal shift. The lemma yields a countable $\NF$ model,
+and soundness yields $\Con(\NF)$. Starting with $\Con(\ZF)$, the
+model constructed in Sections~\ref{sec:sequence}--\ref{sec:shift}
+already supplies that data. Thus
+\[
+ \Con(\ZF)\ \Longrightarrow\ \Con(T_{\mathrm B})\
+ \Longrightarrow\ \Con(\NF),
+\]
+which proves Theorem~\ref{thm:nf}.
+
+\section{Further consequences of the shift}
+
+The restriction to the pure membership schemata is essential. If
+$j(\Sc^M(x))=\Sc^M(\Pow^M(x))$, there is an internal bijection from
+$j(x)$ to $\Pow^M(x)$. Its composition with $j$ on the elements of $x$
+is externally onto the elements of $\Pow^M(x)$. Separation in the
+expanded language would give the subset of $x$ whose elements lie
+outside their images, contradicting surjectivity by diagonalization.
+
+The formalization universally closes that instance of Separation
+and proves its negation in $T_{\mathrm B}$. The same diagonal argument
+gives an internal set $a$ such that the graph of $j$ on inputs in $a$
+admits no definition by any standard pure membership formula with any
+finite tuple of parameters from $M$. In particular, there is no set in
+$M$ representing this restriction as a relation of ordered pairs.
+
+The same consistency assumption yields one countable model $M$ and one
+automorphism $j$ with two sequences $(x_n)_{n\in\mathbb Z}$ and
+$(c_n)_{n\in\mathbb Z}$ indexed by the external integers. For every $n$,
+\[
+\begin{aligned}
+  c_n &= \Sc^M(x_n), &
+  c_{n+1} &= \Sc^M\bigl(\Pow^M(x_n)\bigr), \\
+  j(x_n) &= x_{n+1}, &
+  j(c_n) &= c_{n+1}.
+\end{aligned}
+\]
+For $m<n$, there is an internal injection from $x_m$ to $x_n$ and
+there is no internal injection in the reverse direction. In particular,
+the $c_n$ are pairwise distinct. The proof uses iterates of $j$ for
+nonnegative indices and iterates of $j^{-1}$ for negative indices.
+The strict comparison uses the internal form of Cantor's argument and
+Cantor--Bernstein.
+
+\section{Lean verification and reproduction}
+\label{sec:verification}
+
+\subsection*{Selected declarations}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.14}
+\noindent
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Claim & Lean declaration \\
+\midrule
+Choice bridge &
+\code{BoffaTheory.conZFC\_of\_conZF} \\
+Finite agreement &
+\code{InternalTreeBranch.finite\_agreement} \\
+Ground pullback and support &
+\code{LemmaTwo.ground\_pullback\_finite\_support} \\
+Boffa consistency from $\ZF$ &
+\code{BoffaTheory.conBoffa\_of\_conZF} \\
+Converse consistency &
+\code{BoffaTheory.conZF\_of\_conBoffa} \\
+Model with automorphism &
+\code{BoffaTheory.countableShift\_of\_countableZF} \\
+Exact $\NF$ model conditions &
+\code{NewFoundations.models} \\
+$\NF$ consistency from the shift theory &
+\code{NewFoundations.conNF\_of\_conBoffa} \\
+Countable $\NF$ model from $\ZF$ &
+\code{NewFoundations.countable\_model\_of\_conZF} \\
+End-to-end consistency &
+\code{NewFoundations.conNF\_of\_conZF} \\
+\bottomrule
+\end{tabularx}
+\par\endgroup\medskip
+
+All declaration names in the table are relative to the \code{Boffa}
+namespace. The exact end-to-end statement is
+\code{BoffaTheory.ConZF}~$\to$~\code{NewFoundations.ConNF}.
+Each consistency predicate means nonderivability of falsity in
+the formalized classical first-order calculus. In
+\href{https://github.com/zaljohar/HANSON-PROOF/blob/51eb7bde2947d9a0f04963bf6f45733eb74949ca/Boffa/NewFoundations.lean}{\code{Boffa/NewFoundations.lean}},
+the theorem \code{models} identifies satisfaction of the sentence
+theory with full Extensionality and every stratified Comprehension
+instance with arbitrary finite parameters.
+
+\subsection*{Public repository and native verification}
+
+The public repository is
+\href{https://github.com/zaljohar/HANSON-PROOF/tree/complete}{\code{zaljohar/HANSON-PROOF}, branch \code{complete}}.
+The recorded run checked commit
+\href{https://github.com/zaljohar/HANSON-PROOF/commit/51eb7bde2947d9a0f04963bf6f45733eb74949ca}{\code{51eb7bd}}
+with Lean 4.19.0 and the bundled sources at the pinned revisions,
+including Mathlib and the ProofWidgets JavaScript assets. The
+\href{https://github.com/zaljohar/HANSON-PROOF/actions/runs/49294550604}{GitHub Actions run}
+built all 336 component modules. The trust-zero kernel audit,
+the entry point, the frozen statements, and the semantic probes
+all passed. The audit covered 10,807 kernel-safe declarations and
+7,565 theorem constants. The axiom dependencies of
+\code{conNF\_of\_conZF} are
+\code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+\cite{repository,ci}
+
+To reproduce the native checks on Linux, run
+\mbox{\code{python3 scripts/verify.py}} from the repository root with
+Lean and Lake 4.19.0. The verifier selects \code{local.json} for the bundled sources.
+The Actions logs, source hashes, and check summary are in the
+\href{https://github.com/zaljohar/HANSON-PROOF/actions/runs/49294550604/artifacts/16755637050}{verification artifact}.
+All 349 source hashes in that artifact match the checkout used for
+the independent verification below.
+
+\subsection*{Independent checks}
+
+The separate verification archive records five groups of checks on
+the completed Lean 4.19.0 proof \cite{receipts}. The replay export has
+16 roots, including the original Boffa results, the countable
+$\NF$ models, and both implications leading to $\Con(\NF)$.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.14}
+\noindent
+\begin{tabularx}{\linewidth}{@{}p{.26\linewidth}X@{}}
+\toprule
+Check & Recorded result \\
+\midrule
+Statement comparator &
+Lake Comparator accepted 15 frozen statements, including four for $\NF$. \\
+\addlinespace[2pt]
+\code{leanchecker-paranoid} &
+Accepted the original Lean 4.19.0 export and its normalized version. \\
+\addlinespace[2pt]
+\code{con-leche} &
+Verified mode accepted 11,404 declarations in the original export. \\
+\addlinespace[2pt]
+\code{con-ron} &
+Verified mode accepted 11,404 declarations in the original export. \\
+\addlinespace[2pt]
+NanoDa and Lean4Lean &
+NanoDa accepted 11,908 declarations in the original export.
+Certificate-enabled Lean4Lean replayed 11,733 declarations from an
+empty environment and reached all 16 roots. \\
+\bottomrule
+\end{tabularx}
+\par\endgroup\medskip
+
+Con-leche and con-ron used the recorded compatibility builds for the
+Lean 4.19.0 export. Stock Lean4Lean also replayed the project
+modules against compiled imports. Lake Comparator used prebuilt
+exports and its Lean 4.36.0 driver. Its sandbox was disabled after
+UID-map setup failed in the verification environment. The archive
+records the input hashes, wrappers, and logs.
+
+The seven semantic audits cover language fidelity, axiom fidelity,
+the full schemas, the single-model construction, internal induction
+and recursion, transitive axiom dependencies, and syntactic relative
+consistency. The extended probes state the $\NF$ schema independently,
+check the collapse inside the supplied ambient model, and verify
+the final nonderivability statement for that reference theory.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.3em}
+\bibitem{original}
+\emph{A Power-Set Shift on Scott Cardinals: Boffa's Question and the
+Consistency of ZF}. \href{https://github.com/zaljohar/HANSON-PROOF/blob/51eb7bde2947d9a0f04963bf6f45733eb74949ca/paper/boffa-zfc.pdf}{Original manuscript}.
+\bibitem{question}
+Z. Al-Johar, MathOverflow question 516329, with comments by R. Holmes
+and J. D. Hamkins.
+\href{https://mathoverflow.net/q/516329}{MathOverflow discussion.}
+\bibitem{tree}
+M. Goldstern, J. Kellner, S. Shelah, and W. Wohofsky,
+\emph{Borel conjecture and dual Borel conjecture}, Lemma 1.10.
+\bibitem{holmes}
+M. R. Holmes, \emph{The equivalence of NF-style set theories with tangled
+type theories}, Section 5.
+\bibitem{jech}
+T. Jech, \emph{Set Theory}, third millennium edition, Chapter 13,
+on constructible hierarchies over sets.
+\bibitem{specker}
+E. P. Specker, \emph{Typical Ambiguity}, in Logic, Methodology and
+Philosophy of Science, Stanford University Press, 1962, pp.\ 116--123.
+\href{https://doi.org/10.1007/978-3-0348-9259-9_17}{Reprint}.
+\bibitem{holmeswilshaw}
+M. R. Holmes and S. Wilshaw, \emph{New Foundations is consistent},
+\href{https://arxiv.org/abs/1503.01406}{arXiv:1503.01406}.
+\bibitem{repository}
+\emph{HANSON-PROOF}, Lean source repository, branch \code{complete},
+commit \href{https://github.com/zaljohar/HANSON-PROOF/tree/51eb7bde2947d9a0f04963bf6f45733eb74949ca}{\code{51eb7bd}},
+14 December 2026.
+\bibitem{ci}
+\emph{Verify Boffa}, \href{https://github.com/zaljohar/HANSON-PROOF/actions/runs/49294550604}{GitHub Actions run 49294550604},
+14 December 2026.
+\bibitem{receipts}
+\emph{HANSON-PROOF NF Verification}, companion archive dated
+14 December 2026. The archive includes the independent checker
+exports, semantic probes, source manifest, and run receipts.
+\end{thebibliography}
+\end{document}
