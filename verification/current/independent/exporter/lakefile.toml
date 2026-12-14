@@ -1,0 +1,8 @@
+name = "export419"
+defaultTargets = ["leanexport419"]
+[[lean_lib]]
+name = "Export419"
+[[lean_exe]]
+name = "leanexport419"
+root = "Main"
+supportInterpreter = true

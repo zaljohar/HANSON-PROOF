@@ -1,0 +1,112 @@
+{
+  "local_import_cycles": 0,
+  "started_utc": "2026-12-14T03:35:45.304583+00:00",
+  "scope": "Forward and converse consistency implications, one-model Scott-cardinal shift, and all component modules.",
+  "component_module_count": 332,
+  "named_source_theorems": 3479,
+  "aggregate_import_coverage": "pass",
+  "source_scan": {
+    "status": "pass",
+    "forbidden_tokens": "\\b(?:sorry|sorryAx|admit|opaque|axiom|unsafe|native_decide|implemented_by|extern)\\b",
+    "hits": []
+  },
+  "checks": [
+    {
+      "name": "lean_version",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.034,
+      "log": "verification/current/lean_version.log"
+    },
+    {
+      "name": "lake_version",
+      "command": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.039,
+      "log": "verification/current/lake_version.log"
+    },
+    {
+      "name": "build",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "--no-cache",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.985,
+      "log": "verification/current/build.log"
+    },
+    {
+      "name": "kernel_axiom_audit",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 168.734,
+      "log": "verification/current/kernel_axiom_audit.log"
+    },
+    {
+      "name": "entry",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "Main.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.607,
+      "log": "verification/current/entry.log"
+    },
+    {
+      "name": "signatures",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "Signatures.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.715,
+      "log": "verification/current/signatures.log"
+    },
+    {
+      "name": "frozen_components",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "FrozenComponents.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.062,
+      "log": "verification/current/frozen_components.log"
+    }
+  ],
+  "independent_locks": "Frozen statement comparator only. External checkers are tracked separately.",
+  "BOFFA_DECLARATIONS": 25125,
+  "BOFFA_SAFE_DECLARATIONS": 10733,
+  "BOFFA_COMPILER_ARTIFACTS": 14392,
+  "BOFFA_THEOREM_CONSTANTS": 7504,
+  "BOFFA_AXIOMS": "[propext, Classical.choice, Quot.sound]",
+  "sources_unchanged_during_checks": true,
+  "finished_utc": "2026-12-14T03:38:45.529037+00:00",
+  "native_checks": "pass"
+}

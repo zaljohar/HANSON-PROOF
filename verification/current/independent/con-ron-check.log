@@ -1,0 +1,2 @@
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: declined: nonstandard structural Nat operation [at def Nat.ble, fold position 412] (--verified) t=1.216s
