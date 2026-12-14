@@ -66,11 +66,10 @@ see Holmes and Wilshaw \cite{holmeswilshaw}.
 
 For a set $x$ in a model $M$ of $\ZF$, write $\Sc^M(x)$ for the set of all
 sets of least internal rank that $M$ regards as equipotent to $x$. It is
-uniquely specified by a formula of pure set theory. Internal equinumerosity
+uniquely specified by a formula of pure set theory. The use of least-rank
+representatives is Scott's method \cite{scott}. Internal equinumerosity
 preserves the Scott cardinal, so $2^{\Sc^M(x)}$ denotes
-$\Sc^M(\Pow^M(x))$. This is the sense of cardinal exponentiation
-used in the original manuscript and in the discussion of Boffa’s question.
-\cite{original,question}
+$\Sc^M(\Pow^M(x))$.
 
 \begin{theorem}[Boffa's Scott-cardinal shift]\label{thm:main}
 If $\Con(\ZF)$, there are a countable $M\models\ZF$, an external
@@ -82,6 +81,14 @@ The theory $T_{\mathrm B}$ consisting of the pure membership axioms of $\ZF$
 and a sentence asserting the existence of this shift in the expanded
 structure is equiconsistent with $\ZF$.
 \end{theorem}
+
+Al-Johar posed the Scott-cardinal question on MathOverflow
+\cite{question}, where Holmes attributed it to Maurice Boffa
+\cite{holmescomment}. Boffa's earlier work treats the consistency
+problem for $\NF$ and the use of external automorphisms for $\NF$ with
+urelements \cite{boffa1977,boffa1988}. The graph-forcing argument here
+follows the four-page manuscript \cite{original}. Hanson recounts
+how that argument came about in his comment \cite{hansoncomment}.
 
 The expansion has a binary predicate for the graph of $j$. Its additional
 sentence says that the predicate is a total bijection, that it preserves and
@@ -226,7 +233,8 @@ quotient $Q=W[K]$ for
 \[
 \mathbb P=\Fn_{<\kappa}(I\times\kappa\times\kappa,2)^W,
 \]
-ordered by reverse inclusion. All closure and decision recursions
+ordered by reverse inclusion. The forcing method goes back to Cohen
+\cite{cohen1963,cohen1964}. All closure and decision recursions
 here are in $W$. Given a name for a subset of $D$ and a condition
 forcing that it is such a subset, enumerate $D$ by a well-order
 of length below $\kappa$ and successively decide each membership
@@ -450,7 +458,7 @@ This proves Theorem~\ref{thm:main}.
 \section{From the Scott-cardinal shift to a model of \texorpdfstring{$\NF$}{NF}}
 \label{sec:nf}
 
-Quine's $\NF$ uses equality and one binary membership relation.
+Quine's $\NF$ uses equality and one binary membership relation \cite{quine}.
 Its axioms are full Extensionality and the universal closures of
 all instances of stratified Comprehension. A formula is stratified
 if we can assign a natural number to each variable, after renaming
@@ -752,15 +760,49 @@ check the collapse inside the supplied ambient model, and verify
 the final nonderivability statement for that reference theory.
 
 \clearpage
+\begingroup
+\small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{.3em}
+\setlength{\itemsep}{.1em}
 \bibitem{original}
 \emph{A Power-Set Shift on Scott Cardinals: Boffa's Question and the
 Consistency of ZF}. \href{https://github.com/zaljohar/HANSON-PROOF/blob/51eb7bde2947d9a0f04963bf6f45733eb74949ca/paper/boffa-zfc.pdf}{Original manuscript}.
 \bibitem{question}
-Z. Al-Johar, MathOverflow question 516329, with comments by R. Holmes
-and J. D. Hamkins.
-\href{https://mathoverflow.net/q/516329}{MathOverflow discussion.}
+Z. Al-Johar, \emph{Can we have an external automorphism that sends the
+cardinality of a set to the cardinality of its powerset?}
+\href{https://mathoverflow.net/q/516329}{MathOverflow question 516329},
+with discussion including a \href{https://mathoverflow.net/questions/516329#comment1350121_516329}{comment by J. D. Hamkins}.
+\bibitem{holmescomment}
+R. Holmes, \href{https://mathoverflow.net/questions/516329#comment1350324_516329}{comment attributing the question to Maurice Boffa},
+MathOverflow question 516329, 29 October 2026.
+\bibitem{hansoncomment}
+J. E. Hanson, \href{https://mathoverflow.net/questions/516329#comment1356788_516329}{comment describing the four-page precursor},
+MathOverflow question 516329, 13 December 2026.
+\bibitem{boffa1977}
+M. Boffa, \emph{The consistency problem for NF}, J. Symbolic Logic
+\textbf{42} (1977), no.~2, 215--220.
+\href{https://doi.org/10.2307/2272122}{DOI}.
+\bibitem{boffa1988}
+M. Boffa, \emph{ZFJ and the Consistency Problem for NF}, Jahrbuch der
+Kurt G\"odel Gesellschaft, Vienna, 1988, 102--106.
+\href{https://plato.stanford.edu/entries/quine-nf/#Bib}{Bibliographic entry}.
+\bibitem{scott}
+D. Scott, \emph{Definitions by abstraction in axiomatic set theory},
+abstract in V. L. Klee, Jr., \emph{The June Meeting in Vancouver},
+Bull. Amer. Math. Soc. \textbf{61} (1955), no.~5, p.~442.
+\href{https://doi.org/10.1090/S0002-9904-1955-09941-5}{Meeting report}.
+\bibitem{quine}
+W. V. Quine, \emph{New Foundations for Mathematical Logic}, Amer. Math. Monthly
+\textbf{44} (1937), no.~2, 70--80.
+\href{https://doi.org/10.1080/00029890.1937.11987928}{DOI}.
+\bibitem{cohen1963}
+P. J. Cohen, \emph{The Independence of the Continuum Hypothesis},
+Proc. Natl. Acad. Sci. USA \textbf{50} (1963), no.~6, 1143--1148.
+\href{https://doi.org/10.1073/pnas.50.6.1143}{DOI}.
+\bibitem{cohen1964}
+P. J. Cohen, \emph{The Independence of the Continuum Hypothesis, II},
+Proc. Natl. Acad. Sci. USA \textbf{51} (1964), no.~1, 105--110.
+\href{https://doi.org/10.1073/pnas.51.1.105}{DOI}.
 \bibitem{marker}
 D. Marker, \emph{Model Theory: An Introduction}, Graduate Texts in
 Mathematics 217, Springer, 2002.
@@ -816,4 +858,5 @@ commit \href{https://github.com/zaljohar/HANSON-PROOF/tree/51eb7bde2947d9a0f0496
 14 December 2026. The archive includes the independent checker
 exports, semantic probes, source manifest, and run receipts.
 \end{thebibliography}
+\endgroup
 \end{document}
