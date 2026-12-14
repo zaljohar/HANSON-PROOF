@@ -89,6 +89,13 @@ theorem congr (hz : ZFModel E) {x y c : M} (h : Equip E x y) (hc : Scott E x c) 
   simp only [he] at hc
   exact hc
 
+theorem equip_of_same_scott (hz : ZFModel E) {x y c : M}
+    (hx : Scott E x c) (hy : Scott E y c) : Equip E x y := by
+  obtain ⟨α, ⟨z, hxz, hzα⟩, _, hxc⟩ := hx
+  obtain ⟨_, _, _, hyc⟩ := hy
+  have hzc := (hxc z).mpr ⟨hxz, hzα⟩
+  exact trans hz hxz (symm hz ((hyc z).mp hzc).1)
+
 theorem unique (hz : ZFModel E) {x c d : M} (hc : Scott E x c) (hd : Scott E x d) :
     c = d := by
   obtain ⟨α,ha,hma,ha'⟩ := hc

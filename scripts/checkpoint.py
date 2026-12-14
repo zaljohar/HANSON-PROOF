@@ -13,10 +13,11 @@ out=Path(sys.argv[1]) if len(sys.argv)>1 else root.parent
 out.mkdir(parents=True,exist_ok=True)
 stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 path=out/f'BoffaLean_{stamp}.zip'
-files=[p for p in root.iterdir() if p.is_file() and p.suffix in {'.lean','.toml','.json','.md'}]+[root/'lean-toolchain']
+files=[p for p in root.iterdir() if p.is_file() and p.suffix in {'.lean','.toml','.json','.md'}]+[root/'lean-toolchain',root/'.gitignore']
 for s in ['Boffa','scripts','reference','verification/current','.lake/packages']:
     for p in (root/s).rglob('*'):
         if not p.is_file() or p.suffix in ('.olean','.ilean','.pyc'):continue
+        if '.git' in p.relative_to(root/s).parts:continue
         if '.lake' in p.relative_to(root/s).parts and 'proofwidgets/.lake/build/js/' not in str(p):continue
         if s=='Boffa' and p.suffix!='.lean':continue
         files.append(p)

@@ -63,9 +63,19 @@ def lean_code(text):
 
 
 sources = sorted((ROOT / "Boffa").glob("*.lean"))
+semantic_checks = Path("verification/current/semantic/SemanticChecks.lean")
+bundle_manifest = ROOT / "local.json"
+bundle_packages = json.loads(bundle_manifest.read_text())["packages"]
+has_source_bundle = bool(bundle_packages) and all(
+    (ROOT / package["dir"] / package["configFile"]).is_file()
+    and not (ROOT / package["dir"] / ".git").exists()
+    for package in bundle_packages
+)
+lake = ["lake", "--packages=local.json"] if has_source_bundle else ["lake"]
 review_files = sources + [ROOT / n for n in
     ("Boffa.lean", "Main.lean", "Audit.lean", "Signatures.lean",
-     "FrozenComponents.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain", "scripts/verify.py", "local.json")]
+     "FrozenComponents.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain", "scripts/verify.py",
+     "scripts/checkpoint.py", "local.json", ".gitignore", semantic_checks)]
 before = {str(p.relative_to(ROOT)): digest(p) for p in review_files}
 
 # Check import coverage: no Boffa source module may escape the aggregate import.
@@ -105,6 +115,7 @@ result = {
     "local_import_cycles": 0,
     "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     "scope": "Forward and converse consistency implications, one-model Scott-cardinal shift, and all component modules.",
+    "dependency_manifest": "local.json" if has_source_bundle else "lake-manifest.json",
     "component_module_count": len(sources),
     "named_source_theorems": named_theorems,
     "aggregate_import_coverage": "pass",
@@ -133,11 +144,19 @@ def run(label, args):
 
 run("lean_version", ["lean", "--version"])
 run("lake_version", ["lake", "--version"])
-run("build", ["lake", "--packages=local.json", "--no-cache", "build"])
-run("kernel_axiom_audit", ["lake", "--packages=local.json", "env", "lean", "--trust=0", "Audit.lean"])
-run("entry", ["lake", "--packages=local.json", "env", "lean", "--trust=0", "Main.lean"])
-run("signatures", ["lake", "--packages=local.json", "env", "lean", "--trust=0", "Signatures.lean"])
-run("frozen_components", ["lake", "--packages=local.json", "env", "lean", "--trust=0", "FrozenComponents.lean"])
+expected_version = (ROOT / "lean-toolchain").read_text().strip().split(":v")[-1]
+reported_version = re.search(r"Lean \(version ([^,]+),", (OUT / "lean_version.log").read_text())
+if reported_version is None or reported_version.group(1) != expected_version:
+    raise SystemExit(f"Verification requires Lean {expected_version} as pinned in lean-toolchain")
+if not has_source_bundle:
+    run("proofwidgets_release", lake + ["build", "proofwidgets:release"])
+run("build", lake + ["--no-cache", "build"])
+lean_check = lake + ["env", "lean", "--trust=0"]
+run("kernel_axiom_audit", lean_check + ["Audit.lean"])
+run("entry", lean_check + ["Main.lean"])
+run("signatures", lean_check + ["Signatures.lean"])
+run("frozen_components", lean_check + ["FrozenComponents.lean"])
+run("semantic_checks", lean_check + [str(semantic_checks)])
 
 audit = (OUT / "kernel_axiom_audit.log").read_text()
 if "AXIOM_AUDIT_PASS" not in audit:
