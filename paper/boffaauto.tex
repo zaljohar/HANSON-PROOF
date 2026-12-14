@@ -46,11 +46,10 @@ undefinable in the pure membership language, even with parameters.
 
 For a set $x$ in a model $M$ of $\ZF$, write $\Sc^M(x)$ for the set of all
 sets of least internal rank that $M$ regards as equipotent to $x$. It is
-uniquely specified by a formula of pure set theory. Internal equinumerosity
+uniquely specified by a formula of pure set theory. The use of least-rank
+representatives is Scott's method \cite{scott}. Internal equinumerosity
 preserves the Scott cardinal, so $2^{\Sc^M(x)}$ denotes
-$\Sc^M(\Pow^M(x))$. This is the sense of cardinal exponentiation
-used in the original manuscript and in the discussion of Boffa’s question.
-\cite{original,question}
+$\Sc^M(\Pow^M(x))$.
 
 \begin{theorem}\label{thm:main}
 If $\Con(\ZF)$, there are a countable $M\models\ZF$, an external
@@ -62,6 +61,14 @@ The theory $T_{\mathrm B}$ consisting of the pure membership axioms of $\ZF$
 and a sentence asserting the existence of this shift in the expanded
 structure is equiconsistent with $\ZF$.
 \end{theorem}
+
+Al-Johar posed the Scott-cardinal question on MathOverflow
+\cite{question}, where Holmes attributed it to Maurice Boffa
+\cite{holmescomment}. Boffa's earlier work on the consistency problem
+and external automorphisms provides historical context
+\cite{boffa1977,boffa1988}. The colored-graph argument follows the
+four-page manuscript \cite{original} discussed by Hanson
+\cite{hansoncomment}.
 
 The expansion has a binary predicate for the graph of $j$. Its additional
 sentence says that the predicate is a total bijection, that it preserves and
@@ -75,8 +82,8 @@ relevant model.
 \section{Constructible Choice and the sequence lemma}
 
 Countable Henkin completeness supplies a countable model of $\ZF$ from
-$\Con(\ZF)$. Its empty-seed constructible hierarchy is a countable
-model of $\ZFC$. In Lean, set satisfaction is defined for the model's own
+$\Con(\ZF)$ \cite[Ch.~3]{marker}. Its empty-seed constructible hierarchy
+is a countable model of $\ZFC$ \cite[Ch.~13]{jech}. In Lean, set satisfaction is defined for the model's own
 finite instruction programs. The empty-seed inner model computes the same
 program satisfaction and the same hierarchy stages. It therefore sees
 each of its sets as constructible. Within that model, any set of elements
@@ -99,12 +106,15 @@ type as $s$.
 
 \begin{proof}
 Begin with a countable model of $\ZFC$ and a free ultrafilter on its
-$\omega$. Use the tree forcing of finite increasing sequences, with
-subtrees stronger and an ultrafilter-large set of immediate successors
-at each splitting node. The union of generic stems gives a total,
+$\omega$ \cite[Ch.~7]{jech}. Use the constant-ultrafilter case of
+ultralaver forcing \cite[\S1.A]{tree}, with trees of finite increasing
+sequences, subtrees stronger, and an ultrafilter-large set of immediate
+successors at each node at or above the stem. The union of generic stems gives a total,
 strictly increasing branch $r$.
 
-Pure decision keeps the stem fixed \cite{tree}. To see the role of
+Pure decision keeps the stem fixed by Blass's theorem
+\cite[Theorem~9]{blass}, in the ultralaver formulation of Goldstern
+et~al.\ \cite[Lemma~1.10]{tree}. To see the role of
 the ultrafilter, mark a node if some subtree with that node as stem
 decides the formula. If a large set of successors is marked, a large
 subset gives the same decision. Joining the witnessing trees then gives
@@ -120,13 +130,14 @@ gives a subtree of $T$. Prefixing also identifies the cone below $R$
 with the cone below that prefixed tree. The induced action on names
 sends the branch name in the first cone to a name whose value is the
 tail of the branch in the second cone. Both tops refine $T$, so the
-forcing truth lemma gives agreement on the entire list in a single
+forcing truth lemma \cite[Ch.~14]{jech} gives agreement on the entire list in a single
 generic model. Lean proves the cone action for hereditary names,
 including its transport of forcing for each standard formula.
 
 This gives finite satisfiability of the required type agreement.
-In the formalization, an ultraproduct over a nonprincipal filter
-followed by a countable elementary substructure gives the stated $W$.
+In the formalization, \L o\'s's theorem for an ultraproduct over a
+nonprincipal ultrafilter \cite{changkeisler}, followed by a countable
+elementary substructure \cite[Ch.~3]{marker}, gives the stated $W$.
 \end{proof}
 
 \section{A uniformly defined colored graph}
@@ -170,8 +181,13 @@ quotient $Q=W[K]$ for
 \[
 \mathbb P=\Fn_{<\kappa}(I\times\kappa\times\kappa,2)^W,
 \]
-ordered by reverse inclusion. The internal decision recursion shows
-that every subset of $D$ in the extension is old. For $x\in I$ and
+ordered by reverse inclusion. The forcing method goes back to Cohen
+\cite{cohen1963,cohen1964}. The usual closure argument, carried out
+by internal decision recursion, shows that every subset of $D$ in
+the extension is old \cite[Ch.~15]{jech}. For the forcing theorem and
+the Boolean-valued form of the name quotient, see
+\cite[Ch.~14]{jech} and \cite[\S2, Lemma~10]{hamkinsseabold}, respectively.
+For $x\in I$ and
 $i<\kappa$ let $r_{x,i}$ be the row of the generic bit function at
 $(x,i)$. Distinct rows are forced to differ. Replace $x$ by the pure
 set $A_x=\{r_{x,i}:i<\kappa\}$ and retain the edges and colors in
@@ -179,7 +195,7 @@ the resulting graph code $A$. The copying map is available in $Q$.
 Let $N=L^Q(A)$, starting from $\TC(\{A\})$ and iterating set
 definability and unions. Write $X_u$ for the copy of $X_u^0$ in $N$.
 Internal reflection for each standard formula yields all instances of
-Separation and Replacement in $N$. \cite{jech}
+Separation and Replacement in $N$ \cite[Ch.~13, p.~193]{jech}.
 
 \begin{lemma}[Finite support]\label{lem:support}
 For $Z\subseteq X_u$ in $N$, the pullback
@@ -216,7 +232,8 @@ that fixes the chosen row coordinates and makes the translate of $p$
 compatible with $p$. The displacement is possible using the internal
 cardinality bound on the coordinates used by a condition. The induced
 action on hereditary names fixes the named copied graph and every
-parameter of the definition. It transports the forced readout for
+parameter of the definition. By the forcing symmetry lemma
+\cite[Lemma~2.4]{karagila}, it transports the forced readout for
 $\bar x$ to the readout for $g\bar x$. A common strengthening of
 $p$ and its translate identifies the two membership tests, giving
 $\bar x\in Y$ if and only if $g\bar x\in Y$.
@@ -251,20 +268,21 @@ subset in $N$. Thus the decoder is onto the internal power set.
 Taking direct images along $f$ and inverse images along $d$ gives
 injections both ways between $\Pow^N(X_t)$ and
 $\Pow^N(\Pow^N(X_u))$. Internal Cantor--Bernstein gives their
-equinumerosity. If $c_u=\Sc^N(\Pow^N(X_u))$, this says
+equinumerosity \cite[Ch.~3]{jech}. If $c_u=\Sc^N(\Pow^N(X_u))$, this says
 \[
 c_{u^{-}}=2^{c_u}\quad\text{in }N.
 \]
-This is the cardinal assignment along the tail arrows. \cite{holmes}
+This is the cardinal assignment along the tail arrows \cite[\S5]{holmes}.
 
 For each standard membership formula $\varphi(v,w)$, the assertion
 that the top condition forces $L(\dot A)\models\varphi(\check u,\dot A)$
 is expressed by a parameter-free ground formula in $u$. Uniform
 definability of the graph and of the forcing recipe supplies this
-formula. The top condition decides the assertion. A row-label
+formula \cite[Ch.~14]{jech}. The top condition decides the assertion. A row-label
 permutation can make any given pair of conditions compatible while
 fixing the named graph and every checked parameter. Two opposite
-decisions would contradict forcing symmetry. Lemma~\ref{lem:tail}
+decisions would contradict forcing symmetry \cite[Lemma~2.4]{karagila}.
+Lemma~\ref{lem:tail}
 therefore transfers the type agreement to $(s,A)$ and $(s^{-},A)$
 in $N$.
 
@@ -272,7 +290,7 @@ Extend the partial elementary map $(s,A)\mapsto(s^{-},A)$ to a single
 automorphism $j$ of a countable elementary extension $M$ of $N$.
 At a domain step realize the transported type in a countable
 elementary extension, using finite satisfiability over the elementary
-diagram. Alternate with range steps for the inverse map and take the
+diagram \cite[Ch.~3]{marker}. Alternate with range steps for the inverse map and take the
 elementary union. The tuple domains are uniformly defined from their
 indices and $A$, so $j$ carries the image of $X_s$ to the image of
 $X_{s^{-}}$. Elementarity preserves the internal power-set relations,
@@ -285,7 +303,8 @@ shift in $M$.
 \section{Syntactic consistency and further consequences}
 
 The development connects its natural-deduction presentation to
-countable models by soundness and countable Henkin completeness.
+countable models by soundness and countable Henkin completeness
+\cite[Ch.~3]{marker}.
 The model just constructed witnesses the expanded theory
 $T_{\mathrm B}$, proving $\Con(\ZF)\Rightarrow\Con(T_{\mathrm B})$.
 Every pure $\ZF$ derivation translates into a derivation in
@@ -322,7 +341,7 @@ there is no internal injection in the reverse direction. In particular,
 the $c_n$ are pairwise distinct. The proof uses iterates of $j$ for
 nonnegative indices and iterates of $j^{-1}$ for negative indices.
 The strict comparison uses the internal form of Cantor's argument and
-Cantor--Bernstein.
+Cantor--Bernstein \cite[Ch.~3]{jech}.
 
 \section{Lean verification and reproduction}
 
@@ -367,7 +386,7 @@ The public repository is
 \href{https://github.com/zaljohar/HANSON-PROOF}{\code{zaljohar/HANSON-PROOF}}.
 The recorded run checked commit
 \href{https://github.com/zaljohar/HANSON-PROOF/commit/30f028986de642740c8dc32e5e98e7b645fa2b9c}{\code{30f0289}}
-with Lean 4.19.0 and the bundled sources at the pinned revisions,
+with Lean 4.19.0 \cite{lean4} and the bundled sources at the pinned revisions,
 including Mathlib and the ProofWidgets JavaScript assets. The
 \href{https://github.com/zaljohar/HANSON-PROOF/actions/runs/49272088129}{GitHub Actions run}
 built all 335 component modules. The trust-zero kernel audit, the
@@ -422,29 +441,97 @@ empty environment using the eleven roots in the original module objects. \\
 \par\endgroup\medskip
 
 Con-leche and con-ron used compatibility builds. The stock versions
-stop at the older encoding of \code{Nat.ble}. Stock Lean4Lean replayed the project against compiled
-imports. Lake Comparator used static exports with its sandbox disabled.
+stop at the older encoding of \code{Nat.ble}. Stock Lean4Lean
+\cite{lean4lean} replayed the project against compiled imports.
+Lake Comparator used static exports with its sandbox disabled.
 All five groups also passed on a separate Lean 4.36.0 compatibility
 port. The archive records the replay inputs, patches, and logs.
 
-\begin{thebibliography}{9}
-\setlength{\itemsep}{.3em}
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.1em}
 \bibitem{original}
 \emph{A Power-Set Shift on Scott Cardinals: Boffa's Question and the
-Consistency of ZF}. Original manuscript supplied with this project.
+Consistency of ZF}. \href{https://github.com/zaljohar/HANSON-PROOF/blob/51eb7bde2947d9a0f04963bf6f45733eb74949ca/paper/boffa-zfc.pdf}{Original manuscript}.
 \bibitem{question}
-Z. Al-Johar, MathOverflow question 516329, with comments by R. Holmes
-and J. D. Hamkins.
-\href{https://mathoverflow.net/q/516329}{MathOverflow discussion.}
+Z. Al-Johar, \emph{Can we have an external automorphism that sends the
+cardinality of a set to the cardinality of its powerset?}
+\href{https://mathoverflow.net/q/516329}{MathOverflow question 516329},
+with discussion including a \href{https://mathoverflow.net/questions/516329#comment1350121_516329}{comment by J. D. Hamkins}.
+\bibitem{holmescomment}
+R. Holmes, \href{https://mathoverflow.net/questions/516329#comment1350324_516329}{comment attributing the question to Maurice Boffa},
+MathOverflow question 516329, 29 October 2026.
+\bibitem{hansoncomment}
+J. E. Hanson, \href{https://mathoverflow.net/questions/516329#comment1356788_516329}{comment describing the four-page precursor},
+MathOverflow question 516329, 13 December 2026.
+\bibitem{boffa1977}
+M. Boffa, \emph{The consistency problem for NF}, J. Symbolic Logic
+\textbf{42} (1977), no.~2, 215--220.
+\href{https://doi.org/10.2307/2272122}{DOI}.
+\bibitem{boffa1988}
+M. Boffa, \emph{ZFJ and the Consistency Problem for NF}, Jahrbuch der
+Kurt G\"odel Gesellschaft, Vienna, 1988, 102--106.
+\href{https://plato.stanford.edu/entries/quine-nf/#Bib}{Bibliographic entry}.
+\bibitem{scott}
+D. Scott, \emph{Definitions by abstraction in axiomatic set theory},
+abstract in V. L. Klee, Jr., \emph{The June Meeting in Vancouver},
+Bull. Amer. Math. Soc. \textbf{61} (1955), no.~5, p.~442.
+\href{https://doi.org/10.1090/S0002-9904-1955-09941-5}{Meeting report}.
+\bibitem{cohen1963}
+P. J. Cohen, \emph{The Independence of the Continuum Hypothesis},
+Proc. Natl. Acad. Sci. USA \textbf{50} (1963), no.~6, 1143--1148.
+\href{https://doi.org/10.1073/pnas.50.6.1143}{DOI}.
+\bibitem{cohen1964}
+P. J. Cohen, \emph{The Independence of the Continuum Hypothesis, II},
+Proc. Natl. Acad. Sci. USA \textbf{51} (1964), no.~1, 105--110.
+\href{https://doi.org/10.1073/pnas.51.1.105}{DOI}.
+\bibitem{marker}
+D. Marker, \emph{Model Theory: An Introduction}, Graduate Texts in
+Mathematics 217, Springer, 2002.
+\href{https://doi.org/10.1007/0-387-22734-2_3}{Chapter 3, ``Basic Techniques.''}
+\bibitem{changkeisler}
+C. C. Chang and H. J. Keisler, \emph{Model Theory}, 3rd ed., Studies in Logic
+and the Foundations of Mathematics 73, North-Holland, 1990.
+\href{https://books.google.com/books?vid=ISBN0444880542}{Book record}.
+\bibitem{jech}
+T. Jech, \emph{Set Theory}, third millennium edition, revised and
+expanded, Springer, 2003. Chapters 3, ``Cardinal Numbers,'' and 7,
+``Filters, Ultrafilters and Boolean Algebras,'' and Chapters
+\href{https://doi.org/10.1007/3-540-44761-X_13}{13, ``Constructible Sets,''}
+\href{https://doi.org/10.1007/3-540-44761-X_14}{14, ``Forcing,''} and
+\href{https://doi.org/10.1007/3-540-44761-X_15}{15, ``Applications of Forcing.''}
 \bibitem{tree}
 M. Goldstern, J. Kellner, S. Shelah, and W. Wohofsky,
-\emph{Borel conjecture and dual Borel conjecture}, Lemma 1.10.
+\emph{Borel Conjecture and Dual Borel Conjecture}, Trans. Amer. Math. Soc.
+\textbf{366} (2014), no.~1, 245--307.
+\href{https://doi.org/10.1090/S0002-9947-2013-05783-2}{DOI}.
+\bibitem{blass}
+A. Blass, \emph{Selective ultrafilters and homogeneity}, Ann. Pure Appl. Logic
+\textbf{38} (1988), no.~3, 215--255.
+\href{https://doi.org/10.1016/0168-0072(88)90027-9}{DOI}.
+\bibitem{hamkinsseabold}
+J. D. Hamkins and D. E. Seabold, \emph{Well-founded Boolean ultrapowers as
+large cardinal embeddings}, 2012.
+\href{https://arxiv.org/abs/1206.6075}{arXiv:1206.6075}.
+\bibitem{karagila}
+A. Karagila, \emph{Iterating symmetric extensions}, J. Symbolic Logic
+\textbf{84} (2019), no.~1, 123--159.
+\href{https://doi.org/10.1017/jsl.2018.73}{DOI}.
 \bibitem{holmes}
-M. R. Holmes, \emph{The equivalence of NF-style set theories with tangled
-type theories}, Section 5.
-\bibitem{jech}
-T. Jech, \emph{Set Theory}, third millennium edition, Chapter 13,
-on constructible hierarchies over sets.
+M. R. Holmes, \emph{The equivalence of NF-style set theories with
+``tangled'' type theories; the construction of $\omega$-models of
+predicative NF (and more)}, J. Symbolic Logic \textbf{60} (1995),
+no.~1, 178--190. \href{https://doi.org/10.2307/2275515}{DOI}.
+\bibitem{lean4}
+L. de Moura and S. Ullrich, \emph{The Lean 4 Theorem Prover and Programming
+Language}, in Automated Deduction---CADE 28, Lecture Notes in Computer
+Science 12699, Springer, 2021, pp.\ 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{DOI}.
+\bibitem{lean4lean}
+M. Carneiro, \emph{Lean4Lean: Verifying a Typechecker for Lean, in Lean},
+2024. \href{https://arxiv.org/abs/2403.14064}{arXiv:2403.14064}.
 \bibitem{repository}
 \emph{HANSON-PROOF}, Lean source repository, commit
 \href{https://github.com/zaljohar/HANSON-PROOF/tree/30f028986de642740c8dc32e5e98e7b645fa2b9c}{\code{30f0289}},
@@ -457,4 +544,5 @@ on constructible hierarchies over sets.
 14 December 2026. Independent checker inputs and receipts are under
 \nolinkurl{verification/current/independent/}.
 \end{thebibliography}
+\endgroup
 \end{document}
