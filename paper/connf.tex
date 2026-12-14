@@ -84,11 +84,13 @@ structure is equiconsistent with $\ZF$.
 
 Al-Johar posed the Scott-cardinal question on MathOverflow
 \cite{question}, where Holmes attributed it to Maurice Boffa
-\cite{holmescomment}. Boffa's earlier work treats the consistency
-problem for $\NF$ and the use of external automorphisms for $\NF$ with
-urelements \cite{boffa1977,boffa1988}. The graph-forcing argument here
-follows the four-page manuscript \cite{original}. Hanson recounts
-how that argument came about in his comment \cite{hansoncomment}.
+\cite{holmescomment}. Tupailo also records the existence question as
+Boffa's conjecture and discusses external forcing as an approach
+\cite[p.~3119]{tupailo2006}. Boffa's earlier work gives related
+consistency reductions and automorphism constructions
+\cite{boffa1977,boffa1988}. The graph-forcing argument here follows the
+four-page manuscript \cite{original} discussed by Hanson
+\cite{hansoncomment}.
 
 The expansion has a binary predicate for the graph of $j$. Its additional
 sentence says that the predicate is a total bijection, that it preserves and
@@ -132,7 +134,7 @@ type as $s$.
 
 \begin{proof}
 Begin with a countable model of $\ZFC$ and a free ultrafilter on its
-$\omega$. Use the constant-ultrafilter case of ultralaver forcing
+$\omega$ \cite[Ch.~7]{jech}. Use the constant-ultrafilter case of ultralaver forcing
 \cite[\S1.A]{tree}, with trees of finite increasing sequences, subtrees
 stronger, and an ultrafilter-large set of immediate successors at each
 node at or above the stem. The union of generic stems gives a total,
@@ -172,8 +174,9 @@ and tail conditions, and the equivalence of each unary pure formula
 on the two named objects. The preceding construction gives finite
 satisfiability. Compactness and downward L\"owenheim--Skolem give the
 countable $W$ with full type agreement \cite[Ch.~3]{marker}.
-The formalization implements the compactness step by an ultraproduct
-and a countable elementary substructure.
+The formalization applies \L o\'s's theorem to an ultraproduct
+\cite{changkeisler} and takes a countable elementary substructure
+\cite[Ch.~3]{marker}.
 \end{proof}
 
 \section{A uniformly defined colored graph}
@@ -468,6 +471,13 @@ The formulas to be comprehended may have arbitrary finite tuples
 of parameters. These types are assigned to syntax in the external
 metatheory.
 
+The implication from a cardinal-shifting membership automorphism to
+$\NF$ consistency is Boffa's criterion \cite{boffa1988}, as stated
+by Tupailo \cite[p.~3119]{tupailo2006}. The following lemma proves
+the implication for the internal Scott cardinals of
+Theorem~\ref{thm:main}, using an explicit membership relation and
+ordinary Separation in the ambient model.
+
 \begin{lemma}[Collapse along a Boffa shift]\label{lem:collapse}
 Let $M$ be a model of $\ZF$ with a membership automorphism $j$ and
 an $x\in M$ satisfying the shift of Theorem~\ref{thm:main}. There is
@@ -589,9 +599,8 @@ structure $(D,\varepsilon)$ satisfies every instance of
 stratified Comprehension.
 \end{proof}
 
-The lemma gives the type collapse directly. It is the use of type
-shift associated with Specker's typical ambiguity theorem
-\cite{specker}. From $\Con(T_{\mathrm B})$, countable first-order
+The type shift is the one associated with Specker's typical ambiguity
+theorem \cite{specker}. From $\Con(T_{\mathrm B})$, countable first-order
 completeness gives a model of $T_{\mathrm B}$, and its graph
 predicate yields precisely a membership automorphism with the
 Scott-cardinal shift. The lemma yields a countable $\NF$ model,
@@ -604,6 +613,15 @@ already supplies that data. Thus
 \]
 which proves Theorem~\ref{thm:nf}. Specker's theorem that $\NF$ refutes
 the Axiom of Choice applies to the resulting model \cite{speckerchoice}.
+
+Related consistency arguments place different conditions on the
+model used for the reduction. Tupailo reduces $\NF$ consistency
+to a fixed-point principle over an extension of $\NF$ with urelements
+\cite{tupailo2007} and uses forcing to establish consistency for
+a fragment based on strictly impredicative comprehension
+\cite{tupailo2010}. Tzouvaras gives a forcing criterion for obtaining
+a type-shifting automorphism of a model of simple type theory
+\cite{tzouvaras}.
 
 \section{Further consequences of the shift}
 
@@ -691,7 +709,7 @@ The public repository is
 \href{https://github.com/zaljohar/HANSON-PROOF/tree/complete}{\code{zaljohar/HANSON-PROOF}, branch \code{complete}}.
 The recorded run checked commit
 \href{https://github.com/zaljohar/HANSON-PROOF/commit/51eb7bde2947d9a0f04963bf6f45733eb74949ca}{\code{51eb7bd}}
-with Lean 4.19.0 and the bundled sources at the pinned revisions,
+with Lean 4.19.0 \cite{lean4} and the bundled sources at the pinned revisions,
 including Mathlib and the ProofWidgets JavaScript assets. The
 \href{https://github.com/zaljohar/HANSON-PROOF/actions/runs/49294550604}{GitHub Actions run}
 built all 336 component modules. The trust-zero kernel audit,
@@ -709,6 +727,10 @@ The Actions logs, source hashes, and check summary are in the
 \href{https://github.com/zaljohar/HANSON-PROOF/actions/runs/49294550604/artifacts/16755637050}{verification artifact}.
 All 349 source hashes in that artifact match the checkout used for
 the independent verification below.
+
+Checkpoint~46 documents the earlier verification of the Scott-cardinal
+shift, with repository commit \code{30f0289} and its own Actions
+run \cite{shiftrepository,shiftci,checkpoint}.
 
 \subsection*{Independent checks}
 
@@ -746,7 +768,7 @@ empty environment and reached all 16 roots. \\
 \par\endgroup\medskip
 
 Con-leche and con-ron used the recorded compatibility builds for the
-Lean 4.19.0 export. Stock Lean4Lean also replayed the project
+Lean 4.19.0 export. Stock Lean4Lean \cite{lean4lean} also replayed the project
 modules against compiled imports. Lake Comparator used prebuilt
 exports and its Lean 4.36.0 driver. Its sandbox was disabled after
 UID-map setup failed in the verification environment. The archive
@@ -786,6 +808,12 @@ M. Boffa, \emph{The consistency problem for NF}, J. Symbolic Logic
 M. Boffa, \emph{ZFJ and the Consistency Problem for NF}, Jahrbuch der
 Kurt G\"odel Gesellschaft, Vienna, 1988, 102--106.
 \href{https://plato.stanford.edu/entries/quine-nf/#Bib}{Bibliographic entry}.
+\bibitem{tupailo2006}
+S. Tupailo, \emph{Set Theory, Automorphisms, and External Forcing},
+in \emph{Mini-Workshop: Logic, Combinatorics and Independence Results},
+Oberwolfach Reports \textbf{3} (2006), no.~4, Report 52/2006, p.~3119.
+\href{https://ems.press/content/serial-article-files/46082?nt=1#page=33}{Page 3119}.
+\href{https://doi.org/10.4171/OWR/2006/52}{Report DOI}.
 \bibitem{scott}
 D. Scott, \emph{Definitions by abstraction in axiomatic set theory},
 abstract in V. L. Klee, Jr., \emph{The June Meeting in Vancouver},
@@ -807,9 +835,14 @@ Proc. Natl. Acad. Sci. USA \textbf{51} (1964), no.~1, 105--110.
 D. Marker, \emph{Model Theory: An Introduction}, Graduate Texts in
 Mathematics 217, Springer, 2002.
 \href{https://doi.org/10.1007/0-387-22734-2_3}{Chapter 3, ``Basic Techniques.''}
+\bibitem{changkeisler}
+C. C. Chang and H. J. Keisler, \emph{Model Theory}, 3rd ed., Studies in Logic
+and the Foundations of Mathematics 73, North-Holland, 1990.
+\href{https://books.google.com/books?vid=ISBN0444880542}{Book record}.
 \bibitem{jech}
 T. Jech, \emph{Set Theory}, third millennium edition, revised and
-expanded, Springer, 2003. Chapter 3, ``Cardinal Numbers,'' and Chapters
+expanded, Springer, 2003. Chapters 3, ``Cardinal Numbers,'' and 7,
+``Filters, Ultrafilters and Boolean Algebras,'' and Chapters
 \href{https://doi.org/10.1007/3-540-44761-X_13}{13, ``Constructible Sets,''}
 \href{https://doi.org/10.1007/3-540-44761-X_14}{14, ``Forcing,''} and
 \href{https://doi.org/10.1007/3-540-44761-X_15}{15, ``Applications of Forcing.''}
@@ -843,9 +876,41 @@ Philosophy of Science, Stanford University Press, 1962, pp.\ 116--123.
 E. P. Specker, \emph{The Axiom of Choice in Quine's New Foundations for
 Mathematical Logic}, Proc. Natl. Acad. Sci. USA \textbf{39} (1953), no.~9,
 972--975. \href{https://doi.org/10.1073/pnas.39.9.972}{DOI}.
+\bibitem{tupailo2007}
+S. Tupailo, \emph{Monotone inductive definitions and consistency of New
+Foundations}, in C. Dimitracopoulos, L. Newelski, D. Normann, and J. R. Steel
+(eds.), \emph{Logic Colloquium 2005}, Lecture Notes in Logic 28, 2007,
+pp.\ 255--272. \href{https://doi.org/10.1017/CBO9780511546464.016}{DOI}.
+\bibitem{tupailo2010}
+S. Tupailo, \emph{Consistency of strictly impredicative NF and a little
+more \ldots}, J. Symbolic Logic \textbf{75} (2010), no.~4, 1326--1338.
+\href{https://doi.org/10.2178/jsl/1286198149}{DOI}.
+\bibitem{tzouvaras}
+A. Tzouvaras, \emph{A reduction of the NF consistency problem},
+J. Symbolic Logic \textbf{72} (2007), no.~1, 285--304.
+\href{https://doi.org/10.2178/jsl/1174668396}{DOI}.
 \bibitem{holmeswilshaw}
 M. R. Holmes and S. Wilshaw, \emph{NF is Consistent},
 \href{https://arxiv.org/abs/1503.01406}{arXiv:1503.01406}.
+\bibitem{lean4}
+L. de Moura and S. Ullrich, \emph{The Lean 4 Theorem Prover and Programming
+Language}, in Automated Deduction---CADE 28, Lecture Notes in Computer
+Science 12699, Springer, 2021, pp.\ 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{DOI}.
+\bibitem{lean4lean}
+M. Carneiro, \emph{Lean4Lean: Verifying a Typechecker for Lean, in Lean},
+2024. \href{https://arxiv.org/abs/2403.14064}{arXiv:2403.14064}.
+\bibitem{shiftrepository}
+\emph{HANSON-PROOF}, Lean source repository, commit
+\href{https://github.com/zaljohar/HANSON-PROOF/tree/30f028986de642740c8dc32e5e98e7b645fa2b9c}{\code{30f0289}},
+14 December 2026.
+\bibitem{shiftci}
+\emph{Verify Boffa}, \href{https://github.com/zaljohar/HANSON-PROOF/actions/runs/49272088129}{GitHub Actions run 49272088129},
+14 December 2026.
+\bibitem{checkpoint}
+\emph{Boffa Lean 4, checkpoint 46}, verification archive dated
+14 December 2026. Independent checker inputs and receipts are under
+\nolinkurl{verification/current/independent/}.
 \bibitem{repository}
 \emph{HANSON-PROOF}, Lean source repository, branch \code{complete},
 commit \href{https://github.com/zaljohar/HANSON-PROOF/tree/51eb7bde2947d9a0f04963bf6f45733eb74949ca}{\code{51eb7bd}},
