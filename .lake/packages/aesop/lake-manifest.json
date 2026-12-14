@@ -1,0 +1,15 @@
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "f5d04a9c4973d401c8c92500711518f7c656f034",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v4.19.0",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "aesop",
+ "lakeDir": ".lake"}
