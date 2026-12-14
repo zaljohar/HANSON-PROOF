@@ -1,0 +1,60 @@
+name: Verify Boffa
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install Lean 4.19.0
+        shell: bash
+        run: |
+          toolchain="$RUNNER_TEMP/lean-4.19.0-linux"
+          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl --fail --show-error --silent --location --retry 3 \
+            --output "$archive" \
+            "https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          test -x "$toolchain/bin/lean"
+          echo "$toolchain/bin" >> "$GITHUB_PATH"
+
+      - name: Verify the proof with bundled dependencies
+        shell: bash
+        run: |
+          python3 scripts/verify.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          receipt = Path('verification/current/checks.json')
+          checks = json.loads(receipt.read_text())
+          if checks['native_checks'] != 'pass' or checks['dependency_manifest'] != 'local.json':
+              raise SystemExit('The proof did not pass using the bundled dependencies')
+          PY
+
+      - name: Upload verification receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: boffa-lean-verification
+          if-no-files-found: error
+          path: |
+            verification/current/checks.json
+            verification/current/source-sha256.json
+            verification/current/build.log
+            verification/current/kernel_axiom_audit.log
+            verification/current/entry.log
+            verification/current/signatures.log
+            verification/current/frozen_components.log
+            verification/current/semantic_checks.log

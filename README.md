@@ -11,9 +11,9 @@ lean --version
 python3 scripts/verify.py
 ```
 
-In a GitHub checkout, Lake fetches the pinned dependencies under the ignored `.lake/` directory. The verification script fetches the pinned ProofWidgets release for its JavaScript assets before it builds the proof. For a manual source build, run `lake build proofwidgets:release` before `lake --no-cache build`.
+This repository includes the nine pinned dependency source trees under `.lake/packages/`, including Mathlib and the built ProofWidgets JavaScript assets. The verifier detects these sources and selects `local.json`. Extract the entire archive, including `.lake/packages/`, when using a standalone checkpoint ZIP.
 
-For a standalone checkpoint ZIP, extract the entire archive, including `.lake/packages/`. The archive includes the nine pinned dependency source trees and the ProofWidgets JavaScript assets. The verification script detects this extracted layout and selects `local.json` for the bundled sources.
+The **Verify Boffa** GitHub Actions workflow runs the same verifier on Linux with Lean 4.19.0 and checks that it used the bundled dependencies. The workflow uploads the native verification receipts from successful runs. [GitHub Actions](https://github.com/zaljohar/HANSON-PROOF/actions/workflows/verify.yml)
 
 The script builds the aggregate with Lake, checks the entry point and signatures with trust level zero, audits transitive axiom dependencies, and checks the frozen component statements and semantic interfaces. It also scans project sources for proof holes and unauthorized declarations, checks local import coverage and cycles, and records source hashes. It writes receipts to verification/current.
 
