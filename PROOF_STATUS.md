@@ -1,4 +1,22 @@
-# Boffa proof verification • checkpoint 41
+# Boffa proof verification
+
+## Checkpoint 46
+
+The original end-to-end theorem `Boffa.BoffaTheory.conBoffa_of_conZF` and its countable-model witness theorem are unchanged. Checkpoint 46 adds these checked consequences.
+
+The sentence `BoffaTheory.diagonalSeparation` universally closes the manuscript’s mixed-language Separation instance. `diagonalSeparation_spec` identifies its satisfaction condition. Henkin completeness transfers the semantic contradiction into `diagonalSeparation_contradiction`, a derivation of falsity from the theory plus this one sentence. Deduction then gives `provable_not_diagonalSeparation` in the original Boffa theory.
+
+In any ZF model with a shifting automorphism, `exists_graph_undefinability_domain` finds one internal set on which every pure membership formula with any finite parameter tuple fails to define the graph. A formula defining it there would supply a pure Separation instance equivalent to the failed diagonal instance. Since membership in a set of ordered pairs is expressible in pure membership syntax, `exists_unrepresented_graph_restriction` proves that the model has no set representing the graph on that domain.
+
+`BoffaTheory.countable_scott_orbit_of_conZF` gives one countable ZF model and an external automorphism `j` together with two external sequences `x` and `c`. For each standard natural number `n`, `c n` is the internal Scott cardinal of `x n`. The same `j` advances both sequences, and `c (n + 1)` is also the internal Scott cardinal of the power set of `x n`. For every `m < n` the model contains an injection from `x m` to `x n` and contains no reverse injection. The Scott cardinals are therefore pairwise distinct. The proof uses the singleton injection, a pure Separation instance of Cantor’s diagonal, internal Cantor–Bernstein, and preservation of Scott cardinals and internal power sets by the automorphism.
+
+`ScottCardinals.exists_bi_infinite_scott_orbit` extends the shift to every external integer in any model with a shifting automorphism. Forward iterations on nonnegative indices and inverse iterations on negative indices join at zero. The same automorphism advances the representatives and the cardinals at every index, including the step from −1 to 0. For every earlier and later index the model contains an injection in the forward direction and contains no reverse injection. `BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF` obtains this single countable model from the original consistency assumption.
+
+The tracked receipts in this source checkout record checkpoint 41. Run the verifier to generate receipts for the current tree. Checkpoint 46 has the independent checker logs and exports. [Download the complete checkpoint 46 archive](https://drive.google.com/uc?export=download&id=15aDsCIR9Mbi3R_kUt-sQofhhNd--UJob)
+
+## Checkpoint 41 report
+
+The sections below describe the proof and recorded verification at checkpoint 41.
 
 ## Exact endpoint
 

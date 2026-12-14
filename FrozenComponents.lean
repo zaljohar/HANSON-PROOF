@@ -63,4 +63,46 @@ example : BoffaTheory.CountableZF →
       MembershipLanguage.ZFModel E ∧ ScottCardinals.ShiftModel E j :=
   BoffaTheory.countableShift_of_countableZF
 
+example {M : Type} (D : Bool → M → M → Prop) (c : ℕ → M)
+    (h : ∀ p ∈ BoffaTheory.theory, RelationalLogic.Holds D c p) :
+    ∃ x f : M, ¬ ∃ d : M, ∀ a,
+      D false a d ↔ D false a x ∧ RelationalLogic.Realize D c BoffaTheory.diagonalFormula
+        (InternalFunctions.params2 a f) :=
+  BoffaTheory.model_diagonal_separation_fails D c h
+
+example : RelationalLogic.Provable
+    (insert BoffaTheory.diagonalSeparation BoffaTheory.theory) .falsum :=
+  BoffaTheory.diagonalSeparation_contradiction
+
+example : RelationalLogic.Provable BoffaTheory.theory BoffaTheory.diagonalSeparation.neg :=
+  BoffaTheory.provable_not_diagonalSeparation
+
+example {M : Type u} {E : M → M → Prop} (hz : MembershipLanguage.ZFModel E)
+    (j : MembershipLanguage.MembershipIso E E) (hshift : ScottCardinals.ShiftModel E j) :
+    ∃ x : M, ¬ ∃ g : M, ∀ a : M, E a x → ∀ b : M,
+      InternalFunctionFormulas.Rel E g a b ↔ j.toEquiv a = b :=
+  BoffaTheory.exists_unrepresented_graph_restriction hz j hshift
+
+example : BoffaTheory.ConZF →
+    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
+      (j : MembershipLanguage.MembershipIso E E) (hz : MembershipLanguage.ZFModel E) (x c : ℕ → M),
+      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
+        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
+        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
+      (∀ m n, m < n →
+        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
+        c m ≠ c n) :=
+  BoffaTheory.countable_scott_orbit_of_conZF
+
+example : BoffaTheory.ConZF →
+    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
+      (j : MembershipLanguage.MembershipIso E E) (hz : MembershipLanguage.ZFModel E) (x c : ℤ → M),
+      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
+        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
+        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
+      (∀ m n, m < n →
+        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
+        c m ≠ c n) :=
+  BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF
+
 end FrozenBoffaEndpoints

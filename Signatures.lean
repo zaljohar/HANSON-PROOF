@@ -573,3 +573,16 @@ set_option format.width 100
 #check @Boffa.BoffaTheory.conZFC_of_conZF
 #check @Boffa.BoffaTheory.conBoffa_of_conZF
 #check @Boffa.BoffaTheory.countableShift_of_countableZF
+#check @Boffa.BoffaTheory.diagonal_separation_fails
+#check @Boffa.BoffaTheory.model_diagonal_separation_fails
+#check @Boffa.BoffaTheory.diagonalSeparation_spec
+#check @Boffa.BoffaTheory.diagonalSeparation_contradiction
+#check @Boffa.BoffaTheory.provable_not_diagonalSeparation
+#check @Boffa.BoffaTheory.exists_graph_undefinability_domain
+#check @Boffa.BoffaTheory.exists_unrepresented_graph_restriction
+#check @Boffa.ScottCardinals.not_equip_power
+#check @Boffa.ScottCardinals.strictlySmaller_power
+#check @Boffa.ScottCardinals.exists_strict_scott_orbit
+#check @Boffa.BoffaTheory.countable_scott_orbit_of_conZF
+#check @Boffa.ScottCardinals.exists_bi_infinite_scott_orbit
+#check @Boffa.BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF

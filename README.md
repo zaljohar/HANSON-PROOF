@@ -1,21 +1,30 @@
-# Boffa Lean 4 • checkpoint 41
+# Boffa Lean 4 • checkpoint 46
 
-The forward theorem `Boffa.BoffaTheory.conBoffa_of_conZF` proves `Boffa.BoffaTheory.ConZF → Boffa.BoffaTheory.ConBoffa`. The syntactic converse and the countable-model automorphism theorem are also checked. See PROOF_STATUS.md for the mathematical argument, semantic audits, and verification results.
+The forward theorem `Boffa.BoffaTheory.conBoffa_of_conZF` proves `Boffa.BoffaTheory.ConZF → Boffa.BoffaTheory.ConBoffa`. The checked consequences include the countable-model automorphism, the syntactic converse, and the failure of Separation with the automorphism graph. On a particular internal set, the graph is undefinable by pure membership formulas with parameters and has no representation by a set in the model. The same automorphism advances a strictly increasing orbit of internal Scott cardinals indexed by all external integers. The proof report and semantic probes give the exact statements. [Proof status](PROOF_STATUS.md) · [Semantic audit](SEMANTIC_AUDIT.md)
 
 ## Build and check
 
-Use Lean 4.19.0 and its Lake on Linux. Unpack the entire archive, including the hidden .lake/packages directory. The original manifest pins Mathlib at c44e0c8ee63ca166450922a373c7409c5d26b00b. The archive contains the nine pinned dependency source trees and the ProofWidgets JavaScript assets. local.json selects the bundled dependencies. Bring the pinned Lean compiler.
+Use Lean 4.19.0 and its Lake on Linux. The version and the Mathlib revision are pinned by `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json`.
 
 ```sh
 lean --version
 python3 scripts/verify.py
 ```
 
-The script builds the aggregate with Lake, checks the entry point and signatures with trust level zero, audits transitive axiom dependencies, and checks the separate component statements. It also scans project sources for proof holes and unauthorized declarations, checks local import coverage and cycles, and records source hashes. It writes receipts to verification/current.
+In a GitHub checkout, Lake fetches the pinned dependencies under the ignored `.lake/` directory. The verification script fetches the pinned ProofWidgets release for its JavaScript assets before it builds the proof. For a manual source build, run `lake build proofwidgets:release` before `lake --no-cache build`.
+
+For a standalone checkpoint ZIP, extract the entire archive, including `.lake/packages/`. The archive includes the nine pinned dependency source trees and the ProofWidgets JavaScript assets. The verification script detects this extracted layout and selects `local.json` for the bundled sources.
+
+The script builds the aggregate with Lake, checks the entry point and signatures with trust level zero, audits transitive axiom dependencies, and checks the frozen component statements and semantic interfaces. It also scans project sources for proof holes and unauthorized declarations, checks local import coverage and cycles, and records source hashes. It writes receipts to verification/current.
+
+The tracked receipts in this source checkout record checkpoint 41. Run the verifier to generate receipts for the current tree. Checkpoint 46 has the independent checker logs and exports. [Download the complete checkpoint 46 archive](https://drive.google.com/uc?export=download&id=15aDsCIR9Mbi3R_kUt-sQofhhNd--UJob)
 
 ## Main proof files
 
 - Boffa/BoffaForward.lean proves the forward implication and the countable-model shift.
+- Boffa/BoffaDiagonal.lean derives the failure of an explicit Separation instance with the automorphism graph and proves its negation in the object calculus.
+- Boffa/BoffaGraphUndefinability.lean proves that on one internal set the automorphism graph has neither a pure definition with parameters nor a representation by a set in the model.
+- Boffa/BoffaScottOrbit.lean proves internal Cantor strictness and derives a bi-infinite Scott-cardinal orbit in one countable model from Con(ZF).
 - Boffa/BoffaConsistency.lean gives the exact syntactic target and equivalent countable-model statement, including the converse.
 - Boffa/LemmaTwo.lean proves that every relevant trace has finite ground support.
 - Boffa/InternalTreeFiniteAgreement.lean proves Lemma 1’s finite agreement using the branch, its tail, and a ground-coded isomorphism between two tree cones.

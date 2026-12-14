@@ -120,3 +120,6 @@ import Boffa.InternalHierarchySatisfaction
 import Boffa.InternalTermWellOrder
 import Boffa.InternalConstructibleChoice
 import Boffa.BoffaForward
+import Boffa.BoffaDiagonal
+import Boffa.BoffaGraphUndefinability
+import Boffa.BoffaScottOrbit
