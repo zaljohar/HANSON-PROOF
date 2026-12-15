@@ -16,6 +16,13 @@ from verify_export import verify
 
 HERE = Path(__file__).resolve().parent
 ROOT = "Berkeley.main"
+# BerkeleyTheory.lean defines ConTwo as the same proposition. Keep the
+# original binders and types in the data, and label only these exact types.
+CONSISTENCY_LABEL = "Con(ZF + two Berkeley cardinals)"
+HYPOTHESIS_LABELS = {
+    "Boffa.RelationalLogic.Consistent Berkeley.theoryTwo": CONSISTENCY_LABEL,
+    "Berkeley.ConTwo": CONSISTENCY_LABEL,
+}
 BASE = {"Classical.choice", "propext", "Quot.sound"}
 FIELDS = ("typeDeps", "valueDeps", "extraDeps")
 
@@ -122,7 +129,7 @@ def check_audit(nodes, project):
     require(milestones and "Berkeley.construction" in milestones, "Missing route markers")
     require("Berkeley.countableShift" in nodes[ROOT]["valueDeps"], "Missing main proof step")
     require(len(nodes[ROOT]["hypotheses"]) == 1 and
-            "theoryTwo" in nodes[ROOT]["hypotheses"][0]["type"], "Check the main hypothesis")
+            nodes[ROOT]["hypotheses"][0]["type"] in HYPOTHESIS_LABELS, "Check the main hypothesis")
     require(set(nodes[ROOT]["axioms"]) == BASE, "Main assumptions changed")
     endpoints = (audit / "independent/endpoints.txt").read_text().splitlines()
     require(all(n in local for n in endpoints), "Missing verification target")
@@ -131,6 +138,7 @@ def check_audit(nodes, project):
         "total": len(nodes), "edges": sum(len(deps(r)) for r in nodes.values()),
         "reachable": len(main), "reachableTheorems": sum(n in main for n in theorems),
         "hypotheses": nodes[ROOT]["hypotheses"], "axioms": nodes[ROOT]["axioms"],
+        "hypothesisLabels": HYPOTHESIS_LABELS,
         "statuses": dict(Counter(nodes[n]["status"] for n in local)),
         "targets": endpoints, "milestones": milestones, "sourceHashes": len(hashes)
     }
@@ -202,7 +210,7 @@ def static_graph(nodes, edges, out):
         kinds = [label for f, label in zip(FIELDS, ("type", "term", "structure")) if y in nodes[x][f]]
         lines.append(f'{dot_quote(x)} -> {dot_quote(y)} [label="{"+".join(kinds)}"];')
     h = nodes[ROOT]["hypotheses"][0]
-    label = "Hypothesis  " + h["name"] + " : " + h["type"]
+    label = HYPOTHESIS_LABELS[h["type"]]
     lines.append(f'hyp [label={dot_quote(label)},fillcolor="#ffefca",URL={dot_quote(nodes[ROOT]["source"])},target="_blank"];')
     lines.append(f'{dot_quote(ROOT)} -> hyp [style=dashed,label="assumes"];')
     lines.append("}")
@@ -210,6 +218,7 @@ def static_graph(nodes, edges, out):
     (out / "foundations.dot").write_text(dot)
     svg = subprocess.check_output(["dot", "-Tsvg"], input=dot.encode())
     xml = ET.fromstring(svg)
+    require(label in xml.itertext(), "Missing consistency label in the foundation SVG")
     links = {e.get("{http://www.w3.org/1999/xlink}href") for e in xml.iter()}
     for n in selected:
         require(nodes[n]["source"] and nodes[n]["source"] in links, f"No SVG link for {n}")

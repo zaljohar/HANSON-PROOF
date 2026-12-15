@@ -6,6 +6,29 @@ import shutil
 from playwright.sync_api import sync_playwright, expect
 
 
+def check_main_hypothesis(page):
+    label = "Con(ZF + two Berkeley cardinals)"
+    lean_type = "Boffa.RelationalLogic.Consistent Berkeley.theoryTwo"
+    node = page.locator('svg [data-key="?hyp0"]')
+    text = node.locator("text").filter(has_text=label)
+    expect(text).to_be_visible()
+    expect(text).to_have_text(label)
+    expect(page.locator(".arg")).to_be_visible()
+    expect(page.locator(".arg")).to_have_text(label)
+    node.locator("rect.box").click()
+    expect(page.locator("h1")).to_have_text(label)
+    details = page.locator("#details details").filter(has_text=lean_type)
+    summary = details.locator("summary")
+    expect(summary).to_be_visible()
+    if details.get_attribute("open") is None:
+        summary.click()
+    expect(details.locator("pre")).to_be_visible()
+    expect(details.locator("pre")).to_have_text("h : " + lean_type)
+    expect(page.locator("#back")).to_be_visible()
+    page.locator("#back").click()
+    expect(page.locator("h1")).to_have_text("Berkeley.main")
+
+
 def test_site(page, url, sha):
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
@@ -13,7 +36,7 @@ def test_site(page, url, sha):
     expect(page.locator("h1")).to_have_text("Berkeley.main", timeout=30000)
     assert page.locator("#github").get_attribute("href").endswith(sha)
     assert "BerkeleyConstruction.lean#L" in page.locator(".source").get_attribute("href")
-    assert "Consistent" in page.locator(".arg").inner_text()
+    check_main_hypothesis(page)
     page.locator('[data-key="Berkeley.construction"] rect.box').click()
     expect(page.locator("h1")).to_have_text("Berkeley.construction")
     page.locator('nav [data-mode="deps"]').click()
@@ -28,9 +51,7 @@ def test_site(page, url, sha):
     page.locator('nav [data-mode="foundation"]').click()
     for key in ["Quot.sound", "Classical.choice", "propext"]:
         expect(page.locator(f'[data-key="{key}"]')).to_be_visible()
-    page.locator('[data-key="?hyp0"] rect.box').click()
-    expect(page.locator("#back")).to_be_visible()
-    page.locator("#back").click()
+    check_main_hypothesis(page)
     page.locator('[data-name="Quot.sound"]').first.click()
     expect(page.locator("h1")).to_have_text("Quot.sound")
     expect(page.locator('[data-key="funext"]')).to_be_visible()

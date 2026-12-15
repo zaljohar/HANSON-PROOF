@@ -15,6 +15,8 @@ const byPriority = n => (nodes.get(n).project ? 0 : 4) + (nodes.get(n).kind === 
   + (n.startsWith("_private.") || n.includes("._") ? 1 : 0);
 const rank = (a,b) => byPriority(a)-byPriority(b) || a.localeCompare(b);
 const short = row => row.display.replace(/^(Berkeley|Boffa)\./,"");
+const hypothesisLabels = new Map(Object.entries(AUDIT.hypothesisLabels || {}));
+const hypothesisText = h => hypothesisLabels.get(h.type) || `${h.name} : ${h.type}`;
 const route = (view, n = ROOT, dest = "") => {
   const hash = "#" + view + (n === ROOT && !dest ? "" : "/" + encodeURIComponent(n)) +
     (dest ? "/" + encodeURIComponent(dest) : "");
@@ -98,8 +100,8 @@ function layout() {
   if(["overview","foundation"].includes(mode)) {
     nodes.get(focus).hypotheses.forEach((h,i) => {
       const key = `?hyp${i}`;
-      model.set(key,{name:key,display:`${h.name} : ${h.type}`,status:"hypothesis",kind:"hypothesis",
-                     source:nodes.get(focus).source, type:h.type});
+      model.set(key,{name:key,display:hypothesisText(h),status:"hypothesis",kind:"hypothesis",
+                     source:nodes.get(focus).source, type:h.type, binder:h.name});
       pairs.push([focus,key]);
     });
     if(mode==="foundation" && !pairs.length) text = "No axioms or explicit hypotheses";
@@ -111,7 +113,10 @@ function layout() {
   const dot = [`digraph { graph [rankdir=${dir}, bgcolor="transparent", pad=.1, nodesep=.29, ranksep=.48, ordering=out]`,
     'node [shape=box, fixedsize=true, label="", height=.79, width=2.47]',
     'edge [arrowsize=.68, penwidth=1.25, color="#7c9397",fontname="Arial",fontsize=10,fontcolor="#47616c"]'];
-  for(const k of keys) dot.push(`${id(k)} [id="${id(k)}"]`);
+  for(const k of keys) {
+    const width = hypothesisLabels.has(model.get(k).type) ? ",width=3.12" : "";
+    dot.push(`${id(k)} [id="${id(k)}"${width}]`);
+  }
   for(const [a,b] of pairs) {
     const label = model.get(b).type ? "assumes" : edgeLabels(a,b);
     const dashed = label==="assumes" || label==="type";
@@ -149,11 +154,13 @@ function drawNode(g,row) {
   const dot = svgElement("circle",{cx:14,cy:16,r:3});
   const tag = svgElement("text",{x:22,y:19,"font-family":"Arial, sans-serif","font-size":8.6,
     "font-weight":"bold","letter-spacing":.85},(row.status === "verified" ? "Theorem" : badge(row)).toUpperCase());
-  let name = row.status==="hypothesis" ? row.type.replace(/^Boffa.RelationalLogic\./,"").replace(/Berkeley\./g,"") : short(row);
-  if(row.status==="hypothesis") name = `${row.display.split(" : ")[0]} · ${name.replace(/^Berkeley\./,"")}`;
-  if(name.length>28) name = name.slice(0,10)+"…"+name.slice(-16);
-  const text = svgElement("text",{x:11,y:40,"font-family":"Consolas, Liberation Mono, monospace",
-    "font-size":Math.min(13,244/name.length),"font-weight":600},name);
+  const named = hypothesisLabels.has(row.type);
+  let name = named ? row.display : short(row);
+  if(row.type && !named) name = `${row.binder} · ${row.type.replace(/^Boffa.RelationalLogic\./,"").replace(/Berkeley\./g,"")}`;
+  if(!named && name.length>28) name = name.slice(0,10)+"…"+name.slice(-16);
+  const text = svgElement("text",{x:11,y:40,
+    "font-family":named ? "Arial, sans-serif" : "Consolas, Liberation Mono, monospace",
+    "font-size":named ? 12.5 : Math.min(13,244/name.length),"font-weight":600},name);
   g.append(title,box,dot,tag,text);
   const link = svgElement("a",{href:row.source,target:"_blank",rel:"noopener","aria-label":"Open source for "+row.display});
   link.append(svgElement("title",{},"Open Lean source on GitHub"),svgElement("rect",{x:w-28,y:2,width:26,height:26,fill:"transparent"}),
@@ -193,9 +200,14 @@ function inspect(row) {
   const badgeHTML = `<span class="badge ${row.status}">${e(badge(row))}</span>`;
   inspector.scrollTop = 0;
   if(row.type) {
-    inspector.innerHTML = `${badgeHTML}<h1>${e(row.display.split(" : ")[0])}</h1>
-      <p>This premise is supplied by the caller of <code>${e(nodes.get(focus).display)}</code>.</p>
-      <pre>${e(row.type)}</pre><p>${sourceLink(nodes.get(focus))}</p>
+    const named = hypothesisLabels.has(row.type);
+    const premise = named
+      ? `<p>ZF together with the existence of two Berkeley cardinals cannot derive a contradiction.</p>
+         <details><summary>Lean hypothesis</summary><pre>${e(row.binder)} : ${e(row.type)}</pre></details>`
+      : `<p>This premise is supplied by the caller of <code>${e(nodes.get(focus).display)}</code>.</p>
+         <pre>${e(row.type)}</pre>`;
+    inspector.innerHTML = `${badgeHTML}<h1>${e(named ? row.display : row.binder)}</h1>
+      ${premise}<p>${sourceLink(nodes.get(focus))}</p>
       <div class="actions"><button id="back">Inspect theorem</button></div>`;
     $("#back").onclick = ()=>route(mode,focus,target);
     return;
@@ -210,7 +222,7 @@ function inspect(row) {
     <button data-action="users">Used by · ${fmt(row.users.length)}</button>${traceButton}</div>`;
   if(row.hypotheses.length) {
     html += section("Explicit hypotheses",row.hypotheses.length,
-      row.hypotheses.map(h=>`<div class="arg">${e(h.name)} : ${e(h.type)}</div>`).join(""));
+      row.hypotheses.map(h=>`<div class="arg">${e(hypothesisText(h))}</div>`).join(""));
   }
   if(row.kind!=="axiom") {
     html += section("Axiom dependencies",row.axioms.length,
@@ -219,7 +231,10 @@ function inspect(row) {
   }
   if(row.project && row.cachedAxioms.length!==row.axioms.length)
     html += `<p>This constructor’s imported cache lists ${row.cachedAxioms.length} axioms. Starting at the constructor and walking the entire inductive block gives ${row.axioms.length}.</p>`;
-  html += section("Lean type","",`<pre>${e(row.signature)}</pre>`);
+  const signature = `<pre>${e(row.signature)}</pre>`;
+  html += row.hypotheses.some(h => hypothesisLabels.has(h.type))
+    ? `<details class="panel"><summary>Exact Lean type</summary>${signature}</details>`
+    : section("Lean type","",signature);
   const list = (label, keys) => keys.length ? `<details><summary>${label} · ${fmt(keys.length)}</summary>
       <div class="list">${[...keys].sort(rank).map(k=>rowButton(k,nodes.get(k).kind,"deps")).join("")}</div></details>`:"";
   if(row.deps.length) html += section("Direct references","",list("Type",row.typeDeps)+
