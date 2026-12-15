@@ -1,7 +1,7 @@
 """Small synthetic graphs exercise states forbidden in the audited proof."""
 import unittest
 
-from generate import classify, trace, traverse
+from generate import check_conclusion, classify, trace, traverse
 
 
 def node(kind="theorem", types=(), terms=(), extra=(), project=False, axs=()):
@@ -10,6 +10,17 @@ def node(kind="theorem", types=(), terms=(), extra=(), project=False, axs=()):
 
 
 class GraphChecks(unittest.TestCase):
+    def test_conclusion_matches_the_proved_implication(self):
+        root = node(types=["Berkeley.ConTwo", "Boffa.BoffaTheory.ConBoffa"],
+                    terms=["Berkeley.countableShift", "Boffa.BoffaTheory.conBoffa_iff"])
+        root.update(status="verified", hypotheses=[{"type": "Berkeley.ConTwo"}],
+                    signature="Berkeley.ConTwo → Boffa.BoffaTheory.ConBoffa")
+        check_conclusion({"Berkeley.consistency": root})
+        with self.assertRaisesRegex(ValueError, "statement has changed"):
+            check_conclusion({"Berkeley.consistency": dict(root, signature="Berkeley.ConTwo → Berkeley.ConTwo")})
+        with self.assertRaisesRegex(ValueError, "Missing proof steps"):
+            check_conclusion({"Berkeley.consistency": dict(root, valueDeps=["Berkeley.countableShift"])})
+
     def test_kinds_and_cycles(self):
         nodes = {
             "A": node("axiom"), "sorryAx": node("axiom"), "propext": node("axiom"),

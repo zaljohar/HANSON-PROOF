@@ -6,7 +6,7 @@ The proof assumes consistency of ZF with two Berkeley cardinals. Its [dependency
 
 ## [Explore the proof graph](https://zaljohar.github.io/HANSON-PROOF/)
 
-Start at [Berkeley.main](https://zaljohar.github.io/HANSON-PROOF/#overview) or [trace its foundational assumptions](https://zaljohar.github.io/HANSON-PROOF/#foundation). Search by declaration name, follow proof and type references, or open the Lean source at the verified revision. The [graph generator](tools/proofgraph/) checks direct edges against Lean’s independent export on every push to this branch.
+The graph shows [Con(ZF + two Berkeley cardinals) → Con(Boffa)](https://zaljohar.github.io/HANSON-PROOF/#overview). [Trace the foundations](https://zaljohar.github.io/HANSON-PROOF/#foundation) or [inspect the model theorem](https://zaljohar.github.io/HANSON-PROOF/#deps/Berkeley.main). Search by declaration name, follow proof and type references, or open the Lean source at the verified revision. The [graph generator](tools/proofgraph/) checks direct edges against Lean’s independent export on every push to this branch.
 
 ## Verify this branch
 

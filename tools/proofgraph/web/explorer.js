@@ -70,7 +70,7 @@ function layout() {
   if(mode === "overview") {
     pairs = AUDIT.overview.filter(([a]) =>
       canvas.clientWidth>=660 || a===ROOT || a==="Berkeley.countableShift");
-    text = "Selected proof paths from Berkeley.main";
+    text = "Selected proof paths from " + ROOT;
   } else if(mode === "foundation") {
     pairs = focus===ROOT ? [...AUDIT.foundations] : paths(focus, nodes.get(focus).axioms);
     text = "One shortest path to each axiom";
@@ -106,6 +106,9 @@ function layout() {
     });
     if(mode==="foundation" && !pairs.length) text = "No axioms or explicit hypotheses";
   }
+  const result = $("#result");
+  result.hidden = focus !== ROOT || !["overview","foundation"].includes(mode);
+  result.textContent = result.hidden ? "" : AUDIT.statement;
   $("#context").textContent = text;
   $("#context").title = text;
   const keys = [...model.keys()], id = k => "n" + keys.indexOf(k);
@@ -146,21 +149,24 @@ function drawNode(g,row) {
   g.replaceChildren();
   g.setAttribute("transform", `translate(${x} ${y})`);
   g.setAttribute("tabindex",0); g.setAttribute("role","button");
-  g.setAttribute("aria-label",`${row.display} · ${badge(row)}`);
+  const conclusion = row.name===ROOT && focus===ROOT;
+  const titleText = conclusion ? `${AUDIT.statement} · ${row.display}` : row.display;
+  g.setAttribute("aria-label",`${titleText} · ${badge(row)}`);
   g.dataset.key=row.name;
   const [color,border,bg] = palette[row.status];
   const box = svgElement("rect",{width:w,height:h,rx:9,class:"box"});
-  const title = svgElement("title",{},row.display);
+  const title = svgElement("title",{},titleText);
   const dot = svgElement("circle",{cx:14,cy:16,r:3});
   const tag = svgElement("text",{x:22,y:19,"font-family":"Arial, sans-serif","font-size":8.6,
-    "font-weight":"bold","letter-spacing":.85},(row.status === "verified" ? "Theorem" : badge(row)).toUpperCase());
+    "font-weight":"bold","letter-spacing":.85},(conclusion ? "Conclusion" :
+      row.status === "verified" ? "Theorem" : badge(row)).toUpperCase());
   const named = hypothesisLabels.has(row.type);
-  let name = named ? row.display : short(row);
+  let name = conclusion ? AUDIT.conclusionLabel : named ? row.display : short(row);
   if(row.type && !named) name = `${row.binder} · ${row.type.replace(/^Boffa.RelationalLogic\./,"").replace(/Berkeley\./g,"")}`;
   if(!named && name.length>28) name = name.slice(0,10)+"…"+name.slice(-16);
   const text = svgElement("text",{x:11,y:40,
     "font-family":named ? "Arial, sans-serif" : "Consolas, Liberation Mono, monospace",
-    "font-size":named ? 12.5 : Math.min(13,244/name.length),"font-weight":600},name);
+    "font-size":conclusion ? 16 : named ? 12.5 : Math.min(13,244/name.length),"font-weight":600},name);
   g.append(title,box,dot,tag,text);
   const link = svgElement("a",{href:row.source,target:"_blank",rel:"noopener","aria-label":"Open source for "+row.display});
   link.append(svgElement("title",{},"Open Lean source on GitHub"),svgElement("rect",{x:w-28,y:2,width:26,height:26,fill:"transparent"}),
@@ -212,8 +218,13 @@ function inspect(row) {
     $("#back").onclick = ()=>route(mode,focus,target);
     return;
   }
-  let origin = n===ROOT ? `<p class="summary">Assuming ZF with two Berkeley cardinals is consistent, there is a countable model with an automorphism sending a Scott cardinal to its power cardinal.</p>` : "";
-  const traceButton = n!==ROOT && mainPaths.has(n) ? `<button data-action="trace">Trace from main</button>`:"";
+  let origin = "";
+  if(n===ROOT) {
+    origin = `<p class="summary">If ZF with two Berkeley cardinals is consistent, then Boffa’s theory is consistent.</p>`;
+  } else if(n==="Berkeley.main") {
+    origin = `<p class="summary">Assuming ZF with two Berkeley cardinals is consistent, there is a countable model with an automorphism sending a Scott cardinal to its power cardinal.</p>`;
+  }
+  const traceButton = n!==ROOT && mainPaths.has(n) ? `<button data-action="trace">Trace from ${e(AUDIT.conclusionLabel)}</button>`:"";
   const section = (label, count, body) => `<section class="panel"><h3>${label} <span>${count}</span></h3>${body}</section>`;
   const rowButton = (k,tag,action,style="") => `<button class="row ${style}" data-action="${action}" data-name="${e(k)}"><span>${e(nodes.get(k).display)}</span><small>${e(tag)} →</small></button>`;
   let html = `${badgeHTML}<h1>${e(row.display)}</h1>${sourceLink(row)}${origin}
@@ -223,6 +234,13 @@ function inspect(row) {
   if(row.hypotheses.length) {
     html += section("Explicit hypotheses",row.hypotheses.length,
       row.hypotheses.map(h=>`<div class="arg">${e(hypothesisText(h))}</div>`).join(""));
+  }
+  if(n===ROOT) {
+    html += section("Conclusion","",`<a class="conclusion" href="#deps/${encodeURIComponent(AUDIT.conclusion)}"
+       title="Inspect the definition of ${e(AUDIT.conclusion)}">${e(AUDIT.conclusionLabel)}</a>
+       <p>The proof uses <a href="#deps/Berkeley.countableShift">countableShift</a> and
+       <a href="#deps/Boffa.BoffaTheory.conBoffa_iff">conBoffa_iff</a>. The related theorem
+       <a href="#deps/Berkeley.main">Berkeley.main</a> spells out the model construction.</p>`);
   }
   if(row.kind!=="axiom") {
     html += section("Axiom dependencies",row.axioms.length,
@@ -273,7 +291,7 @@ function showInfo(audit) {
     <p>Lean 4.36 checked the Berkeley proof. The graph was compared declaration by declaration with Lean’s independent export, including type expressions, proof terms, values and structural references.</p>
     ${stat("Safe project declarations",AUDIT.project)}
     ${stat("Project theorem constants",AUDIT.theorems)}
-    ${stat("Theorem constants used by main, including main",AUDIT.reachableTheorems)}
+    ${stat("Theorem constants reachable from " + ROOT + " (inclusive)",AUDIT.reachableTheorems)}
     ${stat("Declarations including library dependencies",AUDIT.total)}
     ${stat("Distinct dependency pairs",AUDIT.edges)}
     ${stat("Results depending on sorry",AUDIT.statuses.sorry||0)}
@@ -284,6 +302,7 @@ function showInfo(audit) {
     <p>Commit <a href="${$("#github").href}" target="_blank">${AUDIT.sha.slice(0,8)} <span class="external">↗</span></a></p>` :
     `<h2>Reading the graph</h2>
     <p>Arrows lead from a declaration to a direct reference. Edge labels distinguish its type, proof or value, and structural references such as constructor rules. An “assumes” edge marks a local premise.</p>
+    <p>The implication above the graph reads from hypothesis to conclusion. In the graph, follow the arrows from Con(Boffa) to see what its proof uses.</p>
     <p>The overview shows selected paths. Select a node to inspect it, double-click to open its dependencies, or use <span class="external">↗</span> to open the Lean source. Generated names without line metadata link to the defining module.</p>
     <p>Use Foundations to follow one shortest path to each axiom. A theorem’s own hypotheses are local to its statement. Other theorems can discharge them.</p>
     <p>Drag to pan, scroll to zoom, and use the percentage control to fit the view. Press / to search by name or module.</p>
@@ -375,6 +394,13 @@ function installControls() {
   $("#save").onclick=()=>{
     const svg=canvas.querySelector("svg").cloneNode(true);
     svg.removeAttribute("style");
+    if(!$("#result").hidden) {
+      const {width,height}=svg.viewBox.baseVal;
+      svg.setAttribute("viewBox",`0 -34 ${width} ${height+34}`);
+      svg.setAttribute("height",height+34);
+      svg.append(svgElement("text",{x:width/2,y:-11,"text-anchor":"middle",fill:"#153e38",
+        "font-family":"Georgia,serif","font-size":16,"font-weight":"bold"},AUDIT.statement));
+    }
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}));
     a.download="berkeley-"+mode+".svg"; a.click();
@@ -423,6 +449,7 @@ async function init() {
     row.users=[];
     row.key=row.display.toLowerCase();
     row.search=(row.name+" "+row.display+" "+row.module).toLowerCase();
+    if(row.name===ROOT) row.search+=" "+AUDIT.statement.toLowerCase();
   }
   for(const row of all) for(const k of row.deps) nodes.get(k).users.push(row.name);
   mainPaths=tree(ROOT);

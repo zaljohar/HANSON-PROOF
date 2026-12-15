@@ -9,7 +9,7 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="#overview" title="Return to the main theorem"><img src="mark.svg" alt="" width="34" height="34">Berkeley <span>Proof explorer</span></a>
+  <a class="brand" href="#overview" title="Return to the relative consistency theorem"><img src="mark.svg" alt="" width="34" height="34">Berkeley <span>Proof explorer</span></a>
   <div id="finder">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input id="search" type="search" autocomplete="off" placeholder="Find a theorem or declaration" aria-label="Search declarations" aria-controls="results">
@@ -34,7 +34,7 @@
       <div class="spacer"></div>
       <button id="save" title="Download this graph as SVG" aria-label="Download SVG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
     </div>
-    <div id="caption"><span id="context" aria-live="polite">Reading Lean declarations…</span>
+    <div id="caption"><span id="result" hidden></span><span id="context" aria-live="polite">Reading Lean declarations…</span>
       <select id="filter" aria-label="Filter edges" hidden><option value="all">All references</option><option value="theorems">Theorems</option><option value="type">Type</option><option value="value">Proof or value</option><option value="extra">Structural</option></select>
       <span id="pager" hidden><button id="prev" aria-label="Previous group">‹</button><span id="page"></span><button id="next" aria-label="Next group">›</button></span>
     </div>

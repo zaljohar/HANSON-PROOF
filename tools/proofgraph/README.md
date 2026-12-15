@@ -2,13 +2,15 @@
 
 [Open the graph](https://zaljohar.github.io/HANSON-PROOF/) · [Foundations](https://zaljohar.github.io/HANSON-PROOF/#foundation) · [Static SVG](https://zaljohar.github.io/HANSON-PROOF/foundations.svg) · [Audit](https://zaljohar.github.io/HANSON-PROOF/audit.json)
 
-The explorer covers the bundled **Berkeley-Five** project on the `berkeley` branch. Its root is `Berkeley.main`. The separate Lean 4.19 project at repository root is outside this build. The source indexing and Graphviz presentation were inspired by [con-nf](https://github.com/leanprover-community/con-nf/blob/master/DependencyGraph.lean).
+The explorer covers the bundled **Berkeley-Five** project on the `berkeley` branch. It starts at [`Berkeley.consistency`](../../Berkeley-Five/Boffa/BerkeleyConstruction.lean#L82), the theorem that proves **Con(ZF + two Berkeley cardinals) → Con(Boffa)**. The separate Lean 4.19 project at repository root is outside this build. The source indexing and Graphviz presentation were inspired by [con-nf](https://github.com/leanprover-community/con-nf/blob/master/DependencyGraph.lean).
 
 ## Reading the graph
 
+The green conclusion node **Con(Boffa)** represents the conclusion of the implication. The proof applies `conBoffa_iff` to the model supplied by `Berkeley.countableShift`. The [model theorem `Berkeley.main`](https://zaljohar.github.io/HANSON-PROOF/#deps/Berkeley.main) uses the same construction and can be inspected separately.
+
 Arrows point from a declaration to a direct reference. The overview selects real paths through the construction and manuscript lemmas. Click a node to inspect the Lean type and direct references. Double-click for the dependency view, use the reverse view to see callers, or open the source arrow. Generated declarations without Lean range information link to their module. Search includes private names. Use the page controls and filters to explore dense neighborhoods.
 
-**Foundations** follows one shortest path per axiom. A theorem can have many paths to the same axiom. An amber node represents a local, explicit proof binder. In particular, `h : Boffa.RelationalLogic.Consistent Berkeley.theoryTwo` is supplied to the main theorem. The graph does not assert that consistency or attribute every intermediate lemma's premises to the final theorem. Hypotheses are read before unfolding type aliases, so a proposition defined as a named constant can be explored via its type references.
+**Foundations** follows one shortest path per axiom. A theorem can have many paths to the same axiom. An amber node represents a local, explicit proof binder. The amber node **Con(ZF + two Berkeley cardinals)** is the hypothesis `h : Berkeley.ConTwo` of `Berkeley.consistency`. [`ConTwo`](../../Berkeley-Five/Boffa/BerkeleyTheory.lean#L67) abbreviates `Boffa.RelationalLogic.Consistent Berkeley.theoryTwo`. Click the hypothesis to inspect its exact Lean type. Hypotheses are read before unfolding type aliases, so a proposition defined as a named constant can be explored via its type references.
 
 ## How the data is checked
 

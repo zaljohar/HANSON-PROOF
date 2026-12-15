@@ -15,7 +15,11 @@ import xml.etree.ElementTree as ET
 from verify_export import verify
 
 HERE = Path(__file__).resolve().parent
-ROOT = "Berkeley.main"
+ROOT = "Berkeley.consistency"
+MODEL_THEOREM = "Berkeley.main"
+CONCLUSION = "Boffa.BoffaTheory.ConBoffa"
+BRIDGE = "Boffa.BoffaTheory.conBoffa_iff"
+CONCLUSION_LABEL = "Con(Boffa)"
 # BerkeleyTheory.lean defines ConTwo as the same proposition. Keep the
 # original binders and types in the data, and label only these exact types.
 CONSISTENCY_LABEL = "Con(ZF + two Berkeley cardinals)"
@@ -98,6 +102,18 @@ def classify(nodes):
         row["status"] = status(row["kind"], used[name])
 
 
+def check_conclusion(nodes):
+    """Only label the verified implication with its mathematical conclusion."""
+    root = nodes[ROOT]
+    require(root["kind"] == "theorem" and root["status"] == "verified" and
+            root["signature"] == f"Berkeley.ConTwo → {CONCLUSION}" and
+            set(root["typeDeps"]) == {"Berkeley.ConTwo", CONCLUSION} and
+            [h["type"] for h in root["hypotheses"]] == ["Berkeley.ConTwo"],
+            "The relative consistency statement has changed")
+    require({"Berkeley.countableShift", BRIDGE} <= set(root["valueDeps"]),
+            "Missing proof steps for the consistency conclusion")
+
+
 def check_audit(nodes, project):
     audit = project / "verification/current"
     checks = json.loads((audit / "checks.json").read_text())
@@ -112,7 +128,11 @@ def check_audit(nodes, project):
     theorems = [n for n in local if nodes[n]["kind"] == "theorem"]
     require(len(local) == checks["BOFFA_SAFE_DECLARATIONS"], "Safe declaration count mismatch")
     require(len(theorems) == checks["BOFFA_THEOREM_CONSTANTS"], "Theorem count mismatch")
-    main = traverse(nodes, ROOT)
+    check_conclusion(nodes)
+    conclusion = traverse(nodes, ROOT)
+    # Routes.lean checks the model theorem separately. Both proofs must use
+    # the audited construction, even though neither theorem calls the other.
+    main = traverse(nodes, MODEL_THEOREM)
     construction = traverse(nodes, "Berkeley.construction")
     audit_lines = (audit / "routes.log").read_text().splitlines()
     require("ROUTE_AUDIT_PASS" in audit_lines, "Missing Lean route audit")
@@ -121,22 +141,27 @@ def check_audit(nodes, project):
         name = line.split()[-1] if line else ""
         if line.startswith(("MAIN USES ", "CONSTRUCTION AND MAIN USE ")):
             require(name in main, f"Missing main dependency {name}")
+            require(name in conclusion, f"Missing consistency dependency {name}")
             if line.startswith("CONSTRUCTION"):
                 require(name in construction, f"Missing construction dependency {name}")
             milestones.append(name)
         elif line.startswith(("NO DEPENDENCY ", "ABSENT ")):
-            require(name not in main and name not in construction, f"Forbidden dependency {name}")
+            require(name not in main and name not in construction and name not in conclusion,
+                    f"Forbidden dependency {name}")
     require(milestones and "Berkeley.construction" in milestones, "Missing route markers")
-    require("Berkeley.countableShift" in nodes[ROOT]["valueDeps"], "Missing main proof step")
-    require(len(nodes[ROOT]["hypotheses"]) == 1 and
-            nodes[ROOT]["hypotheses"][0]["type"] in HYPOTHESIS_LABELS, "Check the main hypothesis")
-    require(set(nodes[ROOT]["axioms"]) == BASE, "Main assumptions changed")
+    require("Berkeley.countableShift" in nodes[MODEL_THEOREM]["valueDeps"], "Missing main proof step")
+    require(len(nodes[MODEL_THEOREM]["hypotheses"]) == 1 and
+            nodes[MODEL_THEOREM]["hypotheses"][0]["type"] in HYPOTHESIS_LABELS, "Check the main hypothesis")
+    for name in (MODEL_THEOREM, ROOT):
+        require(set(nodes[name]["axioms"]) == BASE, f"Assumptions changed for {name}")
     endpoints = (audit / "independent/endpoints.txt").read_text().splitlines()
     require(all(n in local for n in endpoints), "Missing verification target")
     return {
         "root": ROOT, "project": len(local), "theorems": len(theorems),
         "total": len(nodes), "edges": sum(len(deps(r)) for r in nodes.values()),
-        "reachable": len(main), "reachableTheorems": sum(n in main for n in theorems),
+        "reachable": len(conclusion), "reachableTheorems": sum(n in conclusion for n in theorems),
+        "conclusion": CONCLUSION, "conclusionLabel": CONCLUSION_LABEL,
+        "statement": f"{CONSISTENCY_LABEL} → {CONCLUSION_LABEL}",
         "hypotheses": nodes[ROOT]["hypotheses"], "axioms": nodes[ROOT]["axioms"],
         "hypothesisLabels": HYPOTHESIS_LABELS,
         "statuses": dict(Counter(nodes[n]["status"] for n in local)),
@@ -191,19 +216,22 @@ def dot_quote(text):
     return json.dumps(text, ensure_ascii=False)
 
 
-def static_graph(nodes, edges, out):
+def static_graph(nodes, edges, out, statement):
     """A printable and script-free graph of the root and its foundations."""
     lines = ['digraph proof {', 'graph [ranksep=0.48,nodesep=0.26,pad=0.3,bgcolor="#fafbf9"];',
              'node [style="filled,rounded",shape=box,fontname="DejaVu Sans",fontsize=10,'
              'fontcolor="#142c3a",color="#a2b5be",margin="0.16,0.12"];',
              'edge [color="#738695",arrowsize=0.65,fontname="DejaVu Sans",fontsize=9];']
+    lines.append(f'graph [labelloc=t,label={dot_quote(statement)},fontname="DejaVu Sans Bold",'
+                 'fontsize=15,fontcolor="#143d38"];')
     selected = sorted({n for edge in edges for n in edge})
     colors = {"verified": "#d6f4e7", "standard": "#e9e3fa", "extra": "#ffe9b8",
               "sorry": "#ffdeda", "conditional": "#fff0dd"}
     for n in selected:
         row = nodes[n]
         fill = colors.get(row["status"], "#e5edf4")
-        lines.append(f'{dot_quote(n)} [label={dot_quote(row["display"])},fillcolor="{fill}",'
+        title = "Conclusion\n" + CONCLUSION_LABEL if n == ROOT else row["display"]
+        lines.append(f'{dot_quote(n)} [label={dot_quote(title)},tooltip={dot_quote(n)},fillcolor="{fill}",'
                      f'URL={dot_quote(row["source"])},target="_blank"];')
     for x, y in edges:
         require(y in deps(nodes[x]), f"Nonexistent edge {x} -> {y}")
@@ -218,7 +246,8 @@ def static_graph(nodes, edges, out):
     (out / "foundations.dot").write_text(dot)
     svg = subprocess.check_output(["dot", "-Tsvg"], input=dot.encode())
     xml = ET.fromstring(svg)
-    require(label in xml.itertext(), "Missing consistency label in the foundation SVG")
+    require({label, CONCLUSION_LABEL, statement} <= set(xml.itertext()),
+            "Missing relative consistency statement in the foundation SVG")
     links = {e.get("{http://www.w3.org/1999/xlink}href") for e in xml.iter()}
     for n in selected:
         require(nodes[n]["source"] and nodes[n]["source"] in links, f"No SVG link for {n}")
@@ -228,11 +257,11 @@ def static_graph(nodes, edges, out):
 def build_site(nodes, stats, out):
     out.mkdir(parents=True, exist_ok=True)
     parents = traverse(nodes, ROOT)
-    overview = ["Berkeley.construction", "Berkeley.manuscript", "Berkeley.WGraph.construct",
+    overview = [BRIDGE, "Berkeley.construction", "Berkeley.manuscript", "Berkeley.WGraph.construct",
                 "Berkeley.WNames.realize", "Berkeley.ready", "Berkeley.conclude"]
     stats["overview"] = trace(parents, [n for n in overview if n in parents])
     stats["foundations"] = trace(parents, stats["axioms"])
-    static_graph(nodes, stats["foundations"], out)
+    static_graph(nodes, stats["foundations"], out, stats["statement"])
     # Keep a portable machine-readable export and an offline copy for file:// browsers.
     raw = "".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
                   for _, row in sorted(nodes.items())).encode()
