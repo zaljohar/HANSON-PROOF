@@ -82,7 +82,7 @@ jobs:
           test -s "$export_file"
           python3 "$tools/generate.py" --project "$PROJECT" --rows "$RUNNER_TEMP/rows.ndjson" \
             --export "$export_file" --out "$RUNNER_TEMP/explorer" \
-            --repo "$GITHUB_REPOSITORY" --sha "$(git rev-parse HEAD)"
+            --repo "$GITHUB_REPOSITORY" --sha "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
 
       - name: Save the audited Berkeley graph
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
