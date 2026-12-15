@@ -8,6 +8,8 @@ The proof assumes consistency of ZF with two Berkeley cardinals. Its [dependency
 
 The graph shows [Con(ZF + two Berkeley cardinals) → Con(Boffa)](https://zaljohar.github.io/HANSON-PROOF/#overview). [Trace the foundations](https://zaljohar.github.io/HANSON-PROOF/#foundation) or [inspect the model theorem](https://zaljohar.github.io/HANSON-PROOF/#deps/Berkeley.main). Search by declaration name, follow proof and type references, or open the Lean source at the verified revision. The [graph generator](tools/proofgraph/) checks direct edges against Lean’s independent export on every push to this branch.
 
+See also the [separate proof of Con(ZF) → Con(Boffa) on main](https://zaljohar.github.io/HANSON-PROOF/main/). Both graphs are published together.
+
 ## Verify this branch
 
 Use Linux with the official Lean 4.36.0 distribution on PATH, Python 3, unzip, zstd and working bubblewrap isolation. From the repository root, run the following in Bash.

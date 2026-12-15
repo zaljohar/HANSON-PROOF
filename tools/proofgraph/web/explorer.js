@@ -297,6 +297,7 @@ function showInfo(audit) {
     ${stat("Results depending on sorry",AUDIT.statuses.sorry||0)}
     ${stat("Additional project axioms",AUDIT.statuses.extra||0)}
     <p>Private and compiler-generated declarations are included. The consistency of the two-cardinal theory remains an explicit hypothesis.</p>
+    <p><a href="https://zaljohar.github.io/HANSON-PROOF/main/">Explore the separate ZF proof <span class="external">↗</span></a></p>
     <h3>Verification data</h3>
     <a href="audit.json" target="_blank">Audit JSON <span class="external">↗</span></a><a href="graph.ndjson.gz" download>Graph data ↓</a>
     <p>Commit <a href="${$("#github").href}" target="_blank">${AUDIT.sha.slice(0,8)} <span class="external">↗</span></a></p>` :
