@@ -1,0 +1,123 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean-toolchain: OK
+checker-binaries.sha256: OK
+compressed.sha256: OK
+endpoints.txt: OK
+endpoint-export.sha256: OK
+endpoints.ndjson.zst: OK
+inventory.py: OK
+nanoda-config.json: OK
+frozen/Challenge.lean: OK
+frozen/Challenge.ndjson.zst: OK
+frozen/Solution.lean: OK
+frozen/Solution.ndjson.zst: OK
+frozen/comparator.json: OK
+frozen/exports.sha256: OK
+frozen/isolated-run.sh: OK
+endpoints.ndjson: OK
+SHA-256 c13ff41dd5ef38f6401553538e6a3158da44ca6c65a573ec5578094a6a86e08d
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Endpoint count 58
+thm Berkeley.main
+thm Berkeley.construction
+thm Berkeley.countableShift
+thm Berkeley.consistency
+thm Berkeley.manuscript
+thm Berkeley.conTwo_iff
+thm Berkeley.berkeley_spec
+thm Berkeley.ground_inputs
+thm Berkeley.smaller_level
+thm Berkeley.larger_level
+thm Berkeley.fixed_below_critical
+thm Berkeley.Ranks.theta_plus_omega_lt
+thm Berkeley.Ranks.rankCut_domains
+thm Berkeley.WGraph.construct
+thm Berkeley.WGraph.Data.simple
+thm Berkeley.WGraph.Data.pattern
+thm Berkeley.WGraph.Data.family
+thm Berkeley.Tensor.good_tensor
+thm Berkeley.WMarginal.exists_diagram
+thm Berkeley.WMarginal.countably_complete_ultrafilter
+thm Berkeley.thin
+thm Berkeley.internal_direct
+def Berkeley.WForce.Diagram.projection
+thm Berkeley.WForce.Diagram.projection_comp
+thm Berkeley.WForce.Diagram.amalgamate
+thm Berkeley.WForce.Diagram.disjoint
+thm Berkeley.WForce.Diagram.antisymm
+thm Berkeley.Symmetric.System.truth
+thm Berkeley.Symmetric.System.zfModel
+thm Berkeley.Symmetric.Presentation.exists_extension
+def Berkeley.WGroup.presentation
+thm Berkeley.WGroup.displace
+thm Berkeley.WGroup.Move.proj
+thm Berkeley.WNames.rows
+def Berkeley.WNames.copies
+thm Berkeley.WNames.graph_and_coloring
+thm Berkeley.WNames.family_in_model
+thm Berkeley.WNames.incidence
+thm Berkeley.WTest.projected_generic
+thm Berkeley.WTest.read_positives
+thm Berkeley.Support.ground_pullback
+thm Berkeley.Support.uniform_of_presented
+thm Berkeley.WNames.realize
+thm Berkeley.windows
+thm Berkeley.same_sequences
+thm Berkeley.preserve_colors
+thm Berkeley.recover
+thm Berkeley.lemma_one
+thm Berkeley.Henkin.compact_claims
+thm Berkeley.compact
+thm Berkeley.Diagram.point
+thm Berkeley.Diagram.advance
+thm Berkeley.Diagram.union_spec
+thm Berkeley.Diagram.extension
+thm Berkeley.WNames.full_point_index
+thm Berkeley.WNames.lemma_eight
+thm Berkeley.Three.thin_colors
+thm Berkeley.uniform_three
+EXPORT_INVENTORY_PASS
+Checked 11467 declarations with no errors
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 10798 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 10797 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 10797 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Challenge.ndjson: OK
+Solution.ndjson: OK
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 10543 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 10542 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 10542 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+FIVE_LOCKS_PASS

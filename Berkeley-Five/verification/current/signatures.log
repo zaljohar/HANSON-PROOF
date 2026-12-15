@@ -1,0 +1,468 @@
+Berkeley.main (h : Boffa.RelationalLogic.Consistent Berkeley.theoryTwo) :
+  ∃ M,
+    ∃ (_ : Countable M),
+      ∃ E j,
+        Boffa.MembershipLanguage.ZFModel E ∧
+          ∃ x c p,
+            Boffa.ScottCardinals.Scott E x c ∧
+              Boffa.MembershipLanguage.IsPowerset E x p ∧ Boffa.ScottCardinals.Scott E p (j.toEquiv c)
+'Berkeley.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.construction : Berkeley.Construction
+'Berkeley.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.countableShift (h : Berkeley.ConTwo) : Boffa.BoffaTheory.CountableShift
+'Berkeley.countableShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.consistency (h : Berkeley.ConTwo) : Boffa.BoffaTheory.ConBoffa
+'Berkeley.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.manuscript (build : Berkeley.Construction) (h : Berkeley.ConTwo) : Boffa.BoffaTheory.CountableShift
+'Berkeley.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.conTwo_iff : Berkeley.ConTwo ↔ Berkeley.CountableTwo
+'Berkeley.conTwo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.berkeley_spec {M : Type} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) (a : Fin 1 → M) :
+  Boffa.MembershipLanguage.Realize E Berkeley.berkeleyFormula a ↔ Berkeley.IsBerkeley E hz (a 0)
+'Berkeley.berkeley_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.ground_inputs (h : Berkeley.ConTwo) :
+  ∃ W,
+    ∃ (_ : Countable W),
+      ∃ E, ∃ (hz : Boffa.MembershipLanguage.ZFModel E), ∃ δ Δ S θ ξ D C κ U, Berkeley.Inputs E hz δ Δ S θ ξ D C κ U
+'Berkeley.ground_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.smaller_level.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) {δ S h : M}
+  (hb : Berkeley.IsBerkeley E hz δ)
+  (hS :
+    ∀ (s : M),
+      E s S ↔
+        Boffa.InternalFunctionFormulas.IsFunction E s (Boffa.InternalOmega.omega hz) δ ∧
+          Boffa.SequenceCompactness.Increasing E s)
+  (hh : Boffa.InternalFunctionFormulas.IsFunction E h S (Boffa.InternalOmega.omega hz)) :
+  ∃ s t c,
+    E s S ∧
+      E t S ∧
+        Boffa.InternalSequenceOrder.Tail E hz s t ∧
+          Boffa.InternalFunctionFormulas.Rel E h s c ∧ Boffa.InternalFunctionFormulas.Rel E h t c
+'Berkeley.smaller_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.larger_level.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) {Δ θ ξ D C : M}
+  (hb : Berkeley.IsBerkeley E hz Δ) (hξ : E ξ Δ) (hθ : E θ Δ) (hw : E (Boffa.InternalOmega.omega hz) θ)
+  (hD : Boffa.InternalCumulativeHierarchy.IsLevel E θ D)
+  (hC : ∀ (f : M), E f C ↔ Boffa.InternalFunctionFormulas.IsFunction E f D (Boffa.InternalFormulaCodes.numeral hz 3)) :
+  ∃ κ U, E ξ κ ∧ E κ Δ ∧ Berkeley.Derived E hz κ C U
+'Berkeley.larger_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.fixed_below_critical.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E)
+  {η T e κ : M} (hT : Boffa.InternalCumulativeHierarchy.IsLevel E η T)
+  (hlim : ∀ (i : M), E i η → E (Boffa.InternalSets.succ hz i) η) (j : Berkeley.Emb E T e) (hκη : E κ η)
+  (hfix : ∀ (i : M), E i κ → Boffa.InternalFunctionFormulas.Rel E e i i) {A : M}
+  (hA : Boffa.InternalCumulativeHierarchy.IsLevel E κ A) (x : M) : E x A → Boffa.InternalFunctionFormulas.Rel E e x x
+'Berkeley.fixed_below_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Ranks.theta_plus_omega_lt.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E)
+  {δ Δ : M} (hδ : Boffa.InternalOrdinals.IsOrdinal E δ)
+  (hω : Boffa.MembershipLanguage.Subset E (Boffa.InternalOmega.omega hz) δ)
+  (hΔ : Boffa.InternalCardinals.IsCardinal E Δ) (hlt : E δ Δ) :
+  ∃! α, Berkeley.Ranks.RankCut hz δ δ (Boffa.InternalOmega.omega hz) α ∧ E α Δ
+'Berkeley.Ranks.theta_plus_omega_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Ranks.rankCut_domains.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E)
+  {δ ξ θ D S : M} (hδ : Boffa.InternalCardinals.IsCardinal E δ) (hω : E (Boffa.InternalOmega.omega hz) δ)
+  (ht : Berkeley.Ranks.RankCut hz δ ξ (Boffa.InternalSets.empty hz) θ)
+  (hd : Boffa.InternalCumulativeHierarchy.IsLevel E θ D)
+  (hs : ∀ (s : M), E s S → Boffa.InternalFunctionFormulas.IsFunction E s (Boffa.InternalOmega.omega hz) δ) :
+  Boffa.MembershipLanguage.Subset E (Boffa.InternalFunctions.product hz (Boffa.InternalOmega.omega hz) δ) D ∧
+    Boffa.MembershipLanguage.Subset E (Boffa.InternalFunctions.product hz S (Boffa.InternalOmega.omega hz)) D
+'Berkeley.Ranks.rankCut_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WGraph.construct {M : Type} {E : M → M → Prop} {δ S θ D : M} (hz : Boffa.MembershipLanguage.ZFModel E)
+  (hδ : Boffa.InternalCardinals.IsCardinal E δ) (hω : E (Boffa.InternalOmega.omega hz) δ)
+  (hs : Berkeley.Sequences E hz δ S) (ht : Berkeley.Ranks.RankCut hz δ δ (Boffa.InternalSets.empty hz) θ)
+  (hd : Boffa.InternalCumulativeHierarchy.IsLevel E θ D) : ∃ I C f, Berkeley.WGraph.Data hz δ S θ D I C f
+'Berkeley.WGraph.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WGraph.Data.simple {M : Type} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E} {δ S θ D I C f : M}
+  (G : Berkeley.WGraph.Data hz δ S θ D I C f) :
+  Boffa.InternalFunctionFormulas.IsFunction E (Boffa.InternalVertexStage.colorGraph hz I C) I C ∧
+    Symmetric (Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.edgeGraph hz I)) ∧
+      (∀ (x : M), ¬Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.edgeGraph hz I) x x) ∧
+        ∀ (x y b c : M),
+          Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.edgeGraph hz I) x y →
+            Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.colorGraph hz I C) x b →
+              Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.colorGraph hz I C) y c →
+                Berkeley.WGraph.Compatible hz δ b c
+'Berkeley.WGraph.Data.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WGraph.Data.pattern {M : Type} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E} {δ S θ D I C f : M}
+  (G : Berkeley.WGraph.Data hz δ S θ D I C f) {P Q b : M} (hb : E b C) (hp : Boffa.MembershipLanguage.Subset E P I)
+  (hq : Boffa.MembershipLanguage.Subset E Q I)
+  (hP : Boffa.InternalVertexStage.IsInternallyFinite E P (Boffa.InternalOmega.omega hz))
+  (hQ : Boffa.InternalVertexStage.IsInternallyFinite E Q (Boffa.InternalOmega.omega hz))
+  (hdis : ∀ (x : M), E x P → ¬E x Q)
+  (hcomp :
+    ∀ (x c : M),
+      E x P →
+        Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.colorGraph hz I C) x c →
+          Berkeley.WGraph.Compatible hz δ b c) :
+  ∃ a,
+    E a I ∧
+      ¬E a P ∧
+        ¬E a Q ∧
+          Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.colorGraph hz I C) a b ∧
+            (∀ (x : M), E x P → Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.edgeGraph hz I) a x) ∧
+              ∀ (x : M), E x Q → ¬Boffa.InternalFunctionFormulas.Rel E (Boffa.InternalVertexStage.edgeGraph hz I) a x
+'Berkeley.WGraph.Data.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WGraph.Data.family {W : Type} {E : W → W → Prop} {hz : Boffa.MembershipLanguage.ZFModel E} {δ S θ D I C f : W}
+  (G : Berkeley.WGraph.Data hz δ S θ D I C f) :
+  ∃ X,
+    Berkeley.WCode.Family hz S D I (Boffa.InternalVertexStage.edgeGraph hz I)
+      (Boffa.InternalVertexStage.colorGraph hz I C) X
+'Berkeley.WGraph.Data.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Tensor.good_tensor.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E)
+  {D A B U V W : M} (hu : Berkeley.Tensor.Good hz D A U) (hv : Berkeley.Tensor.Good hz D B V)
+  (hw : Berkeley.Tensor.IsTensor hz A B U V W) : Berkeley.Tensor.Good hz D (Boffa.InternalFunctions.product hz A B) W
+'Berkeley.Tensor.good_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WMarginal.exists_diagram.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) (J : M)
+  {κ C D U : M}
+  (hC : ∀ (f : M), E f C ↔ Boffa.InternalFunctionFormulas.IsFunction E f D (Boffa.InternalFormulaCodes.numeral hz 3))
+  (hu : Berkeley.Derived E hz κ C U) :
+  ∃ d,
+    Berkeley.WMarginal.Orders hz J d ∧
+      Berkeley.WMarginal.Properties hz κ d ∧ ∀ (a : M), E a d.O → Berkeley.Tensor.Good hz D (d.K a) (d.U a)
+'Berkeley.WMarginal.exists_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WMarginal.countably_complete_ultrafilter.{u} {M : Type u} {E : M → M → Prop}
+  (hz : Boffa.MembershipLanguage.ZFModel E) {D K V : M} (hv : Berkeley.Tensor.Good hz D K V)
+  (hD : Boffa.MembershipLanguage.Subset E (Boffa.InternalOmega.omega hz) D) :
+  (Boffa.InternalFreeUltrafilter.Proper E K fun x => E x V) ∧
+    (∀ (X : M),
+        Boffa.MembershipLanguage.Subset E X K → E X V ∨ ∃ Y, E Y V ∧ Boffa.InternalFreeUltrafilter.Complement E K X Y) ∧
+      ∀ (f : M),
+        Boffa.InternalFunctionFormulas.IsFunction E f (Boffa.InternalOmega.omega hz) V →
+          ∃ A, E A V ∧ ∀ (n B : M), Boffa.InternalFunctionFormulas.Rel E f n B → Boffa.MembershipLanguage.Subset E A B
+'Berkeley.WMarginal.countably_complete_ultrafilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.thin.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) {w U t T C : M}
+  (hU : Boffa.InternalFreeUltrafilter.Proper E w fun a => E a U)
+  (hcomplete :
+    ∀ (f : M),
+      Boffa.InternalFunctionFormulas.IsFunction E f (Boffa.InternalOmega.omega hz) U →
+        ∃ a, E a U ∧ ∀ (n b : M), Boffa.InternalFunctionFormulas.Rel E f n b → Boffa.MembershipLanguage.Subset E a b)
+  (hmon :
+    ∀ (f : M),
+      Boffa.InternalFunctionFormulas.IsFunction E f w C →
+        ∃ c a, E c C ∧ E a U ∧ ∀ (x : M), E x a → Boffa.InternalFunctionFormulas.Rel E f x c)
+  (hT : Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t T) (F : M)
+  (hF : Boffa.InternalFunctionFormulas.IsFunction E F (Boffa.InternalFiniteSequences.finiteSequences hz w) C) :
+  ∃ Q,
+    Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t Q ∧
+      Boffa.MembershipLanguage.Subset E Q T ∧
+        ∀ (x y n X Y : M),
+          E x Q →
+            E y Q →
+              Boffa.MembershipLanguage.Subset E t x →
+                Boffa.MembershipLanguage.Subset E t y →
+                  Boffa.InternalFunctionFormulas.IsDomain E n x →
+                    Boffa.InternalFunctionFormulas.IsDomain E n y →
+                      Boffa.InternalFunctionFormulas.Rel E F x X → Boffa.InternalFunctionFormulas.Rel E F y Y → X = Y
+'Berkeley.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.internal_direct.{u} {M : Type u} {E : M → M → Prop} {w U t T D : M} (hz : Boffa.MembershipLanguage.ZFModel E)
+  {C f B : M}
+  (hC : ∀ (g : M), E g C ↔ Boffa.InternalFunctionFormulas.IsFunction E g D (Boffa.InternalFormulaCodes.numeral hz 3))
+  (hU : Berkeley.Derived E hz w C U)
+  (hT : Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t T)
+  (hf : Boffa.InternalFunctionFormulas.IsFunction E f D B)
+  (hreg :
+    ∀ (d r : M),
+      E d D →
+        Boffa.InternalFunctionFormulas.Rel E f d r →
+          Boffa.InternalTreePureDecision.RegularCode hz w U (Boffa.InternalFiniteSequences.finiteSequences hz w) r) :
+  ∃ Q Y,
+    Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t Q ∧
+      Boffa.MembershipLanguage.Subset E Q T ∧
+        Berkeley.Decides hz w U (Boffa.InternalFiniteSequences.finiteSequences hz w) D f t Q Y
+'Berkeley.internal_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WForce.Diagram.projection.{u} {M : Type u} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E}
+  (d : Berkeley.WForce.Diagram hz) {B : M} (hB : d.Supported B) :
+  Berkeley.Support.Projection (Boffa.GroundPoset.Condition d.poset) (d.Local B)
+'Berkeley.WForce.Diagram.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WForce.Diagram.projection_comp.{u} {M : Type u} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E}
+  (d : Berkeley.WForce.Diagram hz) {B A : M} (hA : d.Supported A) (hB : d.Supported B)
+  (hBA : Boffa.MembershipLanguage.Subset E B A) (p : Boffa.GroundPoset.Condition d.poset)
+  (hp : (d.projection hA).active p) :
+  (d.projection hB).project ↑((d.projection hA).project p) = (d.projection hB).project p
+'Berkeley.WForce.Diagram.projection_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WForce.Diagram.amalgamate.{u} {M : Type u} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E}
+  (d : Berkeley.WForce.Diagram hz) {J κ B : M} (o : Berkeley.WMarginal.Orders hz J d)
+  (v : Berkeley.WMarginal.Properties hz κ d) (hB : d.Supported B) (p q : Boffa.GroundPoset.Condition d.poset)
+  (hp : (d.projection hB).active p) (hq : (d.projection hB).active q)
+  (hover :
+    ∀ (a t T b s S : M),
+      ↑p = Berkeley.WForce.code hz a t T →
+        ↑q = Berkeley.WForce.code hz b s S → ∀ (i : M), E i (d.Dom a) → E i (d.Dom b) → E i B)
+  (hcomp : ∃ r ≤ (d.projection hB).project p, r ≤ (d.projection hB).project q) : ∃ r ≤ p, r ≤ q
+'Berkeley.WForce.Diagram.amalgamate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WForce.Diagram.disjoint.{u} {M : Type u} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E}
+  (d : Berkeley.WForce.Diagram hz) {J κ : M} (o : Berkeley.WMarginal.Orders hz J d)
+  (v : Berkeley.WMarginal.Properties hz κ d) (p q : Boffa.GroundPoset.Condition d.poset)
+  (hdisj :
+    ∀ (a t T b s S : M),
+      ↑p = Berkeley.WForce.code hz a t T →
+        ↑q = Berkeley.WForce.code hz b s S → ∀ (i : M), E i (d.Dom a) → E i (d.Dom b) → False) :
+  ∃ r ≤ p, r ≤ q
+'Berkeley.WForce.Diagram.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WForce.Diagram.antisymm.{u} {M : Type u} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E}
+  (d : Berkeley.WForce.Diagram hz) {J : M} (o : Berkeley.WMarginal.Orders hz J d)
+  {p q : Boffa.GroundPoset.Condition d.poset} (h : p ≤ q) (h' : q ≤ p) : p = q
+'Berkeley.WForce.Diagram.antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Symmetric.System.truth.{u} {M : Type u} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {n : ℕ}
+  (φ : Boffa.MembershipLanguage.Formula n) (e : Fin n → d.A) :
+  (Boffa.MembershipLanguage.Realize d.R φ fun i => d.cl (e i)) ↔
+    ∃ p ∈ d.G, Boffa.ForcingSemantics.Forces d.restricted p φ e
+'Berkeley.Symmetric.System.truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Symmetric.System.zfModel.{u} {M : Type u} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) :
+  Boffa.MembershipLanguage.ZFModel d.R
+'Berkeley.Symmetric.System.zfModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Symmetric.Presentation.exists_extension.{u} {M : Type u} {E : M → M → Prop}
+  (p : Berkeley.Symmetric.Presentation E) [Countable M] (q : Boffa.GroundPoset.Condition p.S) :
+  ∃ G,
+    ∃ (hG : Boffa.GroundPoset.Generic p.S G),
+      q ∈ G ∧ Countable (p.system G hG).Q ∧ Boffa.MembershipLanguage.ZFModel (p.system G hG).R
+'Berkeley.Symmetric.Presentation.exists_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WGroup.presentation {M : Type} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E} {I κ : M}
+  {d : Berkeley.WForce.Diagram hz}
+  (o : Berkeley.WMarginal.Orders hz (Boffa.InternalFunctions.product hz I (Boffa.InternalOmega.omega hz)) d)
+  (v : Berkeley.WMarginal.Properties hz κ d) (R B : M) : Berkeley.Symmetric.Presentation E
+'Berkeley.WGroup.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WGroup.displace {M : Type} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) {I R B g p r b : M}
+  (hg : Boffa.InternalDisplacement.Automorphism E I R B g) (hp : Berkeley.WGroup.Small hz I p)
+  (hr : Berkeley.WGroup.Small hz I r) (hb : Berkeley.WGroup.Small hz I b) (hbp : Boffa.MembershipLanguage.Subset E b p)
+  (hgfix : ∀ (x i : M), E (Boffa.InternalSets.orderedPair hz x i) b → Boffa.InternalFunctionFormulas.Rel E g x x) :
+  ∃ C,
+    Berkeley.WGroup.Over hz I R B C g ∧
+      Berkeley.WGroup.Fix E C b ∧
+        ∀ (u v : M), E u p → E v r → Boffa.InternalFunctionFormulas.Rel E C u v → E u b ∧ u = v
+'Berkeley.WGroup.displace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WGroup.Move.proj.{u} {M : Type u} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E}
+  {d : Berkeley.WForce.Diagram hz} {J C κ p p' q b : M} (o : Berkeley.WMarginal.Orders hz J d)
+  (v : Berkeley.WMarginal.Properties hz κ d) (hc : Boffa.InternalWellOrdering.IsBijection E C J J)
+  (hf : Berkeley.WGroup.Fix E C b) (hm : Berkeley.WGroup.Move hz d C p p') (hp' : E p' d.poset.carrier)
+  (h : Boffa.InternalFunctionFormulas.Rel E (d.projGraph b) p q) :
+  Boffa.InternalFunctionFormulas.Rel E (d.projGraph b) p' q
+'Berkeley.WGroup.Move.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.rows {M : Type} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E}
+  {w : Berkeley.WForce.Diagram hz} {I κ : M}
+  (o : Berkeley.WMarginal.Orders hz (Boffa.InternalFunctions.product hz I (Boffa.InternalOmega.omega hz)) w)
+  (h : Berkeley.WMarginal.Properties hz κ w) : Berkeley.WNames.Rows w.poset hz I κ
+'Berkeley.WNames.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.copies {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {I R B κ : M}
+  (ac : Berkeley.WNames.Action d I R B) (hr : Berkeley.WNames.Rows d.S ⋯ I κ) : Berkeley.WNames.Copies d I R B
+'Berkeley.WNames.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.graph_and_coloring {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {I R B κ : M}
+  (ac : Berkeley.WNames.Action d I R B) (hr : Berkeley.WNames.Rows d.S ⋯ I κ)
+  (hR : Boffa.InternalFunctionFormulas.IsRelation E R I I) {D : M}
+  (hB : Boffa.InternalFunctionFormulas.IsFunction E B I D) :
+  ∃ V U H f,
+    (∀ (y : Boffa.GenericQuotient.Carrier d.restricted d.G ⋯), d.R y V ↔ ∃ a, y = Berkeley.WNames.value d ac κ a) ∧
+      Boffa.InternalFunctionFormulas.IsRelation d.R U V V ∧
+        (∀ (a b : Boffa.GroundNameMap.Domain E I),
+            Boffa.InternalFunctionFormulas.Rel d.R U (Berkeley.WNames.value d ac κ a) (Berkeley.WNames.value d ac κ b) ↔
+              Boffa.InternalFunctionFormulas.Rel E R ↑a ↑b) ∧
+          Boffa.InternalFunctionFormulas.IsFunction d.R H V (d.old D) ∧
+            (∀ (a : Boffa.GroundNameMap.Domain E I) (c : M),
+                Boffa.InternalFunctionFormulas.Rel d.R H (Berkeley.WNames.value d ac κ a) (d.old c) ↔
+                  Boffa.InternalFunctionFormulas.Rel E B (↑a) c) ∧
+              Boffa.InternalWellOrdering.IsBijection d.F f (d.incl (d.old I)) (d.incl V) ∧
+                ∀ (a : Boffa.GroundNameMap.Domain E I),
+                  Boffa.InternalFunctionFormulas.Rel d.F f (d.incl (d.old ↑a)) (d.incl (Berkeley.WNames.value d ac κ a))
+'Berkeley.WNames.graph_and_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.family_in_model {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {S D I R T X : M}
+  (h : Berkeley.WCode.Family ⋯ S D I R T X) (ac : Berkeley.WNames.Action d I R T) (c : Berkeley.WNames.Copies d I R T) :
+  ∃ Y,
+    Boffa.InternalUnboundedFunctions.IsFunctionOn d.R Y (d.old S) ∧
+      ∀ (s A : M) (hs : Boffa.InternalFunctionFormulas.Rel E X s A)
+        (z : Boffa.GenericQuotient.Carrier d.restricted d.G ⋯),
+        Boffa.InternalFunctionFormulas.Rel d.R Y (d.old s) z ↔ z = d.cl (Berkeley.WNames.copiesOf d ac c ⋯)
+'Berkeley.WNames.family_in_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.incidence {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {I R T A B : M}
+  (ac : Berkeley.WNames.Action d I R T) (c : Berkeley.WNames.Copies d I R T) (a : Berkeley.WNames.Fiber d I R T A)
+  (b : Berkeley.WNames.Fiber d I R T B) {p : M} (hp : Berkeley.WCode.Invariant ⋯ I R T A B p) :
+  ∃ U,
+    ∀ (y : Boffa.GroundNameMap.Domain E B) (x : Boffa.GroundNameMap.Domain E A),
+      Boffa.InternalFunctionFormulas.Rel d.R U (d.cl (Berkeley.WNames.point d c b y))
+          (d.cl (Berkeley.WNames.point d c a x)) ↔
+        Boffa.InternalFunctionFormulas.Rel E p ↑y ↑x
+'Berkeley.WNames.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WTest.projected_generic {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {Q : Type} [Preorder Q]
+  (π : Berkeley.Support.Projection (Boffa.GroundPoset.Condition d.S) Q) (ι : Q → Boffa.GroundPoset.Condition d.S)
+  (k : M)
+  (hk :
+    ∀ (p : Boffa.GroundPoset.Condition d.S) (u : M),
+      Boffa.InternalFunctionFormulas.Rel E k (↑p) u ↔ π.active p ∧ u = ↑(ι (π.project p)))
+  (hle : ∀ (q r : Q), ι q ≤ ι r ↔ q ≤ r) :
+  Boffa.GenericQuotient.OrderFilter (π.projected d.G) ∧
+    ∀ (L : M),
+      (∀ (y : M), E y L → ∃ q, ↑(ι q) = y) →
+        (Boffa.ForcingSemantics.Dense fun q => E (↑(ι q)) L) → ∃ q ∈ π.projected d.G, E (↑(ι q)) L
+'Berkeley.WTest.projected_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WTest.read_positives {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {Q : Type} [Preorder Q]
+  (π : Berkeley.Support.Projection (Boffa.GroundPoset.Condition d.S) Q) (ι : Q → Boffa.GroundPoset.Condition d.S)
+  (k : M)
+  (hk :
+    ∀ (p : Boffa.GroundPoset.Condition d.S) (u : M),
+      Boffa.InternalFunctionFormulas.Rel E k (↑p) u ↔ π.active p ∧ u = ↑(ι (π.project p)))
+  {A : M} {τ : Boffa.GroundNameMap.Domain E A → d.A} (z : d.A) (hι : Function.Injective ι)
+  (self : ∀ (q : Q), Boffa.InternalFunctionFormulas.Rel E k ↑(ι q) ↑(ι q))
+  (hτ : Boffa.GroundNameMap.DefinableNames d.code τ) (move : π.CanMove d.restricted τ z id) :
+  ∃ f,
+    Boffa.InternalFunctionFormulas.IsFunction E f A (Boffa.InternalSets.power ⋯ d.S.carrier) ∧
+      ∀ (x : Boffa.GroundNameMap.Domain E A) (L : M),
+        Boffa.InternalFunctionFormulas.Rel E f (↑x) L →
+          (∀ (q : Q), π.test d.restricted τ z q x ↔ E (↑(ι q)) L) ∧
+            (d.R (d.cl (τ x)) (d.cl z) ↔ ∃ q ∈ π.projected d.G, E (↑(ι q)) L)
+'Berkeley.WTest.read_positives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Support.ground_pullback.{u, v, w} {Q : Type v} [Preorder Q] {Name : Type w} {M : Type u} {E : M → M → Prop}
+  {S : Boffa.GroundPoset.Poset E} {k : ℕ} {L : Boffa.ForcingTranslation.Language k} {params : Fin k → M}
+  {A : Boffa.ForcingSemantics.AtomicForcing (Boffa.GroundPoset.Condition S) Name} {nval : Name → M} {D : M}
+  {copy : Boffa.GroundNameMap.Domain E D → Name} {z : Name} {H : Set (Boffa.GroundPoset.Condition S)}
+  {proj : Berkeley.Support.Projection (Boffa.GroundPoset.Condition S) Q} (hZF : Boffa.MembershipLanguage.ZFModel E)
+  (R : Boffa.ForcingTranslation.Representation L E params A Subtype.val nval)
+  (dc : Boffa.GroundNameMap.DefinableNames nval copy) (hH : Boffa.GroundPoset.Generic S H)
+  (hm : proj.CanMove A copy z id) (hd : Berkeley.Support.Uniform (proj.test A copy z)) :
+  ∃ Y,
+    Boffa.MembershipLanguage.Subset E Y D ∧
+      (∀ (x : Boffa.GroundNameMap.Domain E D), E (↑x) Y ↔ Boffa.GenericQuotient.MemG A H (copy x) z) ∧
+        ∀ (g : Boffa.GroundNameMap.Domain E D → Boffa.GroundNameMap.Domain E D),
+          proj.CanMove A copy z g → ∀ (x : Boffa.GroundNameMap.Domain E D), E (↑x) Y → E (↑(g x)) Y
+'Berkeley.Support.ground_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Support.uniform_of_presented.{u, v, w, t} {M : Type u} {E : M → M → Prop} {P : Type v} {Q : Type w}
+  [Preorder P] [Preorder Q] {Name : Type t} {D : M} (hz : Boffa.MembershipLanguage.ZFModel E)
+  (π : Berkeley.Support.Projection P Q) (F : Boffa.ForcingSemantics.AtomicForcing P Name)
+  (τ : Boffa.GroundNameMap.Domain E D → Name) (z : Name) (h : Berkeley.Support.Presented hz (π.test F τ z)) :
+  Berkeley.Support.Uniform (π.test F τ z)
+'Berkeley.Support.uniform_of_presented' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.realize {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {D I R T X S : M}
+  (ac : Berkeley.WNames.Action d I R T) (hne : ∃ i, E i I) (w : Berkeley.WNames.Windows d D I R T)
+  (c : Berkeley.WNames.Copies d I R T) (h : Berkeley.WCode.Family ⋯ S D I R T X) : Nonempty (Berkeley.Realization d S D)
+'Berkeley.WNames.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.windows {M : Type} {E : M → M → Prop} {hz : Boffa.MembershipLanguage.ZFModel E} {I κ D : M}
+  {d : Berkeley.WForce.Diagram hz}
+  (o : Berkeley.WMarginal.Orders hz (Boffa.InternalFunctions.product hz I (Boffa.InternalOmega.omega hz)) d)
+  (v : Berkeley.WMarginal.Properties hz κ d) (R T : M)
+  (hD : Boffa.MembershipLanguage.Subset E (Boffa.InternalOmega.omega hz) D)
+  (good : ∀ (a : M), E a d.O → Berkeley.Tensor.Good hz D (d.K a) (d.U a))
+  (G : Set (Boffa.GroundPoset.Condition d.poset)) (hG : Boffa.GroundPoset.Generic d.poset G) :
+  Berkeley.WNames.Windows ((Berkeley.WGroup.presentation o v R T).system G hG) D I R T
+'Berkeley.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.same_sequences {W N : Type} {E : W → W → Prop} {R : N → N → Prop} (hz : Boffa.MembershipLanguage.ZFModel E)
+  (hn : Boffa.MembershipLanguage.ZFModel R) (j : Boffa.InitialEmbedding E R) {δ S : W}
+  (hs : Berkeley.Sequences E hz δ S)
+  (h : Berkeley.NoNew j (Boffa.InternalFunctions.product hz (Boffa.InternalOmega.omega hz) δ)) :
+  Berkeley.Sequences R hn (j.toFun δ) (j.toFun S)
+'Berkeley.same_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.preserve_colors {W N : Type} {E : W → W → Prop} {R : N → N → Prop} (hz : Boffa.MembershipLanguage.ZFModel E)
+  (hn : Boffa.MembershipLanguage.ZFModel R) (j : Boffa.InitialEmbedding E R) {S : W}
+  (h : Berkeley.NoNew j (Boffa.InternalFunctions.product hz S (Boffa.InternalOmega.omega hz)))
+  (hm : Berkeley.Monochrome E hz S) : Berkeley.Monochrome R hn (j.toFun S)
+'Berkeley.preserve_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.recover {M : Type} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) {S X : M}
+  (hx : Boffa.InternalUnboundedFunctions.IsFunctionOn E X S) (h : Berkeley.Along E hz S X) :
+  ∃ F, Berkeley.Assignment E hz S F
+'Berkeley.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.lemma_one {M : Type} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) {S F : M}
+  (hm : Berkeley.Monochrome E hz S) (hf : Berkeley.Assignment E hz S F) : Boffa.BoffaTheory.CountableShift
+'Berkeley.lemma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Henkin.compact_claims (P : Set Berkeley.Henkin.Claim)
+  (h :
+    ∀ (t : Finset Berkeley.Henkin.Claim),
+      ↑t ⊆ P → ∃ M E a, ∀ c ∈ t, Boffa.MembershipLanguage.Realize E c.snd.1 (a ∘ c.snd.2)) :
+  ∃ M, ∃ (_ : Countable M), ∃ E a, ∀ c ∈ P, Boffa.MembershipLanguage.Realize E c.snd.1 (a ∘ c.snd.2)
+'Berkeley.Henkin.compact_claims' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.compact {rel : Boffa.MembershipLanguage.Formula 2} (h : Berkeley.FiniteAgreement rel) :
+  ∃ M,
+    ∃ (_ : Countable M),
+      ∃ E a,
+        Boffa.MembershipLanguage.ZFModel E ∧
+          Boffa.MembershipLanguage.Realize E rel a ∧ Boffa.MembershipUltraproduct.Same E (fun x => a 0) fun x => a 1
+'Berkeley.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Diagram.point {M : Type} [Countable M] [Nonempty M] {E : M → M → Prop} {n : ℕ} {a b : Fin n → M}
+  (hs : Boffa.MembershipUltraproduct.Same E a b) (x : M) :
+  ∃ K,
+    ∃ (_ : Countable K),
+      ∃ F f y,
+        Boffa.BackAndForth.Embeds E F f ∧
+          Boffa.MembershipUltraproduct.Same F (Boffa.MembershipLanguage.extend (f x) (f ∘ a))
+            (Boffa.MembershipLanguage.extend y (f ∘ b))
+'Berkeley.Diagram.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Diagram.advance {k : ℕ} (S : Berkeley.Diagram.Stage k) : ∃ T, Nonempty (Berkeley.Diagram.Link S T)
+'Berkeley.Diagram.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Diagram.union_spec (S : Berkeley.Diagram.Stage 0) {n k : ℕ} (φ : Boffa.MembershipLanguage.Formula n)
+  (w : Fin n → Berkeley.Diagram.Label) (hw : ∀ (i : Fin n), Berkeley.Diagram.start (w i) ≤ k) :
+  Boffa.MembershipLanguage.Realize (Berkeley.Diagram.relation S) φ (Berkeley.Diagram.elem S ∘ w) ↔
+    Boffa.MembershipLanguage.Realize (Berkeley.Diagram.stages S k).E φ ((Berkeley.Diagram.stages S k).eval ∘ w)
+'Berkeley.Diagram.union_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Diagram.extension {M : Type} [Countable M] [Nonempty M] (E : M → M → Prop) (x y : Fin 1 → M)
+  (ht : Boffa.MembershipUltraproduct.Same E x y) :
+  ∃ K, ∃ (_ : Countable K), ∃ F f j, Boffa.BackAndForth.Embeds E F f ∧ ∀ (i : Fin 1), j.toEquiv (f (x i)) = f (y i)
+'Berkeley.Diagram.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.full_point_index {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {I R B A : M}
+  (ac : Berkeley.WNames.Action d I R B) (c : Berkeley.WNames.Copies d I R B) (u : Berkeley.WNames.Fiber d I R B A) :
+  ∃ f,
+    Boffa.InternalWellOrdering.IsBijection d.F f (d.incl (d.old A))
+        (d.incl (d.cl (Berkeley.WNames.copiesOf d ac c u))) ∧
+      ∀ (a : Boffa.GroundNameMap.Domain E A),
+        Boffa.InternalFunctionFormulas.Rel d.F f (d.incl (d.old ↑a)) (d.incl (d.cl (Berkeley.WNames.point d c u a)))
+'Berkeley.WNames.full_point_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.WNames.lemma_eight {M : Type} {E : M → M → Prop} (d : Berkeley.Symmetric.System E) {I R B A D : M}
+  (ac : Berkeley.WNames.Action d I R B) (c : Berkeley.WNames.Copies d I R B) (u : Berkeley.WNames.Fiber d I R B A)
+  (hne : ∃ i, E i I) (w : Berkeley.WNames.Windows d D I R B) (hA : Boffa.MembershipLanguage.Subset E A D) :
+  Berkeley.NoNew (Berkeley.inclusion d) D ∧
+    ∀ (Z : Boffa.GenericQuotient.Carrier d.restricted d.G ⋯),
+      ∃ Y t,
+        Boffa.MembershipLanguage.Subset E Y A ∧
+          Boffa.InternalFiniteSequences.IsFiniteSequence E t I ∧
+            (∀ (x : Boffa.GroundNameMap.Domain E A), E (↑x) Y ↔ d.R (d.cl (Berkeley.WNames.point d c u x)) Z) ∧
+              ∀ (g : M),
+                Boffa.InternalDisplacement.Automorphism E I R B g →
+                  (∀ (n i : M),
+                      Boffa.InternalFunctionFormulas.Rel E t n i → Boffa.InternalFunctionFormulas.Rel E g i i) →
+                    ∀ (x y : M), E x Y → E y A → Berkeley.WCode.Moves ⋯ g x y → E y Y
+'Berkeley.WNames.lemma_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.Three.thin_colors.{u} {M : Type u} {E : M → M → Prop} {w U t T D f B : M}
+  (hz : Boffa.MembershipLanguage.ZFModel E) (hU : Boffa.InternalFreeUltrafilter.Proper E w fun a => E a U)
+  (hc :
+    ∀ (g : M),
+      Boffa.InternalFunctionFormulas.IsFunction E g (Boffa.InternalOmega.omega hz) U →
+        ∃ a, E a U ∧ ∀ (n b : M), Boffa.InternalFunctionFormulas.Rel E g n b → Boffa.MembershipLanguage.Subset E a b)
+  (hm :
+    ∀ (g : M),
+      Boffa.InternalFunctionFormulas.IsFunction E g w (Boffa.InternalSets.power hz D) →
+        ∃ c a,
+          E c (Boffa.InternalSets.power hz D) ∧ E a U ∧ ∀ (x : M), E x a → Boffa.InternalFunctionFormulas.Rel E g x c)
+  (hT : Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t T)
+  (hf : Boffa.InternalFunctionFormulas.IsFunction E f D B)
+  (hreg :
+    ∀ (d r : M),
+      E d D →
+        Boffa.InternalFunctionFormulas.Rel E f d r →
+          Boffa.InternalTreePureDecision.RegularCode hz w U (Boffa.InternalFiniteSequences.finiteSequences hz w) r) :
+  ∃ Q,
+    Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t Q ∧
+      Boffa.MembershipLanguage.Subset E Q T ∧
+        ∀ (d r : M),
+          E d D →
+            Boffa.InternalFunctionFormulas.Rel E f d r →
+              Berkeley.Three.ConstantLevels E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t T Q
+                  (Berkeley.Three.Pos hz r) ∧
+                Berkeley.Three.ConstantLevels E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t T Q
+                  (Berkeley.Three.Neg hz w U (Boffa.InternalFiniteSequences.finiteSequences hz w) r)
+'Berkeley.Three.thin_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Berkeley.uniform_three.{u} {M : Type u} {E : M → M → Prop} {w U t T D : M} (hz : Boffa.MembershipLanguage.ZFModel E)
+  {f B : M} (hU : Boffa.InternalFreeUltrafilter.Proper E w fun a => E a U)
+  (hc :
+    ∀ (g : M),
+      Boffa.InternalFunctionFormulas.IsFunction E g (Boffa.InternalOmega.omega hz) U →
+        ∃ a, E a U ∧ ∀ (n b : M), Boffa.InternalFunctionFormulas.Rel E g n b → Boffa.MembershipLanguage.Subset E a b)
+  (hm :
+    ∀ (g : M),
+      Boffa.InternalFunctionFormulas.IsFunction E g w (Boffa.InternalSets.power hz D) →
+        ∃ c a,
+          E c (Boffa.InternalSets.power hz D) ∧ E a U ∧ ∀ (x : M), E x a → Boffa.InternalFunctionFormulas.Rel E g x c)
+  (hT : Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t T)
+  (hf : Boffa.InternalFunctionFormulas.IsFunction E f D B)
+  (hreg :
+    ∀ (d r : M),
+      E d D →
+        Boffa.InternalFunctionFormulas.Rel E f d r →
+          Boffa.InternalTreePureDecision.RegularCode hz w U (Boffa.InternalFiniteSequences.finiteSequences hz w) r) :
+  ∃ Q Y,
+    Boffa.InternalUltrafilterTrees.IsTree E w U (Boffa.InternalFiniteSequences.finiteSequences hz w) t Q ∧
+      Boffa.MembershipLanguage.Subset E Q T ∧
+        Berkeley.Decides hz w U (Boffa.InternalFiniteSequences.finiteSequences hz w) D f t Q Y
+'Berkeley.uniform_three' depends on axioms: [propext, Classical.choice, Quot.sound]

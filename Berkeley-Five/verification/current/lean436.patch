@@ -1,0 +1,367 @@
+--- a/Boffa/BerkeleyHenkin.lean
++++ b/Boffa/BerkeleyHenkin.lean
+@@ -22,14 +22,14 @@
+     (f : Fin n → Term m) (k : ℕ) (h : ∀ i, k ∉ termConstants (f i)) :
+     k ∉ constants (substitute f (RelationalLogic.pure () φ)) := by
+   induction φ generalizing m with
+-  | falsum => exact Finset.not_mem_empty _
++  | falsum => exact Finset.notMem_empty _
+   | equal i j | member i j => exact fun hh => (Finset.mem_union.mp hh).elim (h i) (h j)
+   | implies p q ihp ihq =>
+     exact fun hh => (Finset.mem_union.mp hh).elim (ihp f h) (ihq f h)
+   | all p ih =>
+     apply ih (lift f)
+     intro i
+-    refine Fin.cases (Finset.not_mem_empty _) (fun j => ?_) i
++    refine Fin.cases (Finset.notMem_empty _) (fun j => ?_) i
+     change k ∉ termConstants (raise (f j))
+     have hj := h j
+     cases hf : f j <;> rw [hf] at hj <;> exact hj
+--- a/Boffa/BerkeleyProjection.lean
++++ b/Boffa/BerkeleyProjection.lean
+@@ -43,7 +43,7 @@
+           obtain ⟨d,hd,ad,bd,sub⟩ := ihb hb' ub
+             (fun i h k => cover i h (List.mem_cons_of_mem _ k))
+           refine ⟨y :: d,List.nodup_cons.mpr ⟨fun h => (sub y h).elim ny hy,hd⟩,
+-            .cons _ ad,.cons₂ _ bd,?_⟩
++            .cons _ ad,.cons_cons _ bd,?_⟩
+           intro i hi
+           rcases List.mem_cons.mp hi with rfl | h
+           · exact .inr (by simp)
+@@ -56,7 +56,7 @@
+                 (fun e => hx (e ▸ hi))
+           obtain ⟨d,hd,ad,bd,sub⟩ := ih ha' hb' ua ub both
+           refine ⟨x :: d,List.nodup_cons.mpr ⟨fun h => (sub x h).elim hx hy,hd⟩,
+-            .cons₂ _ ad,.cons₂ _ bd,?_⟩
++            .cons_cons _ ad,.cons_cons _ bd,?_⟩
+           intro i hi
+           rcases List.mem_cons.mp hi with rfl | h
+           · exact .inl (by simp)
+@@ -67,7 +67,7 @@
+         obtain ⟨d,hd,ad,bd,sub⟩ := ih ha' hb ca' cb
+           (fun i h k => cover i (List.mem_cons_of_mem _ h) k)
+         refine ⟨x :: d,List.nodup_cons.mpr ⟨fun h => (sub x h).elim hx hxy,hd⟩,
+-          .cons₂ _ ad,.cons _ bd,?_⟩
++          .cons_cons _ ad,.cons _ bd,?_⟩
+         intro i hi
+         rcases List.mem_cons.mp hi with rfl | h
+         · exact .inl (by simp)
+@@ -140,10 +140,10 @@
+       exact (hu.witness hh).choose_spec
+     · intro hh
+       exact hu.mono hu.top (fun _ _ => hh)
+-  | @cons₂ b a j h ih =>
++  | @cons_cons b a j h ih =>
+     rw [product_cons,product_cons]
+     have eq (x : K) (f : Vec K a) :
+-        restrict (.cons₂ j h) (prepend j x f) = prepend j x (restrict h f) := by
++        restrict (.cons_cons j h) (prepend j x f) = prepend j x (restrict h f) := by
+       funext i
+       by_cases e : i.val = j
+       · simp only [restrict,prepend,dif_pos e]
+@@ -509,10 +509,10 @@
+   | nil => exact False.elim (List.not_mem_nil hi)
+   | cons x a ih =>
+     rcases List.mem_cons.mp hi with rfl | hi'
+-    · exact .inl (.cons₂ _ (List.singleton_sublist.mpr
++    · exact .inl (.cons_cons _ (List.singleton_sublist.mpr
+         ((List.mem_cons.mp hj).resolve_left (Ne.symm hne))))
+     rcases List.mem_cons.mp hj with rfl | hj
+-    · exact .inr (.cons₂ _ (List.singleton_sublist.mpr hi'))
++    · exact .inr (.cons_cons _ (List.singleton_sublist.mpr hi'))
+     exact (ih hi' hj).imp (.cons _) (.cons _)
+ 
+ /-- In a tensor measure two distinct coordinate slots disagree almost everywhere. -/
+--- a/Boffa/BerkeleyWGraphAuto.lean
++++ b/Boffa/BerkeleyWGraphAuto.lean
+@@ -278,7 +278,7 @@
+     obtain ⟨hx,ha⟩ := rel_typed hz typed hxa
+     obtain ⟨hy,hd⟩ := rel_typed hz typed hyd
+     rw [rel_edgeGraph,rel_edgeGraph]
+-    simpa only [hx,hy,ha,hd,true_and] using (hq.edges x a y d ha' hd').symm
++    simpa only [hx,hy,ha,hd,true_and] using! (hq.edges x a y d ha' hd').symm
+   · intro x y b hxy
+     obtain ⟨q,hq,hxy'⟩ := (rel_union hz S x y).mp hxy
+     obtain ⟨i,hi⟩ := (hS q).mp hq
+--- a/Boffa/BerkeleyWNamesForcing.lean
++++ b/Boffa/BerkeleyWNamesForcing.lean
+@@ -18,7 +18,7 @@
+     ∃ a t T v, p.val = code hz a t T ∧ E a w.O ∧ w.Tree a t T ∧ Rel E t n v ∧ Rel E v i y := by
+   rcases (w.mem_poset p.val).mp p.property with h | ⟨a,t,T,h,ha,hT⟩
+   · exact (entry_empty hz _ _ _ (h ▸ he)).elim
+-  rw [h,code,entry_code] at he
++  rw [h,WForce.code,entry_code] at he
+   obtain ⟨v,hv,hy⟩ := he
+   exact ⟨a,t,T,v,h,ha,hT,hv,hy⟩
+ 
+@@ -35,7 +35,7 @@
+ theorem entry_unique (p : Condition w.poset) (i n y z : M)
+     (hy : Entry E p.val i n y) (hz' : Entry E p.val i n z) : y = z := by
+   obtain ⟨a,t,T,v,ep,ha,hT,hv,hy'⟩ := decode_entry (p := p) hy
+-  rw [ep,code,entry_code] at hz'
++  rw [ep,WForce.code,entry_code] at hz'
+   obtain ⟨v',hv',hzv⟩ := hz'
+   obtain ⟨_,_,ht⟩ := seq_of_mem hz hT hT.stem
+   obtain rfl := ht.1.2 _ _ _ hv hv'
+@@ -54,7 +54,7 @@
+   obtain ⟨hba,⟨u,_,hm,htu⟩,_⟩ := hpq
+   obtain ⟨x,hx,hxv⟩ := hm.backward (rel_mono htu hv)
+   obtain ⟨_,rfl⟩ := (h.proj _ _ hb ha hba _ _).mp hxv
+-  rw [eq,code,entry_code]
++  rw [eq,WForce.code,entry_code]
+   exact ⟨x,hx,((rel_restrict hz _ _ _ _).mp hy).1⟩
+ 
+ include o in
+--- a/Boffa/BerkeleyWNamesMove.lean
++++ b/Boffa/BerkeleyWNamesMove.lean
+@@ -16,7 +16,7 @@
+     (hij : Rel E C i j) : Entry E p i n y ↔ Entry E q j n y := by
+   rcases h with ⟨rfl,rfl⟩ | ⟨a,t,T,b,s,U,f,rfl,rfl,_,_,_,hf,hs,_⟩
+   · exact iff_of_false (entry_empty hz _ _ _) (entry_empty hz _ _ _)
+-  rw [code,code,entry_code,entry_code]
++  rw [WForce.code,WForce.code,entry_code,entry_code]
+   constructor
+   · rintro ⟨v,hv,he⟩
+     obtain ⟨w,hw,hvw⟩ := hs.forward hv
+--- a/Boffa/BerkeleyWNamesTagged.lean
++++ b/Boffa/BerkeleyWNamesTagged.lean
+@@ -41,7 +41,7 @@
+   rw [tagged_eq d τ hx _ _ e,tagged_eq d τ hy _ _ e']
+   apply Subtype.ext
+   change F.names (d.opName _ _).val = _
+-  rw [d.opName_action,hc,h]
++  rw [d.opName_action F hF,hc,h]
+ 
+ def tagTest : Formula 5 :=
+   ((orderedPairAt 4 3 2).and ((checkAt 3 1 6).and
+--- a/Boffa/ForcingSymmetry.lean
++++ b/Boffa/ForcingSymmetry.lean
+@@ -152,6 +152,7 @@
+   Quotient.map s.names.symm (by
+     intro a b hab
+     apply (eqG_transport_iff s G (s.names.symm a) (s.names.symm b)).mp
++    change EqG F (transport s G) a b at hab
+     simpa only [Equiv.apply_symm_apply] using hab)
+ 
+ theorem quotient_left_inverse (s : Symmetry F) (G : Set P) (hG : OrderFilter G) :
+--- a/Boffa/ForcingTranslation.lean
++++ b/Boffa/ForcingTranslation.lean
+@@ -161,10 +161,10 @@
+   induction a generalizing p with
+   | falsum => exact Iff.rfl
+   | equal i j =>
+-      simpa only [Language.translate, realize_rename, valuation_atomicVars] using
++      simpa only [Language.translate, realize_rename, valuation_atomicVars] using!
+         R.eqv_iff p (env i) (env j)
+   | member i j =>
+-      simpa only [Language.translate, realize_rename, valuation_atomicVars] using
++      simpa only [Language.translate, realize_rename, valuation_atomicVars] using!
+         R.member_iff p (env i) (env j)
+   | implies a b iha ihb =>
+       simp only [Language.translate, Realize, realize_and, realize_rename,
+--- a/Boffa/FormulaOperations.lean
++++ b/Boffa/FormulaOperations.lean
+@@ -82,7 +82,7 @@
+     Realize E (a.and b) env ↔ Realize E a env ∧ Realize E b env := by
+   classical
+   change (¬ (Realize E a env → ¬ Realize E b env)) ↔ _
+-  simp only [_root_.not_imp, not_not]
++  simp only [Classical.not_imp, not_not]
+ 
+ @[simp]
+ theorem realize_or {E : M → M → Prop} {n : ℕ}
+--- a/Boffa/InternalBoundedAbsoluteness.lean
++++ b/Boffa/InternalBoundedAbsoluteness.lean
+@@ -93,7 +93,7 @@
+       ∃ x : M, E x (env i) ∧ Realize E p.toFormula (extend x env) := by
+   classical
+   change (¬ ∀ x : M, E x (env i) → ¬ Realize E p.toFormula (extend x env)) ↔ _
+-  simp only [not_forall, _root_.not_imp, not_not]
++  simp only [not_forall, Classical.not_imp, not_not]
+   constructor <;> rintro ⟨x, hx, hp⟩ <;> exact ⟨x, hx, hp⟩
+ 
+ /-- Bounded formulas agree with ambient satisfaction in any transitive set
+--- a/Boffa/InternalCantorBernstein.lean
++++ b/Boffa/InternalCantorBernstein.lean
+@@ -98,7 +98,7 @@
+   obtain ⟨C, hCraw⟩ := hZF.separation 3 coreMemberFormula params A
+   have hC : ∀ x : M, E x C ↔ E x A ∧ ∀ D : M, Closed E D A f g → E x D := by
+     intro x
+-    simpa only [realize_coreMemberFormula] using hCraw x
++    simpa only [realize_coreMemberFormula] using! hCraw x
+   have hCA : Subset E C A := fun x hx => ((hC x).mp hx).1
+   have hclosed : Closed E C A f g := by
+     refine ⟨hCA, ?_, ?_⟩
+@@ -114,7 +114,7 @@
+   have hD : ∀ x : M, E x D ↔ E x A ∧
+       (Seed E x A g ∨ ∃ u y : M, E u C ∧ Rel E f u y ∧ Rel E g y x) := by
+     intro x
+-    simpa only [realize_splitStepFormula] using hDraw x
++    simpa only [realize_splitStepFormula] using! hDraw x
+   have hDC : Subset E D C := by
+     intro x hx
+     rcases ((hD x).mp hx).2 with hs | ⟨u, y, hu, huy, hyx⟩
+--- a/Boffa/InternalCardinals.lean
++++ b/Boffa/InternalCardinals.lean
+@@ -178,12 +178,12 @@
+       (realize_neg injectsFormula _).mpr ((realize_injectsFormula E _).not.mpr hnot)⟩
+   have hκord := isOrdinal_of_mem (isOrdinal_succ hZF hH) hκ.1
+   have hκnot : ¬ Injects E κ A := by
+-    simpa only [realize_neg, realize_injectsFormula] using hκ.2.1
++    simpa only [realize_neg, realize_injectsFormula] using! hκ.2.1
+   refine ⟨κ, ⟨hκord, hκnot, ?_⟩, ?_⟩
+   · intro β hβ
+     by_contra hn
+     apply hκ.2.2 β ((isOrdinal_succ hZF hH).1 κ hκ.1 β hβ) _ hβ
+-    simpa only [realize_neg, realize_injectsFormula] using hn
++    simpa only [realize_neg, realize_injectsFormula] using! hn
+   · rcases (mem_succ hZF κ H).mp hκ.1 with hκH | heq
+     · exact hH.1 κ hκH
+     · subst κ
+--- a/Boffa/InternalGraphAutomorphisms.lean
++++ b/Boffa/InternalGraphAutomorphisms.lean
+@@ -222,7 +222,7 @@
+     obtain ⟨hx,ha⟩ := rel_typed hz typed hxa
+     obtain ⟨hy,hd⟩ := rel_typed hz typed hyd
+     rw [rel_edgeGraph,rel_edgeGraph]
+-    simpa only [hx,hy,ha,hd,true_and] using (hq.edges x a y d ha' hd').symm
++    simpa only [hx,hy,ha,hd,true_and] using! (hq.edges x a y d ha' hd').symm
+   · intro x y b hxy
+     obtain ⟨q,hq,hxy'⟩ := (rel_union hz S x y).mp hxy
+     obtain ⟨i,hi⟩ := (hS q).mp hq
+--- a/Boffa/InternalGroundFunctionPreservation.lean
++++ b/Boffa/InternalGroundFunctionPreservation.lean
+@@ -74,11 +74,11 @@
+     subst τ
+     apply (realize_translate (representation hZF hAC I) p a
+       (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mp
+-    simpa only [map_tripleEnv] using hφ
++    simpa only [map_tripleEnv] using! hφ
+   · intro hφ
+     refine ⟨check hZF (empty hZF) x, check hZF (empty hZF) y,
+       ⟨isCheck_check hZF _ _, isCheck_check hZF _ _⟩, ?_⟩
+-    simpa only [map_tripleEnv] using
++    simpa only [map_tripleEnv] using!
+       (realize_translate (representation hZF hAC I) p a
+         (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mpr hφ
+ 
+@@ -145,7 +145,7 @@
+     have ha' : Realize (relation (atomic hZF hAC I) G hG.filter) a
+         (fun i => nameClass (atomic hZF hAC I) G hG.filter
+           (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b i)) := by
+-      simpa only [map_tripleEnv] using ha
++      simpa only [map_tripleEnv] using! ha
+     obtain ⟨p, hpG, hp⟩ := (truth hZF hAC I G hG a
+       (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mp ha'
+     exact ⟨p, hpG, (realize_selectedFormula hZF hAC I p a b x T).mpr ⟨y, hy, hp⟩⟩
+@@ -181,7 +181,7 @@
+         (nameClass (atomic hZF hAC I) G hG.filter b)) := by
+   have h := (truth hZF hAC I G hG a
+     (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mpr ⟨p, hpG, ha⟩
+-  simpa only [map_tripleEnv] using h
++  simpa only [map_tripleEnv] using! h
+ 
+ noncomputable def groundEmbedding (hZF : ZFModel E) (hAC : Choice E) (I : M)
+     (G : Set (Condition hZF hAC I))
+--- a/Boffa/InternalReflectionBounds.lean
++++ b/Boffa/InternalReflectionBounds.lean
+@@ -66,7 +66,7 @@
+   constructor
+   · intro h b hb hex
+     obtain ⟨y,hy⟩ := not_forall.mp (h b ⟨hb,hex⟩)
+-    exact ⟨y,(_root_.not_imp.mp hy).1,not_not.mp (_root_.not_imp.mp hy).2⟩
++    exact ⟨y,(Classical.not_imp.mp hy).1,not_not.mp (Classical.not_imp.mp hy).2⟩
+   · rintro h b ⟨hb,hex⟩ hn
+     obtain ⟨y,hy,hy'⟩ := h b hb hex
+     exact hn y hy hy'
+@@ -155,7 +155,7 @@
+       by_contra hn
+       obtain ⟨y,hy,hy'⟩ := h.1 b hb (by
+         obtain ⟨y,hy⟩ := not_forall.mp hn
+-        exact ⟨y,(_root_.not_imp.mp hy).1,(_root_.not_imp.mp hy).2⟩)
++        exact ⟨y,(Classical.not_imp.mp hy).1,(Classical.not_imp.mp hy).2⟩)
+       exact hy'.2 ((step y hy).mp (hp y hy))
+     · exact fun hp x hx => (step x hx).mpr (hp x (sub x hx))
+ 
+--- a/Boffa/InternalRowEnumeration.lean
++++ b/Boffa/InternalRowEnumeration.lean
+@@ -91,12 +91,12 @@
+     obtain ⟨x, hx, i, hi, rfl⟩ := (mem_product hZF k I (kappa hZF hAC)).mp hk
+     refine ⟨x, i, hx, hi, ha, ?_⟩
+     simpa only [rowKeyName, project_orderedPair, Bool.false_eq_true, if_false, if_true,
+-      row] using hb
++      row] using! hb
+   · rintro ⟨x, i, hx, hi, ha, hb⟩
+     refine ⟨⟨orderedPair hZF x i,
+       (mem_product hZF _ I (kappa hZF hAC)).mpr ⟨x, hx, i, hi, rfl⟩⟩, ha, ?_⟩
+     simpa only [rowKeyName, project_orderedPair, Bool.false_eq_true, if_false, if_true,
+-      row] using hb
++      row] using! hb
+ 
+ theorem row_rel {x i : M} (hx : E x I) (hi : E i (kappa hZF hAC)) :
+     Rel EQ (rowFunction hZF hAC I G hG) (j (orderedPair hZF x i))
+--- a/Boffa/InternalSatisfactionLaws.lean
++++ b/Boffa/InternalSatisfactionLaws.lean
+@@ -36,18 +36,18 @@
+ theorem holdsStep_equal (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 1) a b) h A s ↔ EqualAt E s a b := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ theorem holdsStep_member (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 2) a b) h A s ↔ MemberAt E s a b := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ theorem holdsStep_implies (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 3) a b) h A s ↔
+       (Lookup E h a s → Lookup E h b s) := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ theorem holdsStep_all (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 4) a b) h A s ↔
+--- a/Boffa/InternalTripleForcing.lean
++++ b/Boffa/InternalTripleForcing.lean
+@@ -43,7 +43,7 @@
+   constructor
+   · rintro ⟨i, hi, y, hy, hxy⟩
+     obtain ⟨α, hα, β, hβ, hy⟩ := (mem_product hZF y κ κ).mp hy
+-    exact ⟨i, hi, α, hα, β, hβ, by simpa only [hy] using hxy⟩
++    exact ⟨i, hi, α, hα, β, hβ, by simpa only [hy] using! hxy⟩
+   · rintro ⟨i, hi, α, hα, β, hβ, h⟩
+     exact ⟨i, hi, orderedPair hZF α β,
+       (mem_product hZF _ κ κ).mpr ⟨α, hα, β, hβ, rfl⟩, h⟩
+--- a/Boffa/InternalWellOrders.lean
++++ b/Boffa/InternalWellOrders.lean
+@@ -38,7 +38,7 @@
+   obtain ⟨D, hD⟩ := hZF.separation 2 segmentMemberFormula (params2 r x) A
+   refine ⟨D, ?_⟩
+   intro y
+-  simpa only [segmentMemberFormula, realize_relAt] using hD y
++  simpa only [segmentMemberFormula, realize_relAt] using! hD y
+ 
+ noncomputable def segment (hZF : ZFModel E) (r A x : M) : M :=
+   Classical.choose (exists_segment hZF r A x)
+--- a/Boffa/MembershipLanguage.lean
++++ b/Boffa/MembershipLanguage.lean
+@@ -1,4 +1,5 @@
+ import Mathlib.Logic.Equiv.Defs
++import Mathlib.Data.Nat.Notation
+ 
+ /-!
+ # Pure first-order membership language and the full ZF schemes
+--- a/Boffa/MembershipUltraproduct.lean
++++ b/Boffa/MembershipUltraproduct.lean
+@@ -15,7 +15,7 @@
+ noncomputable abbrev U := hyperfilter ℕ
+ abbrev Space (A : ℕ → Type u) := Quotient (productSetoid U.toFilter A)
+ 
+-def point (a : ∀ i, A i) : Space A := Quotient.mk _ a
++noncomputable def point (a : ∀ i, A i) : Space A := Quotient.mk _ a
+ 
+ def mem (E : ∀ i, A i → A i → Prop) (a b : Space A) : Prop :=
+   Quotient.liftOn₂ a b (fun x y => ∀ᶠ i in U, E i (x i) (y i)) (by

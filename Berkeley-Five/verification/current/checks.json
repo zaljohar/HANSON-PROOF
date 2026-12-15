@@ -1,0 +1,158 @@
+{
+  "local_import_cycles": 0,
+  "frozen_source_sections_matched": 8,
+  "started_utc": "2026-12-15T20:25:36.144209+00:00",
+  "scope": "The direct Berkeley construction, the power-set shift under ConTwo, and all imported project modules.",
+  "dependency_manifest": "local.json",
+  "berkeley_modules": 95,
+  "berkeley_route_obligation": "Berkeley.construction : Berkeley.Construction, with the original type expanded in FrozenComponents.lean.",
+  "component_module_count": 336,
+  "named_source_theorems": 3655,
+  "aggregate_import_coverage": "pass",
+  "source_scan": {
+    "status": "pass",
+    "forbidden_tokens": "\\b(?:sorry|sorryAx|admit|opaque|axiom|unsafe|native_decide|implemented_by|extern)\\b",
+    "hits": []
+  },
+  "checks": [
+    {
+      "name": "lean_version",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.171,
+      "log": "verification/current/lean_version.log"
+    },
+    {
+      "name": "lake_version",
+      "command": [
+        "lake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.075,
+      "log": "verification/current/lake_version.log"
+    },
+    {
+      "name": "build",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "--no-cache",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.912,
+      "log": "verification/current/build.log"
+    },
+    {
+      "name": "kernel_axiom_audit",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 26.184,
+      "log": "verification/current/kernel_axiom_audit.log"
+    },
+    {
+      "name": "entry",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "Main.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.995,
+      "log": "verification/current/entry.log"
+    },
+    {
+      "name": "signatures",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "Signatures.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.219,
+      "log": "verification/current/signatures.log"
+    },
+    {
+      "name": "frozen_components",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "FrozenComponents.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.941,
+      "log": "verification/current/frozen_components.log"
+    },
+    {
+      "name": "semantic_checks",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "verification/current/semantic/SemanticChecks.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.085,
+      "log": "verification/current/semantic_checks.log"
+    },
+    {
+      "name": "scope",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "verification/current/semantic/Scope.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.857,
+      "log": "verification/current/scope.log"
+    },
+    {
+      "name": "routes",
+      "command": [
+        "lake",
+        "--packages=local.json",
+        "env",
+        "lean",
+        "--trust=0",
+        "verification/current/independent/Routes.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.877,
+      "log": "verification/current/routes.log"
+    }
+  ],
+  "independent_locks": "See verification/current/independent for replay logs and static export digests.",
+  "BOFFA_DECLARATIONS": 12516,
+  "BOFFA_SAFE_DECLARATIONS": 12480,
+  "BOFFA_COMPILER_ARTIFACTS": 36,
+  "BOFFA_THEOREM_CONSTANTS": 9146,
+  "BOFFA_AXIOMS": "[propext, Classical.choice, Quot.sound]",
+  "sources_unchanged_during_checks": true,
+  "finished_utc": "2026-12-15T20:26:31.525706+00:00",
+  "native_checks": "pass"
+}

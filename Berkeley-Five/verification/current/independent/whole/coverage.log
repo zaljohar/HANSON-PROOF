@@ -1,0 +1,5 @@
+Exported declarations including transitive dependencies 19580
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Project declarations by kind {'ctors': 105, 'recs': 73, 'types': 73, 'def': 3083, 'thm': 9146}
+Project declarations 12480
+COVERAGE_PASS

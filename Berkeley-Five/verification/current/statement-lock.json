@@ -1,0 +1,62 @@
+{
+  "previous_archive": "Berkeley-Lean.zip",
+  "previous_sha256": "2f0e74fb09fa968369496796914de8c135b60768cf794ca759adaa8fd098d6db",
+  "comparisons": [
+    {
+      "path": "Boffa/BerkeleyRoute.lean",
+      "section": "def Construction : Prop",
+      "up_to_exclusive": "theorem manuscript",
+      "unchanged": true,
+      "sha256": "f9fa102f95b64a9cb03208600e6483bfbe755b7f83869939dbee994d2470f19a"
+    },
+    {
+      "path": "Boffa/BerkeleyRoute.lean",
+      "section": "theorem manuscript",
+      "up_to_exclusive": "end Berkeley",
+      "unchanged": true,
+      "sha256": "e6c4402f738875c5949a0e7f93854f8e038fbcb45a6f01b1e5aaa1e5c8e6adfe"
+    },
+    {
+      "path": "Boffa/BerkeleyBridge.lean",
+      "section": "structure Realization",
+      "up_to_exclusive": "theorem reflect_tail",
+      "unchanged": true,
+      "sha256": "3fb3d1bc6dd864c86939e0c7ed74f378f2f50ef5476254eb8b03c99b6a21a552"
+    },
+    {
+      "path": "Boffa/BerkeleyBridge.lean",
+      "section": "structure Board",
+      "up_to_exclusive": "theorem code_arrow",
+      "unchanged": true,
+      "sha256": "18f822abe310e9f124ab8fee2069e7655799802cae3e9acf44dd491ab65adf42"
+    },
+    {
+      "path": "Boffa/BerkeleyBridge.lean",
+      "section": "structure Local",
+      "up_to_exclusive": "attribute [instance]",
+      "unchanged": true,
+      "sha256": "657aaed11c1a3798e635e2c43a2f68cfc942b44dfe4c1b77863052fb51f0d3d5"
+    },
+    {
+      "path": "Boffa/BerkeleyTheory.lean",
+      "section": "def theoryTwo",
+      "up_to_exclusive": "def CountableTwo",
+      "unchanged": true,
+      "sha256": "315bc8bbc6b3e1ad598f49929a47d32d2b039971884207748b4fe2265a7694fd"
+    },
+    {
+      "path": "Boffa/BerkeleyDefinition.lean",
+      "section": "def Elementary",
+      "up_to_exclusive": "end Berkeley",
+      "unchanged": true,
+      "sha256": "363b6a201bce9b669c83cc31f7c3b22e2e5acbd77f7ffa35607b1b579e62e0ed"
+    },
+    {
+      "path": "Boffa/BoffaConsistency.lean",
+      "section": "def CountableShift",
+      "up_to_exclusive": "theorem zf_constant_free",
+      "unchanged": true,
+      "sha256": "62c113b8d551186eb15a04562c48ea52a95d6a9243110404b6fa053a9ded5035"
+    }
+  ]
+}

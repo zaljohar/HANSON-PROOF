@@ -1,0 +1,39 @@
+Berkeley.construction : Berkeley.Construction
+def Berkeley.Construction : Prop :=
+∀ {W : Type} [Countable W] {E : W → W → Prop} (hz : Boffa.MembershipLanguage.ZFModel E) (δ Δ S θ ξ D C κ U : W),
+  E δ Δ →
+    Boffa.InternalCardinals.IsCardinal E δ →
+      E (Boffa.InternalOmega.omega hz) δ →
+        Boffa.InternalCardinals.IsCardinal E Δ →
+          Berkeley.Sequences E hz δ S →
+            Berkeley.Ranks.RankCut hz δ δ (Boffa.InternalSets.empty hz) θ →
+              Berkeley.Ranks.RankCut hz δ δ (Boffa.InternalOmega.omega hz) ξ →
+                E θ Δ →
+                  E (Boffa.InternalOmega.omega hz) θ →
+                    Boffa.InternalCumulativeHierarchy.IsLevel E θ D →
+                      (∀ (f : W),
+                          E f C ↔
+                            Boffa.InternalFunctionFormulas.IsFunction E f D (Boffa.InternalFormulaCodes.numeral hz 3)) →
+                        E ξ κ →
+                          E κ Δ →
+                            Berkeley.Derived E hz κ C U →
+                              Berkeley.BlocksReady E hz κ D U →
+                                ∃ p,
+                                  ∀ (G : Set (Boffa.GroundPoset.Condition p.S)) (hG : Boffa.GroundPoset.Generic p.S G),
+                                    Nonempty (Berkeley.Realization (p.system G hG) S D)
+theorem Berkeley.main : Boffa.RelationalLogic.Consistent Berkeley.theoryTwo →
+  ∃ M,
+    ∃ (_ : Countable M),
+      ∃ E j,
+        Boffa.MembershipLanguage.ZFModel E ∧
+          ∃ x c p,
+            Boffa.ScottCardinals.Scott E x c ∧
+              Boffa.MembershipLanguage.IsPowerset E x p ∧ Boffa.ScottCardinals.Scott E p (j.toEquiv c) :=
+fun h => Berkeley.countableShift h
+theorem Berkeley.countableShift : Berkeley.ConTwo → Boffa.BoffaTheory.CountableShift :=
+fun h => Berkeley.manuscript (fun {W} [Countable W] {E} => Berkeley.construction) h
+theorem Berkeley.consistency : Berkeley.ConTwo → Boffa.BoffaTheory.ConBoffa :=
+fun h => Boffa.BoffaTheory.conBoffa_iff.mpr (Berkeley.countableShift h)
+'Berkeley.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Berkeley.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Berkeley.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
