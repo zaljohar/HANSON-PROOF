@@ -1,3 +1,31 @@
+# Two Berkeley cardinals in Lean 4.36
+
+The `berkeley` branch contains the [complete ZIP](Berkeley-Five.zip), its [SHA-256 checksum](Berkeley-Five.zip.sha256) and the [extracted project](Berkeley-Five/). The ZIP includes the nine pinned dependency source trees. Start with [BerkeleyConstruction.lean](Berkeley-Five/Boffa/BerkeleyConstruction.lean) or the [guide to the paper](Berkeley-Five/README.md).
+
+The proof assumes consistency of ZF with two Berkeley cardinals. Its [dependency audit](Berkeley-Five/verification/current/independent/Routes.lean) checks that the main theorem uses both Berkeley embeddings and excludes the earlier ZF forward proof.
+
+## Verify this branch
+
+Use Linux with the official Lean 4.36.0 distribution on PATH, Python 3, unzip, zstd and working bubblewrap isolation. From the repository root, run the following in Bash.
+
+```bash
+set -euo pipefail
+run=$(mktemp -d)
+bash scripts/prepare-berkeley.sh "$run/test"
+cd "$run/test/Berkeley-Five"
+if [[ ! -d /run/user ]]; then
+  export COMPARATOR_BWRAP="$PWD/verification/current/independent/frozen/isolated-run.sh"
+fi
+bash scripts/verify-all.sh
+bash verification/current/independent/whole/check.sh
+```
+
+The preparation script checks the ZIP and toolchain hashes, compares the extracted project with the tracked files, sets aside the archived logs and fetches the Mathlib cache. The checks produce fresh results under `$run/test/Berkeley-Five/verification/current`. The [original verification report](Berkeley-Five/VERIFICATION.md) documents the packaged run.
+
+The repository root retains the separate Lean 4.19 project from checkpoint 46. Its original instructions follow.
+
+---
+
 # Boffa Lean 4 • checkpoint 46
 
 The forward theorem `Boffa.BoffaTheory.conBoffa_of_conZF` proves `Boffa.BoffaTheory.ConZF → Boffa.BoffaTheory.ConBoffa`. The checked consequences include the countable-model automorphism, the syntactic converse, and the failure of Separation with the automorphism graph. On a particular internal set, the graph is undefinable by pure membership formulas with parameters and has no representation by a set in the model. The same automorphism advances a strictly increasing orbit of internal Scott cardinals indexed by all external integers. The proof report and semantic probes give the exact statements. [Proof status](PROOF_STATUS.md) · [Semantic audit](SEMANTIC_AUDIT.md)
