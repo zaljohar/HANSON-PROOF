@@ -137,10 +137,21 @@ forcing truth lemma \cite[Ch.~14]{jech} gives agreement on the entire list in a 
 generic model. Lean proves the cone action for hereditary names,
 including its transport of forcing for each standard formula.
 
-This gives finite satisfiability of the required type agreement.
-In the formalization, \L o\'s's theorem for an ultraproduct over a
-nonprincipal ultrafilter \cite{changkeisler}, followed by a countable
-elementary substructure \cite[Ch.~3]{marker}, gives the stated $W$.
+Enumerate the unary membership formulas externally as
+$(\psi_k)_{k\in\mathbb N}$. For each $n$, choose a model $W_n$ of
+$\ZFC$ supplied by the preceding construction, with a strictly
+increasing sequence $s_n$ and its tail $t_n$ agreeing on the first
+$n$ formulas. Form $\prod_n W_n/\mathcal U$, where $\mathcal U$ is a
+nonprincipal ultrafilter on the external $\mathbb N$. By \L o\'s's
+theorem \cite{changkeisler}, the ultraproduct satisfies $\ZFC$, and
+the class $s$ of $(s_n)_n$ is a strictly increasing sequence whose
+tail is the class of $(t_n)_n$. For each $k$, agreement on $\psi_k$
+holds in every factor with $n>k$, a cofinite set of indices in
+$\mathcal U$. Hence $s$ and its tail agree on every $\psi_k$ in the
+ultraproduct. Close a countable set containing both classes under
+witnesses for existential formulas. The Tarski--Vaught criterion
+gives a countable elementary substructure $W$ containing the pair
+and preserving its full type agreement \cite[Ch.~3]{marker}.
 \end{proof}
 
 \section{A uniformly defined colored graph}
@@ -289,12 +300,41 @@ Lemma~\ref{lem:tail}
 therefore transfers the type agreement to $(s,A)$ and $(s^{-},A)$
 in $N$.
 
-Extend the partial elementary map $(s,A)\mapsto(s^{-},A)$ to a single
-automorphism $j$ of a countable elementary extension $M$ of $N$.
-At a domain step realize the transported type in a countable
-elementary extension, using finite satisfiability over the elementary
-diagram \cite[Ch.~3]{marker}. Alternate with range steps for the inverse map and take the
-elementary union. The tuple domains are uniformly defined from their
+The quotient $Q$ of names from the countable ground model is
+countable, and so is $N$. Embed $N$ diagonally in the ultrapower
+$N^{\mathbb N}/\mathcal U$
+over the same nonprincipal ultrafilter. The embedding is elementary
+by \L o\'s's theorem \cite{changkeisler}. The images of $(s,A)$ and
+$(s^{-},A)$ therefore have the same type in this ultrapower.
+
+The back-and-forth takes place inside the ultrapower. For finite
+tuples of the same type there, an extra entry on either side can
+be matched on the other side. Indeed, enumerate the formulas true
+of the extended tuple. Each finite initial segment can be realized
+over the other tuple because the two original tuples have the same
+type. Choose representative sequences for the parameters on that
+side. At coordinate $i$, choose a witness in $N$ for the longest
+realizable initial segment of length at most $i$. By \L o\'s's theorem
+each fixed finite initial segment is realizable on a set in
+$\mathcal U$. On its intersection with the cofinite set of indices
+$i$ at least that length, the chosen witness realizes the segment.
+The class of the chosen witnesses thus realizes the entire
+transported type in the ultrapower.
+
+Starting with the indicated pair, build two lists of matched entries
+using this extension property. Schedule requirements to put every
+element of the diagonal copy of $N$ on the left, put every entry of
+either list on the other, and add a left-hand witness for each
+existential formula true in the ultrapower with parameters on the
+left. There are countably many requirements. The two lists have a
+common countable range $M$, elementary in the ultrapower by
+Tarski--Vaught \cite[Ch.~3]{marker}. Type agreement on finite
+sublists makes the matching a well-defined membership automorphism
+$j$ of $M$. With $N$ identified with its diagonal image, $M$ is a
+countable elementary extension of $N$, and $j$ sends $s$ to $s^{-}$
+and fixes $A$.
+
+The tuple domains are uniformly defined from their
 indices and $A$, so $j$ carries the image of $X_s$ to the image of
 $X_{s^{-}}$. Elementarity preserves the internal power-set relations,
 the two maps, and their cardinal comparison. The unique Scott cardinal
@@ -302,7 +342,6 @@ defined from $\Pow(X_s)$ is carried to the one defined from
 $\Pow(X_{s^{-}})$. The displayed cardinal calculation now gives the
 shift in $M$.
 
-\newpage
 \section{Syntactic consistency and further consequences}
 
 The development connects its natural-deduction presentation to
@@ -450,7 +489,6 @@ Lake Comparator used static exports with its sandbox disabled.
 All five groups also passed on a separate Lean 4.36.0 compatibility
 port. The archive records the replay inputs, patches, and logs.
 
-\clearpage
 \begingroup
 \small
 \begin{thebibliography}{99}
