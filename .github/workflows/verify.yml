@@ -4,18 +4,28 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
+  berkeley:
+    uses: zaljohar/HANSON-PROOF/.github/workflows/build-berkeley.yml@berkeley
+    permissions:
+      contents: read
+
   lean:
+    name: Verify Boffa from ZF
+    env:
+      LEAN_NUM_THREADS: "4"
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Check out the repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: ${{ github.ref_name == 'main' && github.sha || 'main' }}
           persist-credentials: false
 
       - name: Install Lean 4.19.0
@@ -26,6 +36,7 @@ jobs:
           curl --fail --show-error --silent --location --retry 3 \
             --output "$archive" \
             "https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $archive" | sha256sum -c -
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           test -x "$toolchain/bin/lean"
           echo "$toolchain/bin" >> "$GITHUB_PATH"
@@ -58,3 +69,65 @@ jobs:
             verification/current/signatures.log
             verification/current/frozen_components.log
             verification/current/semantic_checks.log
+
+      - name: Build and independently check the ZF graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends graphviz fonts-dejavu-core
+          bash tools/proofgraph/build.sh "$RUNNER_TEMP/zf" "$GITHUB_REPOSITORY" "$(git rev-parse HEAD)"
+
+      - name: Save the audited ZF graph
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: main-graph
+          path: ${{ runner.temp }}/zf/site
+          if-no-files-found: error
+          retention-days: 7
+
+  site:
+    name: Assemble both verified graphs
+    needs: [lean, berkeley]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Restore the Berkeley graph at its existing address
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: berkeley-graph
+          path: public
+      - name: Restore the ZF graph under main
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: main-graph
+          path: public/main
+      - name: Check the two entry points
+        run: |
+          set -euo pipefail
+          test -s public/index.html
+          test -s public/main/index.html
+          jq -e '.root == "Berkeley.consistency" and .export.status == "pass"' public/audit.json
+          jq -e '.root == "Boffa.BoffaTheory.conBoffa_of_conZF" and .export.status == "pass"' public/main/audit.json
+      - name: Upload both graphs for Pages
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: public
+          retention-days: 7
+
+  deploy:
+    name: Publish both proof explorers
+    needs: site
+    runs-on: ubuntu-22.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy verified graph to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
