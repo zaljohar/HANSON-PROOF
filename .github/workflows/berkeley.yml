@@ -1,0 +1,81 @@
+name: Verify Berkeley
+
+on:
+  push:
+    branches: [berkeley]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - name: Check out the Berkeley branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean 4.36.0 toolchain and sandbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap zstd unzip
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 3 -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Check ZIP integrity, compare sources and restore Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/prepare-berkeley.sh "$RUNNER_TEMP/test"
+          project="$RUNNER_TEMP/test/Berkeley-Five"
+          echo "PROJECT=$project" >> "$GITHUB_ENV"
+          if [[ ! -d /run/user ]]; then
+            echo "COMPARATOR_BWRAP=$project/verification/current/independent/frozen/isolated-run.sh" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build and audit the direct Berkeley proof
+        shell: bash
+        run: |
+          cd "$PROJECT"
+          python3 scripts/verify.py
+
+      - name: Check 58 endpoints with all five external checkers
+        shell: bash
+        run: |
+          cd "$PROJECT"
+          bash verification/current/independent/check.sh
+
+      - name: Compare three frozen statements and replay the solution
+        shell: bash
+        run: |
+          cd "$PROJECT"
+          bash verification/current/independent/frozen/reproduce.sh
+
+      - name: Replay every safe project declaration
+        shell: bash
+        run: |
+          cd "$PROJECT"
+          bash verification/current/independent/whole/check.sh
+
+      - name: Save fresh verification records
+        if: always() && env.PROJECT != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: berkeley-verification
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/test/Berkeley-Five/verification/current/**/*.log
+            ${{ runner.temp }}/test/Berkeley-Five/verification/current/**/*.exit
+            ${{ runner.temp }}/test/Berkeley-Five/verification/current/**/*.sha256
+            ${{ runner.temp }}/test/Berkeley-Five/verification/current/checks.json
+            ${{ runner.temp }}/test/Berkeley-Five/verification/current/source-sha256.json
