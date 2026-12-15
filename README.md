@@ -4,6 +4,10 @@ The `berkeley` branch contains the [complete ZIP](Berkeley-Five.zip), its [SHA-2
 
 The proof assumes consistency of ZF with two Berkeley cardinals. Its [dependency audit](Berkeley-Five/verification/current/independent/Routes.lean) checks that the main theorem uses both Berkeley embeddings and excludes the earlier ZF forward proof.
 
+## [Explore the proof graph](https://zaljohar.github.io/HANSON-PROOF/)
+
+Start at [Berkeley.main](https://zaljohar.github.io/HANSON-PROOF/#overview) or [trace its foundational assumptions](https://zaljohar.github.io/HANSON-PROOF/#foundation). Search by declaration name, follow proof and type references, or open the Lean source at the verified revision. The [graph generator](tools/proofgraph/) checks direct edges against Lean’s independent export on every push to this branch.
+
 ## Verify this branch
 
 Use Linux with the official Lean 4.36.0 distribution on PATH, Python 3, unzip, zstd and working bubblewrap isolation. From the repository root, run the following in Bash.

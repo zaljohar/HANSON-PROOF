@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends bubblewrap zstd unzip
+          sudo apt-get install -y --no-install-recommends bubblewrap zstd unzip graphviz fonts-dejavu-core
           cd "$RUNNER_TEMP"
           curl --fail --location --silent --show-error --retry 3 -o lean.tar.zst \
             https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
@@ -65,7 +65,30 @@ jobs:
         shell: bash
         run: |
           cd "$PROJECT"
-          bash verification/current/independent/whole/check.sh
+          set -euo pipefail
+          bash verification/current/independent/whole/check.sh | tee "$RUNNER_TEMP/whole.log"
+
+      - name: Extract and independently validate the theorem graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$GITHUB_WORKSPACE/tools/proofgraph"
+          npm ci --prefix "$tools" --ignore-scripts --no-audit --no-fund
+          python3 -m unittest discover -s "$tools" -p 'test_*.py'
+          node --check "$tools/web/explorer.js"
+          cd "$PROJECT"
+          lake --packages=local.json env lean --trust=0 "$tools/Extract.lean" > "$RUNNER_TEMP/rows.ndjson"
+          export_file=$(sed -n 's/^Full proof export stored at //p' "$RUNNER_TEMP/whole.log")
+          test -s "$export_file"
+          python3 "$tools/generate.py" --project "$PROJECT" --rows "$RUNNER_TEMP/rows.ndjson" \
+            --export "$export_file" --out "$RUNNER_TEMP/explorer" \
+            --repo "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA"
+
+      - name: Upload the audited graph for Pages
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: ${{ runner.temp }}/explorer
+          retention-days: 7
 
       - name: Save fresh verification records
         if: always() && env.PROJECT != ''
@@ -79,3 +102,21 @@ jobs:
             ${{ runner.temp }}/test/Berkeley-Five/verification/current/**/*.sha256
             ${{ runner.temp }}/test/Berkeley-Five/verification/current/checks.json
             ${{ runner.temp }}/test/Berkeley-Five/verification/current/source-sha256.json
+
+  deploy:
+    name: Publish proof explorer
+    needs: check
+    runs-on: ubuntu-22.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy verified graph to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
