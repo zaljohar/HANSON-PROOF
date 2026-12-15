@@ -106,8 +106,30 @@ jobs:
           set -euo pipefail
           test -s public/index.html
           test -s public/main/index.html
-          jq -e '.root == "Berkeley.consistency" and .export.status == "pass"' public/audit.json
-          jq -e '.root == "Boffa.BoffaTheory.conBoffa_of_conZF" and .export.status == "pass"' public/main/audit.json
+          # Reusable jobs check out different branches. Each root link must
+          # carry its own revision, including when the other branch triggered CI.
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          for branch, directory, root, source in (
+              ("berkeley", "public", "Berkeley.consistency", "Berkeley-Five/Boffa/BerkeleyConstruction.lean"),
+              ("main", "public/main", "Boffa.BoffaTheory.conBoffa_of_conZF", "Boffa/BoffaForward.lean"),
+          ):
+              site = Path(directory)
+              audit = json.loads((site / "audit.json").read_text())
+              if audit["root"] != root or audit["export"]["status"] != "pass":
+                  raise SystemExit(f"Missing verified graph for {branch}")
+              if os.environ["GITHUB_REF_NAME"] == branch and audit["sha"] != os.environ["GITHUB_SHA"]:
+                  raise SystemExit(f"Graph revision does not match the triggering {branch} commit")
+              svg = ET.parse(site / "foundations.svg")
+              url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/{audit['sha']}/{source}#L"
+              links = [e.get("{http://www.w3.org/1999/xlink}href", "") for e in svg.iter()]
+              if not any(link.startswith(url) for link in links):
+                  raise SystemExit(f"Missing {branch} source link for {root}")
+              print(branch, audit["sha"], audit["statement"])
+          PY
       - name: Upload both graphs for Pages
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
