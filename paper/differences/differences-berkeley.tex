@@ -1,0 +1,704 @@
+% differences-berkeley
+% Self-contained LaTeX. Compile twice with pdflatex for the PDF outline.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.945]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=21mm,top=20mm,bottom=21mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,booktabs,ragged2e}
+\usepackage{enumitem,titlesec,fancyhdr}
+\usepackage{needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\definecolor{Ink}{HTML}{192028}
+\definecolor{Heading}{HTML}{101820}
+\definecolor{LinkBlue}{HTML}{145FA1}
+\definecolor{Line}{HTML}{D3DAE1}
+\definecolor{Pale}{HTML}{F2F5F8}
+\definecolor{Muted}{HTML}{606A75}
+\definecolor{GreenDot}{HTML}{58AE40}
+\definecolor{YellowDot}{HTML}{EDBD12}
+\definecolor{OrangeDot}{HTML}{F18D19}
+\definecolor{RedDot}{HTML}{E3463C}
+\hypersetup{pdftitle={differences-berkeley},pdfdisplaydoctitle=true,
+  colorlinks=true,urlcolor=LinkBlue,linkcolor=Heading,pdfencoding=auto}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{3}
+\titleformat{\section}{\raggedright\fontsize{18.4}{22.5}\selectfont\bfseries\color{Heading}}{}{0pt}{}
+\titleformat{\subsection}{\raggedright\fontsize{14.8}{18}\selectfont\bfseries\color{Heading}}{}{0pt}{}
+\titleformat{\subsubsection}{\raggedright\fontsize{12.3}{15}\selectfont\bfseries\color{Heading}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt}{4pt}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\small\color{Muted}\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{2em}
+\setlist{leftmargin=1.55em,labelsep=.60em,topsep=1.7pt,itemsep=3pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize]{label={\raisebox{.14ex}{\scalebox{.76}{$\bullet$}}}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\leveldot}[1]{\mbox{\textcolor{#1Dot}{\raisebox{.43ex}{\scalebox{1.85}{\raisebox{-.245em}{$\bullet$}}}}}}
+\newcommand{\literal}[1]{\begingroup\setlength{\fboxsep}{1.5pt}\colorbox{Pale}{\ttfamily\small #1}\endgroup}
+\newcommand{\divider}{\par\addvspace{6pt}{\color{Line}\hrule height .65pt}\par\addvspace{6pt}}
+\newcommand{\quoted}[1]{\par\addvspace{6pt}\noindent
+  \begin{tabular}{@{\color{Line}\vrule width 2.1pt\hspace{10pt}}p{\dimexpr\linewidth-13pt\relax}@{}}
+    #1
+  \end{tabular}\par\addvspace{5pt}}
+\newcommand{\llbracket}{\mathopen{[\mkern-3.4mu[}}
+\newcommand{\rrbracket}{\mathclose{]\mkern-3.4mu]}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tablestart}{\par\begingroup\hyphenpenalty=10000\exhyphenpenalty=8000\setlength{\tabcolsep}{5.5pt}%
+  \arrayrulecolor{Line}\setlength{\arrayrulewidth}{.45pt}%
+  \setlength{\extrarowheight}{1.4pt}\renewcommand{\arraystretch}{1.10}%
+  \setlength{\aboverulesep}{3.4pt}\setlength{\belowrulesep}{3.4pt}%
+  \setlength{\lightrulewidth}{.42pt}\setlength{\heavyrulewidth}{.60pt}}
+\newcommand{\tableend}{\endgroup\par}
+\begin{document}
+\color{Ink}
+\fontsize{11.5}{15.1}\selectfont
+\setlength{\abovedisplayskip}{6.5pt}
+\setlength{\belowdisplayskip}{6.5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\raggedright
+
+\setlength{\parskip}{10pt}
+\setlist[itemize]{itemsep=6.5pt,topsep=5pt}
+I have now compared all three versions in detail:
+
+\begin{itemize}
+  \item \textbf{H} — \literal{hanson-boffa-two-berkeley.pdf}, the original 12-page manuscript.
+  \item \textbf{B} — \literal{Boffa-Two-Berkeley.pdf}, the expanded 41-page manuscript.
+  \item \textbf{L} — The actual Lean formalization in the \href{https://github.com/zaljohar/HANSON-PROOF/tree/berkeley/Berkeley-Five}{berkeley branch}.
+\end{itemize}
+
+I also checked the dependency graph of \literal{Berkeley.consistency} and confirmed that the current branch contains the same mathematical proofs as the revision cited in the expanded manuscript.
+
+\section{1. Overall verdict}
+
+\textbf{The two manuscripts prove the same theorem using the same fundamental mathematical construction. However, their proofs are not identical in every intermediate argument.}
+
+I identified \textbf{three substantial local changes to the proofs of intermediate results}, together with several smaller mathematical variations.
+
+None of the differences I found changes the large-cardinal assumptions, the consistency strength, or the final conclusion.
+
+The expanded manuscript is particularly faithful to the Lean implementation.
+
+\section{2. Complete comparison of the differences}
+
+I use the following classification:
+
+\begin{itemize}
+  \item \leveldot{Green} \textbf{Minor} — Equivalent formulation, additional detail or straightforward strengthening.
+  \item \leveldot{Yellow} \textbf{Moderate} — A different mathematical argument establishing the same intermediate result.
+  \item \leveldot{Orange} \textbf{Substantial locally} — A significant alternative proof of an important intermediate result.
+  \item \leveldot{Red} \textbf{Fundamental} — A change to the main strategy, assumptions or conclusion.
+\end{itemize}
+
+
+\clearpage
+\setlength{\parskip}{6pt}\setlist[itemize]{itemsep=3pt,topsep=1.7pt}
+\tablestart
+\fontsize{9.7}{11.4}\selectfont
+\setlength{\tabcolsep}{4pt}\setlength{\aboverulesep}{2.65pt}\setlength{\belowrulesep}{2.65pt}
+\setlength{\extrarowheight}{.65pt}\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\linewidth}{@{}rP{.170\linewidth}P{.217\linewidth}YP{.179\linewidth}@{}}
+\toprule
+\textbf{No.} & \textbf{Mathematical component} & \textbf{Original H} & \textbf{Expanded B and Lean L} & \textbf{Significance} \\
+\midrule
+1 & Main theorem & Existence of the shifting automorphism & Additionally expresses the result as syntactic relative consistency & \leveldot{Green} Minor \\
+\midrule
+2 & Logical foundations & Short Henkin completeness argument & Explicit proof calculus, syntax, satisfaction and completeness & \leveldot{Green} Minor \\
+\midrule
+3 & Automorphism construction & Successive extensions of partial elementary maps & Two synchronized rows with an explicit enumeration schedule & \leveldot{Yellow} Moderate \\
+\midrule
+4 & Smaller Berkeley cardinal & Finite colorings & All colorings into the model's \(\omega\) & \leveldot{Green} Strengthening \\
+\midrule
+5 & Larger Berkeley cardinal & Derived ultrafilter & Same ultrafilter with additional properties explicitly established & \leveldot{Green} Minor \\
+\midrule
+6 & Rank bounds & Short cardinal arithmetic argument & Detailed internal ordinal and cardinal calculations & \leveldot{Green} Minor \\
+\midrule
+7 & Homogeneous graph & Stagewise graph construction & Same construction with fully specified coding & \leveldot{Green} Minor \\
+\midrule
+8 & Encoding and decoding & Informal description of finite records & Explicit tables and definable relations & \leveldot{Green} Minor \\
+\midrule
+9 & Tensor ultrafilters & Direct argument using \(3^D\) & Intermediate argument using \(\mathcal P(D)\) & \leveldot{Yellow} Moderate \\
+\midrule
+10 & Tree forcing & Trees of continuations & Trees containing the stem and its prefixes & \leveldot{Green} Equivalent \\
+\midrule
+11 & Tree thinning & Backward marking separately for every level & Iterated color propagation and simultaneous pruning & \leveldot{Yellow} Moderate \\
+\midrule
+12 & Amalgamation & Interleaving compatible orders & Explicit deterministic merging of orders & \leveldot{Green} Minor \\
+\midrule
+13 & Atomic forcing & Boolean-valued recursion on ranks & Greatest fixed-point construction & \leveldot{Orange} Substantial locally \\
+\midrule
+14 & Verification of ZF & Separate constructions and rank bounds & Invariant bounds, bounded comprehension and Collection & \leveldot{Orange} Substantial locally \\
+\midrule
+15 & Supported pullback lemma & Intermediate projected generic extension & Direct simultaneous decision in the ground model & \leveldot{Orange} Substantial locally \\
+\midrule
+16 & Transfer of coding maps & Reinterpret coding rules in the symmetric model & Transfer invariant incidence relations & \leveldot{Yellow} Moderate \\
+\midrule
+17 & Preservation of sequences & Establishes equality of the sequence families first & Uses only the original family, proving equality separately & \leveldot{Green} Minor \\
+\midrule
+18 & Cantor–Bernstein & Union of finite iterates & Intersection of closed supersets & \leveldot{Green} Equivalent \\
+\midrule
+19 & Externality of the automorphism & Diagonal contradiction & Additionally proves the negation of a specific Separation sentence & \leveldot{Green} Strengthening \\
+\bottomrule
+\end{tabularx}
+\tableend
+
+\textbf{I found no fundamental difference in category \leveldot{Red}.}
+
+
+\clearpage
+\section{3. The three most substantial differences}
+
+These deserve particular attention because they show that the Lean formalization contains genuine alternative mathematical arguments.
+
+\subsection{Difference 1. The definition of atomic forcing}
+
+\textbf{Original manuscript:} Appendix A, pages 9–11.
+
+\textbf{Expanded manuscript:} Sections 7.2–7.4, pages 24–27.
+
+\subsubsection{Original approach}
+
+The original manuscript constructs a complete Boolean algebra of regular sets of forcing conditions.
+
+It defines the Boolean values of equality and membership recursively:
+\[
+\llbracket \sigma\in\tau\rrbracket
+=
+\bigvee_{(\rho,p)\in\tau}
+\left(b_p\wedge
+\llbracket\sigma=\rho\rrbracket\right).
+\]
+
+Equality is then obtained through mutual inclusion.
+
+The proof establishes the necessary properties by induction on the ranks of names.
+
+\subsubsection{Lean and expanded manuscript approach}
+
+The formalization takes a different route.
+
+It defines a monotone operator \(\Phi\) on relations between names and forcing conditions, and defines forced equality using relations satisfying
+\[
+R\subseteq\Phi(R).
+\]
+
+It then proves that the resulting relation is the greatest solution of
+\[
+E^*=\Phi(E^*).
+\]
+
+Transitivity is established using composition of relations.
+
+Relevant Lean files:
+
+\begin{itemize}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/InternalAtomicForcing.lean#L26}{InternalAtomicForcing.lean}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/InternalSetNameForcing.lean#L75}{InternalSetNameForcing.lean}
+\end{itemize}
+
+\subsubsection{Assessment}
+
+\leveldot{Orange} \textbf{This is a substantial difference in proof technique.}
+
+Both approaches establish the required forcing semantics. The fixed-point approach is particularly convenient when the ground model may be externally ill-founded.
+
+It introduces no additional consistency hypothesis.
+
+The original manuscript also explicitly recognizes the possible external ill-foundedness of the ground model, so this difference should not be interpreted as evidence that the original argument is defective.
+
+\divider
+
+
+\clearpage
+\subsection{Difference 2. Proving that the symmetric extension satisfies ZF}
+
+\textbf{Original manuscript:} Appendix A, pages 11–12.
+
+\textbf{Expanded manuscript:} Sections 7.5–7.6, pages 27–29.
+
+\subsubsection{Original approach}
+
+The manuscript verifies the ZF axioms individually.
+
+For Replacement, it takes the least possible rank of a witnessing name and uses ground-model Replacement to obtain a common ordinal bound.
+
+It then collects the names below that bound.
+
+\subsubsection{Lean and expanded manuscript approach}
+
+The formalization develops a more general mechanism.
+
+It establishes:
+
+\begin{enumerate}
+  \item Invariant bounding sets of names.
+  \item A bounded comprehension theorem.
+  \item A ground-model partial Collection theorem.
+  \item Collection in the symmetric extension.
+  \item Replacement as a consequence of Collection and Separation.
+\end{enumerate}
+
+For instance, a ground set \(B\) of names is enlarged to an invariant set of the form
+\[
+C=B\cup\{\pi a:a\in B,\ \pi\in\Gamma\},
+\]
+
+where the action is restricted to name codes.
+
+This permits the construction of symmetric names through uniform bounds.
+
+Relevant Lean code:
+
+\begin{itemize}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleySymmetric.lean#L701}{Bounded comprehension}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleySymmetric.lean#L858}{Collection}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleySymmetric.lean#L887}{Verification of ZF}
+\end{itemize}
+
+\subsubsection{Assessment}
+
+\leveldot{Orange} \textbf{A substantial alternative derivation of the symmetric extension theorem.}
+
+The argument establishes the same required conclusion:
+\[
+N\models\mathrm{ZF}.
+\]
+
+Importantly, the Collection principle used here is derived from ZF. It is not an additional assumption, and the argument does not require the Axiom of Choice inside the symmetric model.
+
+\divider
+
+
+\clearpage
+\setlength{\parskip}{10pt}
+\setlength{\abovedisplayskip}{11pt}\setlength{\belowdisplayskip}{10pt}
+\setlength{\abovedisplayshortskip}{9pt}\setlength{\belowdisplayshortskip}{9pt}
+\subsection{Difference 3. The supported pullback lemma}
+
+\textbf{This is arguably the most important difference between the two proofs.}
+
+\textbf{Original manuscript:} Lemma 8, pages 7–8, with Appendix A, page 12.
+
+\textbf{Expanded manuscript:} Lemma 24, pages 32–34.
+
+Both proofs must establish that whenever
+\[
+Z\in N,\qquad Z\subseteq X_s,
+\]
+
+its pullback
+\[
+Y=\{x\in X_s^0:\widehat{x}\in Z\}
+\]
+
+belongs to the ground model \(W\) and has finite vertex support.
+
+\subsubsection{Original approach}
+
+The original manuscript introduces a projected generic filter \(H_b\) and sets \(E_x\) of positive projections.
+
+It establishes
+\[
+x\in Y\iff H_b\cap E_x\ne\varnothing.
+\]
+
+Consequently,
+\[
+Y\in W[H_b].
+\]
+
+It then invokes the result that the finite-coordinate forcing adds no subsets of \(D\), obtaining
+\[
+Y\in W.
+\]
+
+Finally, it uses the full generic extension and the truth lemma to establish finite support.
+
+The route is therefore
+\[
+Y\in W[H_b]
+\quad\Longrightarrow\quad
+Y\in W
+\quad\Longrightarrow\quad
+Y\text{ has finite support}.
+\]
+
+
+\clearpage
+\subsubsection{Lean and expanded manuscript approach}
+
+The Lean proof retains the positive projection sets but introduces a regular projected test:
+\[
+\Phi_x(q)
+\iff
+\forall p\,
+\bigl(
+p\text{ active}\land\pi_b(p)\leq q
+\Longrightarrow M_x(p)
+\bigr),
+\]
+
+where \(M_x(p)\) means that \(p\) forces the relevant membership assertion.
+
+It proves that:
+
+\begin{enumerate}
+  \item The projected tests are regular.
+  \item The tests are preserved under appropriate coordinate displacements.
+  \item All the relevant tests can be decided simultaneously.
+  \item One condition \(p\) in the generic filter provides all the required answers.
+\end{enumerate}
+
+The pullback is consequently constructed directly in the ground model by Separation:
+\[
+Y=\{x\in X_s^0:M_x(p)\}.
+\]
+
+The displacement argument then establishes finite support directly.
+
+Relevant Lean code:
+
+\begin{itemize}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleySupport.lean#L81}{Projected membership tests}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleySupport.lean#L297}{Simultaneous decisions}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleySupport.lean#L475}{Ground pullback}
+  \item \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleyWPositive.lean#L79}{The positive projection sets}
+\end{itemize}
+
+\subsubsection{Assessment}
+
+\leveldot{Orange} \textbf{This is a genuine and significant mathematical variation.}
+
+The Lean proof avoids the need to pass through the auxiliary universe \(W[H_b]\) to establish ground-model membership.
+
+It establishes the same result through a more direct argument involving projected forcing tests.
+
+This is the clearest example where the formalization develops an alternative proof of a central lemma from the original manuscript.
+
+
+\clearpage
+\setlength{\parskip}{4.7pt}\fontsize{11.2}{14.5}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\section{4. The moderately significant differences}
+
+\subsection{A. Construction of the automorphism}
+
+\textbf{H:} Page 2.\\
+\textbf{B:} Pages 7–8.
+
+The original manuscript repeatedly extends a partial elementary map, alternately enlarging its domain and range.
+
+The formalization maintains two finite rows of elements having the same type and explicitly schedules every element of every stage using a pairing function.
+
+It then constructs the limit model using eventual equality of labels.
+
+\href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleyDiagramStages.lean#L44}{Lean implementation}
+
+\textbf{Judgment:} The same back-and-forth principle, implemented through a different organization of the elementary chain.
+
+\subsection{B. Tensor ultrafilters}
+
+\textbf{H:} Pages 5–6.\\
+\textbf{B:} Pages 18–20.
+
+The original manuscript proves homogeneity directly for functions taking values in
+\[
+3^D.
+\]
+
+The expanded proof first establishes homogeneity for functions taking values in
+\[
+\mathcal P(D).
+\]
+
+It then observes that a function \(f:D\to3\) is completely determined by the two subsets
+\[
+f^{-1}(\{1\}),\qquad f^{-1}(\{2\}).
+\]
+
+This recovers the required three-valued homogeneity.
+
+\href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleyThreeDecision.lean#L84}{Lean implementation}
+
+\textbf{Judgment:} An alternative intermediate argument with the same mathematical strength.
+
+\subsection{C. Tree thinning}
+
+\textbf{H:} Lemma 6, page 6.\\
+\textbf{B:} Lemmas 15–16, pages 20–21.
+
+The original manuscript selects a dominant color at each level, marks suitable nodes backwards, and intersects the resulting trees.
+
+The expanded proof instead recursively propagates the colors:
+\[
+F_{n+1}(z)
+=
+\text{the unique dominant value of }
+F_n(z^\frown v).
+\]
+
+It then intersects the countably many sets of acceptable successors at each node before pruning the tree.
+
+\href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleyThinning.lean#L431}{Lean implementation}
+
+\textbf{Judgment:} A mathematically meaningful variation of the same homogenization argument. Both rely on the same ultrafilter properties.
+
+
+\clearpage
+\setlength{\parskip}{7.4pt}\fontsize{11.5}{15.1}\selectfont
+\setlength{\abovedisplayskip}{6.5pt}\setlength{\belowdisplayskip}{6.5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\subsection{D. Transferring the coding maps into the symmetric model}
+
+\textbf{H:} Pages 8–9.\\
+\textbf{B:} Proposition 1, page 34.
+
+The original manuscript interprets the encoding and decoding rules inside the symmetric model using the copied graph.
+
+The formalization constructs the ground incidence relation
+\[
+C_F=\{(y,x):x\in F(y)\},
+\]
+
+transfers that relation into the symmetric model through an invariant name, and then obtains the desired function by taking sections.
+
+\href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleyWIncidence.lean#L65}{Lean implementation}
+
+\textbf{Judgment:} A different justification for the existence of the same two coding maps in \(N\).
+
+\section{5. Two interesting minor mathematical differences}
+
+\subsubsection{The coloring lemma is slightly stronger}
+
+The original Lemma 2 establishes the monochromatic tail-pair property for every finite coloring.
+
+The expanded Lemma 7 and Lean establish it for every internal function
+\[
+h:S\to\omega.
+\]
+
+This follows by choosing the critical point of the smaller embedding above \(\omega\).
+
+\href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleyVSmaller.lean#L159}{Lean theorem \literal{smaller\_level}}
+
+This is a genuine strengthening of the intermediate statement. The final proof only requires the finite-color case.
+
+\subsubsection{Cantor–Bernstein is proved differently}
+
+The original manuscript on page 9 constructs
+\[
+C=\bigcup_{n<\omega}(g\circ f)^n[A\setminus g[B]].
+\]
+
+The expanded manuscript on page 35 and Lean construct
+\[
+C=
+\bigcap\left\{
+D\subseteq A:
+A\setminus g[B]\subseteq D
+\land g[f[D]]\subseteq D
+\right\}.
+\]
+
+\href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/InternalCantorBernstein.lean#L93}{Lean implementation}
+
+These definitions give exactly the same set by induction and minimality.
+
+There is no difference in mathematical strength whatsoever.
+
+
+\clearpage
+\section{6. Does the expanded manuscript faithfully follow the repository?}
+
+\textbf{Yes, to a high degree of mathematical fidelity.}
+
+I checked all 58 declaration links in the expanded manuscript's index on page 38 against the Lean declaration locations.
+
+I also traversed the exported dependency graph starting from \literal{Berkeley.consistency}.
+
+\tablestart
+\fontsize{10.8}{13.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}YP{.215\linewidth}@{}}
+\toprule
+\textbf{Check} & \textbf{Finding} \\
+\midrule
+Indexed Lean declarations & 58 \\
+\midrule
+Correctly linked declarations & 58 \\
+\midrule
+Indexed declarations in the final dependency chain & 45 \\
+\midrule
+Separately verified supporting declarations & 13 \\
+\midrule
+Smaller Berkeley embedding used & Yes \\
+\midrule
+Larger Berkeley embedding used & Yes \\
+\midrule
+Actual construction theorem used & Yes \\
+\midrule
+Earlier forward proof from Con(ZF) used & No \\
+\midrule
+Object-language Axiom of Choice required & No \\
+\midrule
+Dependency on \literal{sorryAx} & None \\
+\bottomrule
+\end{tabularx}
+\tableend
+
+There is one important distinction concerning the 13 separately verified declarations. The expanded manuscript presents some results for completeness that the final Lean theorem does not require as separately named lemmas.
+
+Examples include:
+
+\begin{itemize}
+  \item The general graph pattern theorem.
+  \item Equality of the original and extended sequence families.
+  \item The full indexing map.
+  \item The projected generic theorem.
+  \item The separately packaged version of Lemma 8.
+\end{itemize}
+
+The formal proof uses the necessary underlying results directly. This explains why these declarations appear outside the final dependency chain.
+
+The expanded manuscript correctly identifies this distinction on pages 38–39.
+
+The final theorem can be inspected directly in \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/Boffa/BerkeleyConstruction.lean#L55-L82}{BerkeleyConstruction.lean, lines 55–82}.
+
+
+\clearpage
+\setlength{\parskip}{5.5pt}\fontsize{11.2}{14.5}\selectfont
+\section{7. Are any additional assumptions introduced?}
+
+I found none.
+
+All three versions establish the same relative consistency implication:
+\[
+\boxed{
+\operatorname{Con}(\mathrm{ZF}+
+\text{two Berkeley cardinals})
+\Longrightarrow
+\operatorname{Con}(\mathrm{Boffa})
+}
+\]
+
+They all retain:
+
+\begin{itemize}
+  \item The same two Berkeley cardinals.
+  \item The same roles for the smaller and larger cardinals.
+  \item The same colored graph construction.
+  \item The same fundamental symmetric forcing construction.
+  \item The same power-cardinal assignment.
+  \item The same external automorphism requirement.
+  \item Separation and Replacement restricted to the pure membership language.
+\end{itemize}
+
+The Lean implementation uses the standard metatheoretic principles \literal{propext}, \literal{Classical.choice} and \literal{Quot.sound}. These do not impose the Axiom of Choice on the constructed models.
+
+I reviewed the source and existing verification and dependency artifacts for this comparison. I did not rerun the five independent checkers during this review.
+
+\section{8. Final mathematical assessment}
+
+My assessment is that the repository contains \textbf{a faithful formalization of the original proof strategy, incorporating several independently developed alternative arguments for intermediate lemmas.}
+
+I would distinguish three claims:
+
+\tablestart
+\fontsize{10.5}{12.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}YP{.19\linewidth}@{}}
+\toprule
+\textbf{Claim} & \textbf{Assessment} \\
+\midrule
+The two proofs establish exactly the same main theorem. & \textbf{Yes} \\
+\midrule
+The two proofs use the same essential mathematical construction. & \textbf{Yes} \\
+\midrule
+Every intermediate argument is identical to the original manuscript. & \textbf{No} \\
+\midrule
+The differences require stronger assumptions. & \textbf{No} \\
+\midrule
+The differences constitute an essentially new proof of the main theorem. & \textbf{No} \\
+\midrule
+The expanded manuscript faithfully represents the Lean proof. & \textbf{Yes} \\
+\bottomrule
+\end{tabularx}
+\tableend
+
+For publication purposes, I would recommend describing the relationship as follows:
+
+\quoted{The proof follows the two-Berkeley-cardinal construction of the original manuscript, with alternative derivations of several intermediate results, particularly the atomic forcing relation, the verification of ZF in the symmetric extension, and the supported pullback lemma. The resulting argument has been formalized in Lean 4.}
+
+That would accurately acknowledge both the original mathematical contribution and the genuine technical developments made during formalization.
+
+
+\clearpage
+\pdfbookmark[1]{Were the three substantial changes necessary?}{followup}
+\textbf{I found no evidence that any of the three substantial changes was necessary to repair a gap in Hanson's original proof.} They appear to have been motivated by the requirements and convenience of Lean formalization.
+
+I checked the repository's development notes and the provenance of the relevant Lean modules.
+
+\tablestart
+\fontsize{10.1}{11.9}\selectfont
+\begin{tabularx}{\linewidth}{@{}P{.287\linewidth}YP{.208\linewidth}@{}}
+\toprule
+\textbf{Change} & \textbf{Reason for the alternative approach} & \textbf{Gap in the original?} \\
+\midrule
+Atomic forcing through greatest fixed points & Reuses existing verified forcing machinery and avoids complicated recursion over internally defined ranks. & None identified \\
+\midrule
+Verification of ZF through bounded comprehension and Collection & Provides a uniform, reusable mechanism for verifying several axioms. & None identified \\
+\midrule
+Direct supported pullback argument & Avoids constructing and verifying an additional intermediate generic extension inside Lean. & None identified \\
+\bottomrule
+\end{tabularx}
+\tableend
+
+\subsubsection{1. Atomic forcing}
+
+Hanson's rank-recursion argument is mathematically legitimate because the recursion takes place \textbf{inside the ground model}. His manuscript explicitly addresses external ill-foundedness on page 11.
+
+The fixed-point alternative is convenient for formalization. I also confirmed that the relevant Lean machinery already existed in the earlier repository and was reused unchanged.
+
+\subsubsection{2. Verification of ZF}
+
+Hanson uses least-rank witnesses to establish Replacement. This is a standard mathematical technique.
+
+The Lean proof instead develops a general Collection argument that can be reused across multiple constructions. This makes the formal development more modular.
+
+\subsubsection{3. Supported pullback lemma}
+
+This is the clearest case of a formalization-driven change.
+
+The repository's \href{https://github.com/zaljohar/HANSON-PROOF/blob/berkeley/Berkeley-Five/README.md#representation-choices}{README} explicitly explains that the direct argument avoids constructing a second universe of names solely to represent the intermediate extension.
+
+There is no indication that Hanson's intermediate-extension argument was considered incorrect.
+
+\subsubsection{My final assessment}
+
+The changes are \textbf{substantial in technique but conservative in mathematical content}.
+
+I would therefore describe the relationship as follows:
+
+\quoted{The formalization follows the original mathematical proof, with alternative derivations of certain intermediate lemmas adopted to facilitate machine verification.}
+
+One qualification is important. Lean certifies the alternative arguments actually formalized. It does not independently certify every argument in the original manuscript verbatim. My mathematical review found no gap in those three original arguments, but that is distinct from machine verification of them individually.
+
+\end{document}
