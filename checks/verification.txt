@@ -1,0 +1,58 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+⚠ [883/1066] Replayed Boffa.InternalTermExtensions
+warning: ././././Boffa/InternalTermExtensions.lean:62:5: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [1063/1066] Built Bridge
+✔ [1064/1066] Built Theory
+✔ [1065/1066] Built ZFBridge
+Build completed successfully.
+def ZFBridge.Clauses.{u} : {M : Type u} → (M → M → Prop) → (M → M → Prop) → M → Prop :=
+fun {M} E F S =>
+  (∀ (x : M), (∃ y, F x y) ↔ E x S) ∧
+    (∀ (x y : M), F x y → Boffa.MembershipLanguage.Subset E y S) ∧
+      (∀ (a b c d : M), F a b → F c d → (a = c ↔ b = d)) ∧
+        (∀ (y : M), Boffa.MembershipLanguage.Subset E y S → ∃ x, F x y) ∧
+          (∀ (A : M), Boffa.MembershipLanguage.Subset E A S → ∃ B, ∀ (y : M), E y B ↔ ∃ x z, E x A ∧ F x z ∧ E y z) ∧
+            (∀ (A B : M),
+                Boffa.MembershipLanguage.Subset E A S →
+                  Boffa.MembershipLanguage.Subset E B S →
+                    ∃ C, ∀ (c : M), E c C ↔ ∃ a b p q r, E a A ∧ E b B ∧ F a p ∧ F b q ∧ F c r ∧ Chain E p q r) ∧
+              ∃ I, ∀ (x : M), E x I ↔ ∃ p, F x p ∧ Meet E F p
+def ZFBridge.Images.{u} : {M : Type u} → (M → M → Prop) → (M → M → Prop) → Prop :=
+fun {M} E F =>
+  (∀ (A : M), ∃ B, ∀ (y : M), E y B ↔ ∃ x, E x A ∧ F x y) ∧ ∀ (B : M), ∃ A, ∀ (x : M), E x A ↔ ∃ y, F x y ∧ E y B
+def ZFBridge.theoryF : Boffa.RelationalLogic.Theory Bool :=
+Boffa.BoffaTheory.zf false ∪ {axiomsF}
+def Boffa.RelationalLogic.Consistent.{u} : {R : Type u} → Boffa.RelationalLogic.Theory R → Prop :=
+fun {R} T => ¬Boffa.RelationalLogic.Provable T Boffa.RelationalLogic.Formula.falsum
+ZFBridge.expansion.{u} {M : Type u} {E : M → M → Prop} (hz : Boffa.MembershipLanguage.ZFModel E)
+  (j : Boffa.MembershipLanguage.MembershipIso E E) (hs : Boffa.ScottCardinals.ShiftModel E j) :
+  ∃ S F, Clauses E F S ∧ Images E F
+ZFBridge.modelsF.{u_1} {M : Type u_1} (D : Bool → M → M → Prop) (c : ℕ → M) :
+  (∀ p ∈ theoryF, Boffa.RelationalLogic.Holds D c p) ↔
+    Boffa.MembershipLanguage.ZFModel (D false) ∧ Clauses (D false) (D true) (c 0)
+ZFBridge.forget_name.{u_1} {M : Type u_1} (D : Bool → M → M → Prop) (c : ℕ → M) :
+  Boffa.RelationalLogic.Holds D c bodyF.ex ↔ ∃ d, Boffa.RelationalLogic.Holds D d axiomsF
+'ZFBridge.forget_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZFBridge.same_carrier.{u_1} {M : Type u_1} (D : Bool → M → M → Prop) (c : ℕ → M)
+  (h : ∀ p ∈ Boffa.BoffaTheory.theory, Boffa.RelationalLogic.Holds D c p) :
+  ∃ F S, ∀ p ∈ theoryF, Boffa.RelationalLogic.Holds (interp (D false) F) (fun x => S) p
+ZFBridge.conZFF_of_conBoffa (h : Boffa.BoffaTheory.ConBoffa) : ConZFF
+ZFBridge.conZF_of_conZFF (h : ConZFF) : Boffa.BoffaTheory.ConZF
+Boffa.BoffaTheory.conBoffa_of_conZF : Boffa.BoffaTheory.ConZF → Boffa.BoffaTheory.ConBoffa
+ZFBridge.equiconsistency : ConZFF ↔ Boffa.BoffaTheory.ConZF
+'ZFBridge.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFBridge.modelsF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFBridge.same_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFBridge.conZFF_of_conBoffa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFBridge.conZF_of_conZFF' depends on axioms: [propext, Quot.sound]
+'Boffa.BoffaTheory.conBoffa_of_conZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFBridge.equiconsistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZFBridge.no_diagonal.{u} {M : Type u} {E F : M → M → Prop} {S : M} (h : Clauses E F S) :
+  ¬∃ d, ∀ (x : M), E x d ↔ E x S ∧ ∃ y, F x y ∧ ¬E x y
+'ZFBridge.no_diagonal' does not depend on any axioms
+Replayed 10013 safe total entries from 270 modules
+PASS Boffa.BoffaTheory.conBoffa_of_conZF
+PASS ZFBridge.expansion
+PASS ZFBridge.same_carrier
+PASS ZFBridge.equiconsistency

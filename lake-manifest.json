@@ -107,10 +107,22 @@
       "name": "mathlib",
       "manifestFile": "lake-manifest.json",
       "inputRev": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
-      "inherited": false,
+      "inherited": true,
       "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/zaljohar/HANSON-PROOF.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "30f028986de642740c8dc32e5e98e7b645fa2b9c",
+      "name": "BoffaLean",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "30f028986de642740c8dc32e5e98e7b645fa2b9c",
+      "inherited": false,
+      "configFile": "lakefile.toml"
     }
   ],
-  "name": "BoffaLean",
+  "name": "ZFBridge",
   "lakeDir": ".lake"
 }

@@ -1,0 +1,210 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{teal}{HTML}{006960}
+\definecolor{pale}{HTML}{ECF5F3}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={From a Scott-cardinal shift to ZF with an external bijection}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal} SET THEORY\quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\small\color{ink} Scott cardinals and $\mathsf{ZF}_F$}
+\fancyfoot[L]{\sffamily\small\color{teal} ZFBridge\quad\textperiodcentered\quad Lean 4.19.0}
+\fancyfoot[R]{\sffamily\small\thepage\quad/\quad 4}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[1]{\par\medskip{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\heading}[1]{{\sffamily\bfseries\LARGE\color{ink}#1\par}\medskip}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\Z}{\mathsf{ZF}_F}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sc}{\operatorname{Sc}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\begin{document}\color{ink}
+\heading{From a Scott-cardinal shift to an\\[3pt] external power-set bijection}
+The theory $\Z$ in the supplied exposition names a set $S$ and adds a binary
+predicate $F$. Its seven clauses require a bijection from $S$ onto its internal
+power set and three closure properties. This note derives all seven from the
+shift studied in \emph{A Power-Set Shift on Scott Cardinals} [1].
+
+\boxtext{\textbf{Theorem.} Every model of $T_B$ admits an interpretation of
+$S,F$ on the same carrier with the same membership relation satisfying $\Z$.
+In the proof system of [2], this yields
+\[
+  \Con(T_B)\ \Longrightarrow\ \Con(\Z)
+  \qquad\text{and}\qquad
+  \Con(\Z)\ \Longleftrightarrow\ \Con(\ZF).
+\]
+The equivalence uses the forward consistency theorem of [2].}
+
+\sect{1\quad The witness supplied by the shift}
+Fix $(M,E,j)\models T_B$. We write membership as $\in$ and use the internal
+set operations of $M$ throughout. The automorphism $j$ is external.
+For some $S\in M$, writing $P=\Pow^M(S)$, we have
+\[
+ j(\Sc^M(S))=\Sc^M(P).
+\]
+The Scott cardinal of $S$ collects the least-rank sets equipotent to $S$ in
+$M$. Its defining formula uses only membership and equality. Transporting
+that formula along $j$ gives $\Sc^M(j(S))=\Sc^M(P)$. Equality of Scott
+cardinals supplies an internal bijection $h:j(S)\to P$. No well-ordering
+of $S$ is required.
+
+\sect{2\quad The four bijection clauses}
+Define $F(x,y)$ to mean that the ordered pair $\langle j(x),y\rangle$
+belongs to the internal graph $h$. Hence
+\[
+   F(x,y)\quad\Longleftrightarrow\quad x\in S\ \land\ h(j(x))=y .
+\]
+Since $j$ takes the members of $S$ bijectively to the members of $j(S)$,
+the domain is exactly $S$ (D). Every value belongs to $P$ (CD). For two
+graph entries $F(a,b),F(c,d)$, we have $a=c$ iff $b=d$ (I).
+Each $y\in P$ has an $h$-preimage $u$, so $j^{-1}(u)$ witnesses
+surjectivity (S).
+
+\textbf{Scope.} The expansion uses a choice of witnesses. It does not claim a
+canonical definition of $F$ in pure ZF. In particular, nothing requires the
+whole graph of $F$ to be an element of $M$.
+\newpage
+\heading{Internal sets and the closure clauses}
+\sect{3\quad Two image operations}
+For any internal $A,B$, define
+\[
+ \Phi(A)=h\,''\,j(A),\qquad
+ \Psi(B)=j^{-1}\bigl(\{u\in j(S):\exists y\in B\;\langle u,y\rangle\in h\}\bigr).
+\]
+Here $j^{-1}$ acts on a single set object. The first expression is the
+relational image, so inputs outside the domain contribute nothing.
+Separate the first image from $P$ with parameters $j(A),h$, and the set
+inside the second expression from $j(S)$ with parameters $B,h$.
+Both tests are pure membership formulas. Since $j$ is onto $M$, both
+operations return internal sets. Their specifications are
+\begin{align*}
+ y\in\Phi(A)&\ \longleftrightarrow\ \exists x\in A\; F(x,y),\\
+ x\in\Psi(B)&\ \longleftrightarrow\ \exists y\in B\; F(x,y).
+\end{align*}
+These two assertions quantify separately over each input. They give no
+internal set coding the operation on all inputs at once.
+
+\sect{4\quad Union and unordered composition}
+\textbf{U.} Take $B=\bigcup\Phi(A)$. The first specification gives
+$y\in B$ iff there are $x\in A$ and $z$ with $F(x,z)$ and $y\in z$.
+
+\textbf{UC.} For $A,B\subseteq S$, form the following subset of $P$ by
+pure Separation, with parameters $\Phi(A),\Phi(B)$:
+\[
+ D=\{r\in P:\exists x,y,z\;(
+ \{x,y\}\in\Phi(A)\land\{y,z\}\in\Phi(B)\land r=\{x,z\})\}.
+\]
+Take $C=\Psi(D)$. Expanding the two image specifications gives the required
+three graph entries for the two input pairs and the output pair. The bound
+$r\in P$ is automatic for an output of $F$. The definition of an unordered
+pair allows equal coordinates, exactly as in the exposition.
+
+\sect{5\quad The unordered intersection relation set}
+\textbf{UIRS.} Separate the following set from $j(P)$ using only $h$:
+\[
+ R=\{\{u,v\}\in j(P):\exists s,t\;
+    (\langle u,s\rangle\in h\land\langle v,t\rangle\in h
+       \land s\cap t\ne\varnothing)\}.
+\]
+For $p\in P$, $j(p)\in R$ iff $p=\{a,b\}$ with $F(a,s),F(b,t)$ for
+some intersecting $s,t$. Indeed $j(\{a,b\})=\{j(a),j(b)\}$, and every
+$u,v$ has preimages. The outputs $s,t$ stay unchanged in this argument.
+Thus $I=\Psi(j^{-1}(R))$ has exactly the required members. \hfill$\square$
+\newpage
+\heading{From models to consistency}
+\sect{6\quad What the first-order theory says}
+The formalization uses the two binary relation symbols of [2]. The tag
+\code{false} interprets membership. The tag \code{true} represents $j$ in
+the source theory and $F$ in the target. We keep the interpretation of
+\code{false} fixed and replace the other relation.
+
+Let $\theta(S)$ be the conjunction of D, CD, I, S, U, UC and UIRS.
+The target in \code{Theory.lean} is
+\[
+  T_F=\ZF_{\in}\ \cup\ \{\theta(c_0)\}.
+\]
+Constant $c_0$ names $S$ in all seven clauses. The pure ZF schemes permit
+arbitrary parameters, including the interpretation of $c_0$.
+The theorem \code{modelsF} identifies satisfaction of $T_F$ with pure ZF
+and the seven semantic clauses at that constant. The theorem
+\code{forget_name} also checks that $\exists S\,\theta(S)$ holds exactly
+when a constant assignment satisfies $\theta(c_0)$ for the same relations.
+
+\boxtext{\textbf{Why the restriction matters.} If Separation could use $F$,
+one could form $d=\{x\in S:\exists y\,(F(x,y)\land x\notin y)\}$. By
+surjectivity $F(a,d)$ for some $a\in S$. Functionality then gives
+$a\in d\leftrightarrow a\notin d$. The image constructions on page 2
+avoid that instance entirely. See \code{no_diagonal}.}
+
+\sect{7\quad The proof-theoretic argument}
+Here $\Con(T)$ means that there is no derivation of falsity from $T$
+in the relational first-order calculus of [2]. Three steps connect the
+model construction to this syntactic statement.
+
+\textbf{From $T_B$ to $T_F$.} Henkin completeness for the constant-free
+source theory supplies a countable model from $\Con(T_B)$. Apply the
+same-carrier construction on pages 1--2. Soundness gives $\Con(T_F)$.
+
+\textbf{From ZF to $T_F$.} The upstream construction of a shifting model gives\\
+\code{Boffa.BoffaTheory.conBoffa_of_conZF}. Compose it with the preceding implication to obtain $\Con(\ZF)\to\Con(T_F)$.
+
+\textbf{From $T_F$ to ZF.} Any ZF derivation of falsity can be mapped into
+the membership fragment of $T_F$. Monotonicity of derivability would give
+a contradiction there as well. This proves the reverse implication.
+
+The conclusion compares consistency strengths. It does not assert that
+every model of pure ZF carries such a predicate, or that every model of
+$\Z$ yields a shifting automorphism.
+\newpage
+\heading{Verification record}
+\sect{8\quad Statements checked in Lean}
+The new declarations are in the namespace \code{ZFBridge}. The first two
+modules use the upstream model definitions and proof calculus. The last
+module imports the upstream forward implication.
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Declaration & Checked statement or role\\\midrule
+\code{images} & Both image specifications for all internal inputs\\
+\code{from_bijection} & All seven clauses from $h$ and $j$\\
+\code{expansion} & Scott shift gives the clauses and both images\\
+\code{axioms_spec} & Encoded sentence iff the clauses hold at $c_0$\\
+\code{same_carrier} & Every $T_B$ model yields a $T_F$ model\\
+\code{conZFF_of_conBoffa} & $\Con(T_B)\to\Con(T_F)$\\
+\code{conZF_of_conZFF} & $\Con(T_F)\to\Con(\ZF)$\\
+\code{equiconsistency} & $\Con(T_F)\leftrightarrow\Con(\ZF)$\\
+\bottomrule
+\end{tabular*}}
+
+\sect{9\quad Reproduction and trust boundary}
+Run \code{./verify.sh} from the repository root with the pinned Lean
+toolchain. The script uses the source dependencies bundled at checkpoint
+46. The project build, statement audit and replay output are recorded in
+\code{checks/verification.txt}.
+
+\input{record.tex}
+
+Replay uses Lean's own kernel with the imported library environment as
+its base. It checks safe, total declarations in the project and the Boffa
+modules in its import closure. Regenerated theorem names with identical types are counted once.
+The check does not independently validate the kernel or the correspondence of
+the definitions to the intended mathematics.
+
+\sect{Sources}
+{\small
+[1] \emph{A Power-Set Shift on Scott Cardinals: Boffa's Question and a Lean 4
+Relative-Consistency Proof}, supplied draft dated 14 December 2026,
+Theorem 1 and \S6. The target clauses follow the supplied
+\emph{ZF\_F Exposition.txt}.
+
+[2] \href{https://github.com/zaljohar/HANSON-PROOF/tree/30f028986de642740c8dc32e5e98e7b645fa2b9c}{\texttt{zaljohar/HANSON-PROOF}}, checkpoint 46, commit\\
+\code{30f028986de642740c8dc32e5e98e7b645fa2b9c}. See
+\code{BoffaDiagonal.lean} for the Scott transport argument and
+\code{BoffaForward.lean} for the forward theorem.}
+\end{document}

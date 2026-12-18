@@ -1,48 +1,33 @@
-import Boffa
-import Lean.Util.CollectAxioms
+import Lean
+import ZFBridge
+open ZFBridge
+#print ZFBridge.Clauses
+#print ZFBridge.Images
+#print ZFBridge.theoryF
+#print Boffa.RelationalLogic.Consistent
+#check ZFBridge.expansion
+#check ZFBridge.modelsF
+#check ZFBridge.forget_name
+#print axioms ZFBridge.forget_name
+#check ZFBridge.same_carrier
+#check ZFBridge.conZFF_of_conBoffa
+#check ZFBridge.conZF_of_conZFF
+#check Boffa.BoffaTheory.conBoffa_of_conZF
+#check ZFBridge.equiconsistency
+#print axioms ZFBridge.expansion
+#print axioms ZFBridge.modelsF
+#print axioms ZFBridge.same_carrier
+#print axioms ZFBridge.conZFF_of_conBoffa
+#print axioms ZFBridge.conZF_of_conZFF
+#print axioms Boffa.BoffaTheory.conBoffa_of_conZF
+#print axioms ZFBridge.equiconsistency
+#check ZFBridge.no_diagonal
+#print axioms ZFBridge.no_diagonal
 
-/-!
-Dependency audit of all kernel-safe declarations in the Boffa namespace.
-This checks the formal dependencies of the statements actually present; it
-does not claim that those statements imply the manuscript's main theorem.
-Lean's compiler also creates unsafe implementation artifacts. They are counted
-separately, not accepted as logical axioms; all dependencies of every safe
-declaration are still traversed and must belong to the three-name allowlist.
--/
-
-open Lean Elab Command
-
+open Lean in
 run_cmd do
-  let env ← getEnv
-  let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let mut theoremCount := 0
-  let mut declarationCount := 0
-  let mut safeCount := 0
-  let mut compilerCount := 0
-  let mut used : Array Name := #[]
-  for (name, info) in env.constants.toList do
-    if (`Boffa).isPrefixOf name then
-      declarationCount := declarationCount + 1
-      if info.isUnsafe || info.isPartial then
-        compilerCount := compilerCount + 1
-        continue
-      safeCount := safeCount + 1
-      match info with
-      | .axiomInfo _ => throwError "Custom axiom in project namespace: {name}"
-      | _ => pure ()
-      let axioms ← Lean.collectAxioms name
-      for ax in axioms do
-        unless allowed.contains ax do
-          throwError "Unapproved axiom {ax} in declaration {name}"
-        unless used.contains ax do
-          used := used.push ax
-      if info.isTheorem then
-        theoremCount := theoremCount + 1
-        logInfo m!"SIGNATURE {name} {info.type}"
-        logInfo m!"AUDIT {name}: {axioms.qsort Name.lt |>.toList}"
-  logInfo m!"BOFFA_DECLARATIONS={declarationCount}"
-  logInfo m!"BOFFA_SAFE_DECLARATIONS={safeCount}"
-  logInfo m!"BOFFA_COMPILER_ARTIFACTS={compilerCount}"
-  logInfo m!"BOFFA_THEOREM_CONSTANTS={theoremCount}"
-  logInfo m!"BOFFA_AXIOMS={used.qsort Name.lt |>.toList}"
-  logInfo "AXIOM_AUDIT_PASS"
+  for n in [``ZFBridge.equiconsistency, ``ZFBridge.same_carrier,
+            ``ZFBridge.no_diagonal, ``ZFBridge.expansion] do
+    for ax in ← collectAxioms n do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "unexpected dependency {ax} in {n}"
