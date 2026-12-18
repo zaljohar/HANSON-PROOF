@@ -1,0 +1,53 @@
+name: Verify ZFBridge
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install Lean 4.19.0
+        shell: bash
+        run: |
+          toolchain="$RUNNER_TEMP/lean-4.19.0-linux"
+          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl --fail --show-error --silent --location --retry 3 \
+            --output "$archive" \
+            "https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          test -x "$toolchain/bin/lean"
+          echo "$toolchain/bin" >> "$GITHUB_PATH"
+
+      - name: Build, audit axioms and replay proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f ZFBridge/Bridge.lean && -f Boffa/BoffaForward.lean ]]; then
+            # HANSON-PROOF branch layout. Use the checked-out Boffa sources.
+            mkdir -p ZFBridge/.lake
+            ln -s "$GITHUB_WORKSPACE" ZFBridge/.lake/checkpoint
+            cd ZFBridge
+          fi
+          bash verify.sh 2>&1 | tee "$RUNNER_TEMP/zfbridge-verification.txt"
+          grep -Fx 'PASS ZFBridge.equiconsistency' "$RUNNER_TEMP/zfbridge-verification.txt"
+
+      - name: Save verification log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: zfbridge-verification
+          path: ${{ runner.temp }}/zfbridge-verification.txt
+          if-no-files-found: warn
