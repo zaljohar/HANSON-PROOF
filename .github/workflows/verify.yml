@@ -12,7 +12,8 @@ jobs:
   lean:
     name: Lean 4.36.0, 15 frozen statements and all project declarations
     if: github.ref == 'refs/heads/lean-4.36-paranoid'
-    runs-on: ubuntu-24.04
+    # Lake needs unprivileged user and network namespaces for its stock sandbox.
+    runs-on: ubuntu-22.04
     timeout-minutes: 80
     env:
       LEAN_NUM_THREADS: "2"
