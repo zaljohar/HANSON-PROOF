@@ -6,8 +6,20 @@ defaultTargets = ["Boffa"]
 name = "mathlib"
 scope = "leanprover-community"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Boffa"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "ReferenceNF"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "Challenge"
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "Solution"
 moreLeanArgs = ["--trust=0"]

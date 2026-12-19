@@ -174,9 +174,9 @@ theorem mapped_branch_tail {C D f R a : M} {p₀ : Condition P}
         ⟨pc,q,k,x,s,T,hq,hpq,hk,hx,rfl,rfl,hp,(rel_cons_succ hz hko hc x).mp hrel⟩
   have shift (i : Q) (hi : EQ i (omega hQ)) (y : Q) :
       Rel EQ (cl (mapName hz R b)) i y ↔ Rel EQ (cl b) (succ hQ i) y := by
-    rw [← (j).map_omega hz hQ] at hi
+    rw (transparency := .default) [← (j).map_omega hz hQ] at hi
     obtain ⟨k,hk,rfl⟩ := (j).members w i hi
-    rw [← (j).map_succ hz hQ]
+    rw (transparency := .default) [← (j).map_succ hz hQ]
     exact tail k hk y
   have rfunc := (generic_branch_increasing hz hU G hG hb).1
   refine ⟨⟨⟨?_,?_⟩,?_⟩,shift⟩
@@ -185,13 +185,13 @@ theorem mapped_branch_tail {C D f R a : M} {p₀ : Condition P}
     -- Every member of the transported branch is a checked ordered pair of naturals.
     obtain ⟨p,q,hq,hpq,x,hx,e⟩ := (mapped_branch_member hz hU G hG hp₀ hDcone hC hiso hR hb _).mp hz'
     obtain ⟨k,hk,y,hy,rfl⟩ := (mem_product hz x w w).mp (stem_pair_bounds hz p hx)
-    rw [← (j).map_omega hz hQ]
+    rw (transparency := .default) [← (j).map_omega hz hQ]
     exact ⟨j k,((j).mem_iff k w).mpr hk,j y,((j).mem_iff y w).mpr hy,
       (isOrderedPair_iff hQ _ _ _).mpr (e.trans ((j).map_orderedPair hz hQ k y))⟩
   · intro i y z hy hz'
     have hi : EQ i (omega hQ) := by
       obtain ⟨p,q,k,x,s,T,hq,hpq,hk,hx,rfl,_,hp,hs⟩ := (readout i y).mp hy
-      rw [← (j).map_omega hz hQ]
+      rw (transparency := .default) [← (j).map_omega hz hQ]
       exact ((j).mem_iff k w).mpr hk
     exact rfunc.1.2 _ _ _ ((shift i hi y).mp hy) ((shift i hi z).mp hz')
   · intro i hi

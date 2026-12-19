@@ -15,7 +15,7 @@ variable {A : ℕ → Type u}
 noncomputable abbrev U := hyperfilter ℕ
 abbrev Space (A : ℕ → Type u) := Quotient (productSetoid U.toFilter A)
 
-def point (a : ∀ i, A i) : Space A := Quotient.mk _ a
+noncomputable def point (a : ∀ i, A i) : Space A := Quotient.mk _ a
 
 def mem (E : ∀ i, A i → A i → Prop) (a b : Space A) : Prop :=
   Quotient.liftOn₂ a b (fun x y => ∀ᶠ i in U, E i (x i) (y i)) (by

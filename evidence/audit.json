@@ -1,0 +1,59 @@
+{
+  "Main": {
+    "command": [
+      "lean",
+      "--trust=0",
+      "Main.lean"
+    ],
+    "exit": 0,
+    "warnings": 0,
+    "log_sha256": "52a29e61695742ea8307a164029790b09c94265737500f33b60398aa9462af80"
+  },
+  "FrozenComponents": {
+    "command": [
+      "lean",
+      "--trust=0",
+      "FrozenComponents.lean"
+    ],
+    "exit": 0,
+    "warnings": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "SemanticChecks": {
+    "command": [
+      "lean",
+      "--trust=0",
+      "SemanticChecks.lean"
+    ],
+    "exit": 0,
+    "warnings": 0,
+    "log_sha256": "36b28a8607b2f2e5dbc2faf9a8c775480fc475ed474727f148ea038917648201"
+  },
+  "Signatures": {
+    "command": [
+      "lean",
+      "--trust=0",
+      "Signatures.lean"
+    ],
+    "exit": 0,
+    "warnings": 0,
+    "log_sha256": "61e46fde0afb11c1f8be595287ace43bb0a13b4afa0d23ee4ada0cd2008c8f25"
+  },
+  "Audit": {
+    "command": [
+      "lean",
+      "--trust=0",
+      "Audit.lean"
+    ],
+    "exit": 0,
+    "warnings": 0,
+    "log_sha256": "c406ad0652a4e14f7f06396d68cc01c15c6b43de69caeac586d5721d2a84f37a"
+  },
+  "axiom_audit": {
+    "BOFFA_DECLARATIONS": "10622",
+    "BOFFA_SAFE_DECLARATIONS": "10578",
+    "BOFFA_COMPILER_ARTIFACTS": "44",
+    "BOFFA_THEOREM_CONSTANTS": "8065",
+    "BOFFA_AXIOMS": "[propext, Classical.choice, Quot.sound]"
+  }
+}

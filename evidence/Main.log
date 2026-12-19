@@ -1,0 +1,68 @@
+Boffa.BoffaTheory.conBoffa_of_conZF : Boffa.BoffaTheory.ConZF → Boffa.BoffaTheory.ConBoffa
+Boffa.BoffaTheory.conZF_of_conBoffa (hc : Boffa.BoffaTheory.ConBoffa) : Boffa.BoffaTheory.ConZF
+Boffa.BoffaTheory.countableShift_of_countableZF (h : Boffa.BoffaTheory.CountableZF) : Boffa.BoffaTheory.CountableShift
+Boffa.BoffaTheory.model_diagonal_separation_fails.{u} {M : Type u} (D : Bool → M → M → Prop) (c : ℕ → M)
+  (h : ∀ p ∈ Boffa.BoffaTheory.theory, Boffa.RelationalLogic.Holds D c p) :
+  ∃ x f,
+    ¬∃ d,
+        ∀ (a : M),
+          D false a d ↔
+            D false a x ∧
+              Boffa.RelationalLogic.Realize D c Boffa.BoffaTheory.diagonalFormula (Boffa.InternalFunctions.params2 a f)
+Boffa.BoffaTheory.provable_not_diagonalSeparation :
+  Boffa.RelationalLogic.Provable Boffa.BoffaTheory.theory
+    (Boffa.RelationalLogic.Formula.neg Boffa.BoffaTheory.diagonalSeparation)
+Boffa.BoffaTheory.exists_graph_undefinability_domain.{u} {M : Type u} {E : M → M → Prop}
+  (hz : Boffa.MembershipLanguage.ZFModel E) (j : Boffa.MembershipLanguage.MembershipIso E E)
+  (hshift : Boffa.ScottCardinals.ShiftModel E j) :
+  ∃ x,
+    ∀ (n : ℕ) (graph : Boffa.MembershipLanguage.Formula (n + 1 + 1)) (env : Fin n → M),
+      ¬∀ (a : M),
+          E a x →
+            ∀ (b : M),
+              Boffa.MembershipLanguage.Realize E graph
+                  (Boffa.MembershipLanguage.extend a (Boffa.MembershipLanguage.extend b env)) ↔
+                j.toEquiv a = b
+Boffa.BoffaTheory.exists_unrepresented_graph_restriction.{u} {M : Type u} {E : M → M → Prop}
+  (hz : Boffa.MembershipLanguage.ZFModel E) (j : Boffa.MembershipLanguage.MembershipIso E E)
+  (hshift : Boffa.ScottCardinals.ShiftModel E j) :
+  ∃ x, ¬∃ g, ∀ (a : M), E a x → ∀ (b : M), Boffa.InternalFunctionFormulas.Rel E g a b ↔ j.toEquiv a = b
+Boffa.BoffaTheory.countable_scott_orbit_of_conZF (h : Boffa.BoffaTheory.ConZF) :
+  ∃ M,
+    ∃ (_ : Countable M),
+      ∃ E j,
+        ∃ (hz : Boffa.MembershipLanguage.ZFModel E),
+          ∃ x c,
+            (∀ (n : ℕ),
+                Boffa.ScottCardinals.Scott E (x n) (c n) ∧
+                  Boffa.ScottCardinals.Scott E (Boffa.InternalSets.power hz (x n)) (c (n + 1)) ∧
+                    j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
+              ∀ (m n : ℕ), m < n → Boffa.ScottCardinals.StrictlySmaller E (x m) (x n) ∧ c m ≠ c n
+Boffa.BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF (h : Boffa.BoffaTheory.ConZF) :
+  ∃ M,
+    ∃ (_ : Countable M),
+      ∃ E j,
+        ∃ (hz : Boffa.MembershipLanguage.ZFModel E),
+          ∃ x c,
+            (∀ (n : ℤ),
+                Boffa.ScottCardinals.Scott E (x n) (c n) ∧
+                  Boffa.ScottCardinals.Scott E (Boffa.InternalSets.power hz (x n)) (c (n + 1)) ∧
+                    j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
+              ∀ (m n : ℤ), m < n → Boffa.ScottCardinals.StrictlySmaller E (x m) (x n) ∧ c m ≠ c n
+'Boffa.BoffaTheory.conBoffa_of_conZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.conZF_of_conBoffa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.countableShift_of_countableZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.model_diagonal_separation_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.provable_not_diagonalSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.exists_graph_undefinability_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.exists_unrepresented_graph_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.countable_scott_orbit_of_conZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Boffa.NewFoundations.countable_model_of_conZF (h : Boffa.BoffaTheory.ConZF) :
+  ∃ N, ∃ (_ : Countable N), ∃ F c, ∀ p ∈ Boffa.NewFoundations.theory, Boffa.RelationalLogic.Holds (fun x => F) c p
+Boffa.NewFoundations.conNF_of_conBoffa (h : Boffa.BoffaTheory.ConBoffa) : Boffa.NewFoundations.ConNF
+Boffa.NewFoundations.conNF_of_conZF (h : Boffa.BoffaTheory.ConZF) : Boffa.NewFoundations.ConNF
+'Boffa.NewFoundations.conNF_of_conBoffa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.NewFoundations.conNF_of_conZF' depends on axioms: [propext, Classical.choice, Quot.sound]

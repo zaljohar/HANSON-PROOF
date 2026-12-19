@@ -170,7 +170,7 @@ noncomputable def rankBound (v : Index) : Ordinal.{u} :=
   Ordinal.omega0 * ((v.val 0 + 2 : ℕ) : Ordinal.{u})
 
 theorem rankBound_pos (v : Index) : (0 : Ordinal.{u}) < rankBound v := by
-  apply Ordinal.mul_pos Ordinal.omega0_pos
+  apply mul_pos Ordinal.omega0_pos
   exact_mod_cast (show 0 < v.val 0 + 2 by omega)
 
 /-- Ambient labels of precisely the rank prescribed in the graph definition. -/

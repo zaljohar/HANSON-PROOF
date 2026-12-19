@@ -1,0 +1,145 @@
+{
+  "records": {
+    "inductive": 427,
+    "def": 6329,
+    "thm": 14023,
+    "quot": 4,
+    "axiom": 3,
+    "opaque": 5
+  },
+  "inductive_groups": {
+    "types": 427,
+    "ctors": 563,
+    "recs": 429
+  },
+  "module_count": 337,
+  "component_count": 336,
+  "by_kind": {
+    "safe": 11492,
+    "unsafe": 5,
+    "partial": 41
+  },
+  "safe_entries": 11492,
+  "selected_unique": 11470,
+  "theorems": 8115,
+  "internal": 4128,
+  "repeated_names": [
+    {
+      "name": [
+        "Boffa",
+        "MembershipLanguage",
+        "Realize",
+        "eq_3"
+      ],
+      "count": 4
+    },
+    {
+      "name": [
+        "Boffa",
+        "MembershipLanguage",
+        "Realize",
+        "eq_1"
+      ],
+      "count": 4
+    },
+    {
+      "name": [
+        "Boffa",
+        "MembershipLanguage",
+        "extend",
+        "eq_1"
+      ],
+      "count": 2
+    },
+    {
+      "name": [
+        "Boffa",
+        "MembershipLanguage",
+        "Realize",
+        "eq_2"
+      ],
+      "count": 4
+    },
+    {
+      "name": [
+        "Boffa",
+        "MembershipLanguage",
+        "Realize",
+        "eq_4"
+      ],
+      "count": 4
+    },
+    {
+      "name": [
+        "Boffa",
+        "MembershipLanguage",
+        "Realize",
+        "eq_5"
+      ],
+      "count": 4
+    },
+    {
+      "name": [
+        "Boffa",
+        "InternalSets",
+        "orderedPair",
+        "congr_simp"
+      ],
+      "count": 2
+    },
+    {
+      "name": [
+        "Boffa",
+        "InternalCheckNames",
+        "check",
+        "congr_simp"
+      ],
+      "count": 2
+    },
+    {
+      "name": [
+        "Boffa",
+        "InternalManuscriptDecisions",
+        "forcing",
+        "congr_simp"
+      ],
+      "count": 2
+    },
+    {
+      "name": [
+        "Boffa",
+        "InternalFunctions",
+        "product",
+        "congr_simp"
+      ],
+      "count": 2
+    },
+    {
+      "name": [
+        "Boffa",
+        "InternalFormulaCodes",
+        "codes",
+        "congr_simp"
+      ],
+      "count": 2
+    },
+    {
+      "name": [
+        "Boffa",
+        "InternalSets",
+        "union",
+        "congr_simp"
+      ],
+      "count": 2
+    }
+  ],
+  "missing": 0,
+  "including_dependencies": 21783,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "export_bytes": 114421444,
+  "export_sha256": "e1c082f69371c4fa0939fbb8be2c87557a97bf5bf1eea42b6b3088ba9fe2c130"
+}

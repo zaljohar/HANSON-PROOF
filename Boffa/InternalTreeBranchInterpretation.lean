@@ -70,7 +70,7 @@ theorem generic_branch_increasing {b : Name E (P).carrier}
     (hb : ∀ a p, Rel E b.val a p ↔ E p (P).carrier ∧
       ∃ x, E x (product hz w w) ∧ a = check hz (topP).val x ∧ StemPair E p x) :
     IsFunction (M := Q) EQ (cl b) (omega hQ) (omega hQ) ∧ Increasing (M := Q) EQ (cl b) := by
-  rw [← (j).map_omega hz hQ]
+  rw (transparency := .default) [← (j).map_omega hz hQ]
   have read (p : Condition P) {s T : M} (h : IsOrderedPair E p.val s T) : IsTree E w U (nodes hz w) s T := by
     obtain ⟨s',T',hp,ht⟩ := (condition_spec hz U p.val).mp p.property
     obtain ⟨rfl,rfl⟩ := (orderedPair_eq_iff hz s T s' T').mp

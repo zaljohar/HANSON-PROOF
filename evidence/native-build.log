@@ -1,0 +1,18 @@
+20 Boffa.ForcingPullback 10.9
+40 Boffa.InternalChoiceSelection 18.7
+60 Boffa.InternalRawForcing 25.6
+80 Boffa.InternalPairRunOrder 34.7
+100 Boffa.InternalSeedTableDecoding 42.6
+120 Boffa.InternalConditionAction 53.2
+140 Boffa.InternalSuccessorCardinals 59.6
+160 Boffa.PowerSetEquivalence 66.6
+180 Boffa.SetNameForcingLaws 77.8
+200 Boffa.InternalSetNameFoundation 85.9
+220 Boffa.FixedRowEvaluation 93.8
+240 Boffa.InternalGroundFunctionPreservation 101.1
+260 Boffa.InternalBoundedProjections 109.0
+280 Boffa.SequenceCompactness 121.0
+300 Boffa.InternalForcingRecipe 140.4
+320 Boffa.InternalRankedRecords 154.6
+337 Boffa 169.5
+Verified 337 modules. Warnings 144

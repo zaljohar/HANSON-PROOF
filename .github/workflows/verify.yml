@@ -1,8 +1,8 @@
-name: Verify Boffa
+name: Verify Boffa and NF on Lean 4.36
 
 on:
   push:
-    branches: [main, complete]
+    branches: [lean-4.36-paranoid]
   workflow_dispatch:
 
 permissions:
@@ -10,51 +10,105 @@ permissions:
 
 jobs:
   lean:
+    name: Lean 4.36.0, 15 frozen statements and all project declarations
+    if: github.ref == 'refs/heads/lean-4.36-paranoid'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 80
+    env:
+      LEAN_NUM_THREADS: "2"
+      JOBS: "3"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: Check out the repository
+      - name: Check out the exact revision
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
 
-      - name: Install Lean 4.19.0
-        shell: bash
+      - name: Separate input hashes from archived results
         run: |
-          toolchain="$RUNNER_TEMP/lean-4.19.0-linux"
-          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
-          curl --fail --show-error --silent --location --retry 3 \
-            --output "$archive" \
-            "https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst"
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e local.json
+          test ! -e .lake
+          mv evidence "$RUNNER_TEMP/archived-evidence"
+          mkdir evidence
+          cp "$RUNNER_TEMP/archived-evidence"/{base-sha256,frozen-source-check}.json evidence/
+          printf '%s\n' "$GITHUB_SHA" > evidence/commit.txt
+          printf '%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > evidence/run.txt
+
+      - name: Install the official Lean 4.36.0 Linux release and check its SHA-256
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+          if ! command -v bwrap || ! command -v zstd; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap zstd
+          fi
+          test -d /run/user || sudo mkdir -p /run/user
+          bwrap --unshare-all --ro-bind / / --proc /proc --dev /dev -- /usr/bin/true
+          archive="$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+          curl --fail --silent --show-error --location --retry 4 --output "$archive" \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $archive" | sha256sum -c -
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          test -x "$toolchain/bin/lean"
-          echo "$toolchain/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
 
-      - name: Verify the proof with bundled dependencies
-        shell: bash
+      - name: Verify the installed SDK and all stock checkers
         run: |
-          python3 scripts/verify.py
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
+          set -euo pipefail
+          lean --version | tee evidence/lean-version.txt
+          python3 scripts/sdk_check.py "$RUNNER_TEMP/lean-4.36.0-linux.tar.zst" | tee evidence/stock-sdk.txt
 
-          receipt = Path('verification/current/checks.json')
-          checks = json.loads(receipt.read_text())
-          if checks['native_checks'] != 'pass' or checks['dependency_manifest'] != 'local.json':
-              raise SystemExit('The proof did not pass using the bundled dependencies')
+      - name: Fetch pinned dependencies and build Boffa with the NF corollary
+        run: |
+          set -euo pipefail
+          mapfile -t modules < <(awk '$1=="import" && $2 ~ /^Mathlib\./ {print $2}' Boffa/*.lean *.lean | sort -u)
+          test "${#modules[@]}" -gt 0
+          if ! lake exe cache get "${modules[@]}" >evidence/cache.log 2>&1; then
+            tail -20 evidence/cache.log
+            echo "::warning::Compiling uncached dependencies from their pinned sources"
+          fi
+          lake --no-cache build Boffa 2>&1 | tee evidence/lake-build.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          packages = json.loads(Path('lake-manifest.json').read_text())['packages']
+          with Path('evidence/packages.txt').open('w') as log:
+              for dep in packages:
+                  p = Path('.lake/packages') / dep['name']
+                  revision = subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'], text=True).strip()
+                  if revision != dep['rev']:
+                      raise SystemExit(f"Wrong dependency revision in {p}")
+                  print(dep['name'], revision, file=log)
           PY
 
-      - name: Upload verification receipts
+      - name: Recompile at trust 0, audit axioms and run lake comparator --paranoid
+        run: |
+          set -euo pipefail
+          bash scripts/replay.sh 2>&1 | tee evidence/replay.log
+
+      - name: Replay all safe project declarations with the six stock checkers
+        run: |
+          set -euo pipefail
+          bash scripts/replay-modules.sh 2>&1 | tee evidence/modules-replay.log
+          python3 scripts/receipts.py
+          git diff --exit-code -- Boffa '*.lean' lean-toolchain lakefile.toml lake-manifest.json comparator.json scripts
+          {
+            echo '## Lean 4.36.0 verification passed'
+            echo "Commit `$GITHUB_SHA`"
+            echo
+            echo 'The 15 frozen statements matched. The deliberate mismatch was rejected.'
+            echo 'All six stock kernels accepted both the comparator solution and the export of all safe project declarations.'
+            echo 'The optional test of the entire imported library environment is outside this run.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload fresh verification logs and receipts
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: boffa-lean-verification
+          name: boffa-lean-4.36-paranoid-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
-          path: |
-            verification/current/checks.json
-            verification/current/source-sha256.json
-            verification/current/build.log
-            verification/current/kernel_axiom_audit.log
-            verification/current/entry.log
-            verification/current/signatures.log
-            verification/current/frozen_components.log
-            verification/current/semantic_checks.log
+          path: evidence/

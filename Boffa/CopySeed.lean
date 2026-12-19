@@ -210,7 +210,7 @@ theorem cover_mem (C : ZFSet.{u}) (hC : C.IsTransitive)
   | colors =>
       obtain ⟨x, rfl⟩ := ZFSet.mem_range.mp hy
       exact .orderedPair (.vertex x) (.old _ (hcolor x))
-  | empty => exact (ZFSet.not_mem_empty y hy).elim
+  | empty => exact (ZFSet.notMem_empty y hy).elim
   | singleton hx =>
       have heq := ZFSet.mem_singleton.mp hy
       exact heq ▸ hx

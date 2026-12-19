@@ -15,10 +15,10 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let mut theoremCount := 0
-  let mut declarationCount := 0
-  let mut safeCount := 0
-  let mut compilerCount := 0
+  let mut theoremCount : Nat := 0
+  let mut declarationCount : Nat := 0
+  let mut safeCount : Nat := 0
+  let mut compilerCount : Nat := 0
   let mut used : Array Name := #[]
   for (name, info) in env.constants.toList do
     if (`Boffa).isPrefixOf name then

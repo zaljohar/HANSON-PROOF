@@ -1,0 +1,6 @@
+Main 0
+FrozenComponents 0
+SemanticChecks 0
+Signatures 0
+Audit 0
+{'BOFFA_DECLARATIONS': '10622', 'BOFFA_SAFE_DECLARATIONS': '10578', 'BOFFA_COMPILER_ARTIFACTS': '44', 'BOFFA_THEOREM_CONSTANTS': '8065', 'BOFFA_AXIOMS': '[propext, Classical.choice, Quot.sound]'}

@@ -61,7 +61,7 @@ variable [LinearOrder Index] [WellFoundedLT Index]
 omit [WellFoundedLT Index] in
 theorem predecessor_small (hκ : κ.IsRegular) (hIndex : Cardinal.mk Index < κ)
     (i : Index) : Cardinal.mk (Option {j : Index // j < i}) < κ :=
-  option_small hκ ((Cardinal.mk_set_le _).trans_lt hIndex)
+  option_small hκ ((Cardinal.mk_subtype_le (fun j : Index => j < i)).trans_lt hIndex)
 
 /-- The recursive lower bound is defined even before compatibility has been
 proved. Regularity alone bounds its domain. Induction subsequently proves
@@ -154,7 +154,7 @@ theorem meets_dense_family (hκ : κ.IsRegular)
     (D : Index → SmallBits κ Coord → Prop)
     (hdense : ∀ i, Dense (D i)) (hopen : ∀ i, Open (D i)) :
     ∃ q : SmallBits κ Coord, Extends q.bits p.bits ∧ ∀ i, D i q := by
-  obtain ⟨order, wf⟩ := exists_wellOrder Index
+  obtain ⟨order, wf⟩ := exists_wellFoundedLT Index
   letI := order
   letI := wf
   exact meets_dense_family_wellOrdered hκ hIndex p D hdense hopen

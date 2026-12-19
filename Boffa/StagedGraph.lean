@@ -76,16 +76,17 @@ def makeRaw {Color : Type u} (n : ℕ) (c : Color) (F : Finset (Earlier Color n)
 
 @[simp] theorem rawColor_makeRaw {Color : Type u} (n : ℕ) (c : Color)
     (F : Finset (Earlier Color n)) (k : ℕ) : rawColor (makeRaw n c F k) = c := by
-  simp [rawColor, makeRaw]
+  exact congrArg Prod.fst ((stageView (Color := Color) n).apply_symm_apply (c, F, k))
 
 @[simp] theorem rawTag_makeRaw {Color : Type u} (n : ℕ) (c : Color)
     (F : Finset (Earlier Color n)) (k : ℕ) : rawTag (makeRaw n c F k) = k := by
-  simp [rawTag, makeRaw]
+  exact congrArg (fun t => t.2.2) ((stageView (Color := Color) n).apply_symm_apply (c, F, k))
 
 @[simp] theorem earlierNeighbors_makeRaw {Color : Type u} (n : ℕ) (c : Color)
     (F : Finset (Earlier Color n)) (k : ℕ) :
     earlierNeighbors (makeRaw n c F k) = F.map (earlierEmbedding n) := by
-  simp [earlierNeighbors, rawParents, makeRaw]
+  exact congrArg (fun t => t.2.1.map (earlierEmbedding n))
+    ((stageView (Color := Color) n).apply_symm_apply (c, F, k))
 
 theorem makeRaw_tag_injective {Color : Type u} (n : ℕ) (c : Color)
     (F : Finset (Earlier Color n)) : Function.Injective (makeRaw n c F) := by

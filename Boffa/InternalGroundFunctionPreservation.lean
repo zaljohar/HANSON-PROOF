@@ -74,11 +74,11 @@ theorem realize_checkedForcingFormula (hZF : ZFModel E) (hAC : Choice E) (I : M)
     subst τ
     apply (realize_translate (representation hZF hAC I) p a
       (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mp
-    simpa only [map_tripleEnv] using hφ
+    simpa only [map_tripleEnv] using! hφ
   · intro hφ
     refine ⟨check hZF (empty hZF) x, check hZF (empty hZF) y,
       ⟨isCheck_check hZF _ _, isCheck_check hZF _ _⟩, ?_⟩
-    simpa only [map_tripleEnv] using
+    simpa only [map_tripleEnv] using!
       (realize_translate (representation hZF hAC I) p a
         (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mpr hφ
 
@@ -145,7 +145,7 @@ theorem simultaneous_old_values_of_witnesses (hZF : ZFModel E) (hAC : Choice E)
     have ha' : Realize (relation (atomic hZF hAC I) G hG.filter) a
         (fun i => nameClass (atomic hZF hAC I) G hG.filter
           (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b i)) := by
-      simpa only [map_tripleEnv] using ha
+      simpa only [map_tripleEnv] using! ha
     obtain ⟨p, hpG, hp⟩ := (truth hZF hAC I G hG a
       (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mp ha'
     exact ⟨p, hpG, (realize_selectedFormula hZF hAC I p a b x T).mpr ⟨y, hy, hp⟩⟩
@@ -181,7 +181,7 @@ theorem checked_forcing_sound (hZF : ZFModel E) (hAC : Choice E) (I : M)
         (nameClass (atomic hZF hAC I) G hG.filter b)) := by
   have h := (truth hZF hAC I G hG a
     (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mpr ⟨p, hpG, ha⟩
-  simpa only [map_tripleEnv] using h
+  simpa only [map_tripleEnv] using! h
 
 noncomputable def groundEmbedding (hZF : ZFModel E) (hAC : Choice E) (I : M)
     (G : Set (Condition hZF hAC I))

@@ -1,0 +1,22 @@
+{
+  "Challenge.lean": {
+    "archived": "a9a4d1665a22901e9803b68a85afe4f1176c6c2c64195bde988f0f19f1d945a4",
+    "ported": "f3953b0bd5216432681156c995bc22d6df8d3de751578adda8ff6135856313da",
+    "identical_after_removing_old_shims": true
+  },
+  "Solution.lean": {
+    "archived": "98deb775bd8370b1f79dfcf51cb46bcd30b1296df88a9ddd4abe04ec0dafcf41",
+    "ported": "4104412cc50deca0e42474858dc7865763465fe903e29181f0683ff85158b0aa",
+    "identical_after_removing_old_shims": true
+  },
+  "ReferenceNF.lean": {
+    "archived": "f28a63f67c064c6dc090c93432a288af6cd9ff297918d34538041200e4b480f3",
+    "ported": "f28a63f67c064c6dc090c93432a288af6cd9ff297918d34538041200e4b480f3",
+    "identical_after_removing_old_shims": true
+  },
+  "comparator.json": {
+    "archived": "9ebc34a9ee90d54500d4bdfe662c7eb07b7e1c81e9704b7ef6336080a67d9bfe",
+    "ported": "9ebc34a9ee90d54500d4bdfe662c7eb07b7e1c81e9704b7ef6336080a67d9bfe",
+    "identical_after_removing_old_shims": true
+  }
+}

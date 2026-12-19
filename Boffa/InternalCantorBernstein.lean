@@ -98,7 +98,7 @@ theorem exists_split (hZF : ZFModel E) {A B f g : M}
   obtain ⟨C, hCraw⟩ := hZF.separation 3 coreMemberFormula params A
   have hC : ∀ x : M, E x C ↔ E x A ∧ ∀ D : M, Closed E D A f g → E x D := by
     intro x
-    simpa only [realize_coreMemberFormula] using hCraw x
+    rw [hCraw, realize_coreMemberFormula] <;> rfl
   have hCA : Subset E C A := fun x hx => ((hC x).mp hx).1
   have hclosed : Closed E C A f g := by
     refine ⟨hCA, ?_, ?_⟩
@@ -114,7 +114,7 @@ theorem exists_split (hZF : ZFModel E) {A B f g : M}
   have hD : ∀ x : M, E x D ↔ E x A ∧
       (Seed E x A g ∨ ∃ u y : M, E u C ∧ Rel E f u y ∧ Rel E g y x) := by
     intro x
-    simpa only [realize_splitStepFormula] using hDraw x
+    rw [hDraw, realize_splitStepFormula] <;> rfl
   have hDC : Subset E D C := by
     intro x hx
     rcases ((hD x).mp hx).2 with hs | ⟨u, y, hu, huy, hyx⟩

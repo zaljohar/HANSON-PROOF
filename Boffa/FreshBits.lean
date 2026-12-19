@@ -31,7 +31,7 @@ noncomputable def assign (hκ : Cardinal.aleph0 ≤ κ) (p : SmallBits κ Coord)
     rw [bitDomain_update]
     apply (Cardinal.mk_union_le _ _).trans_lt
     apply Cardinal.add_lt_of_lt hκ p.small
-    simpa using (Cardinal.nat_lt_aleph0 1).trans_le hκ⟩
+    simpa using (Cardinal.natCast_lt_aleph0 (n := 1)).trans_le hκ⟩
 
 theorem assign_at (hκ : Cardinal.aleph0 ≤ κ) (p : SmallBits κ Coord)
     (c : Coord) (b : Bool) : (assign hκ p c b).bits c = some b := by

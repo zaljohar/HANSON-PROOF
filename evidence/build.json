@@ -1,0 +1,2031 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "manifest": "75b74e24e0f18b14ffa75373348d27bc8ef1477c01ea4c61366899f98c79f3ca",
+  "modules": {
+    "Boffa": {
+      "key": "63a3a4fc1bb839fb83b92787c5ed05668f1f647f50715c31738f5ff756256f4e",
+      "olean": "343357ca014bc5031d489f34fe6886eb51e38a13a42ee491f7b47b3bbef75647",
+      "source": "a686f406a1086b671cf7387b0f97ba54f69cdb9a57d5e2253d938c16c0728d93",
+      "warnings": 0
+    },
+    "Boffa.BackAndForth": {
+      "key": "3fe83bf9406bbb128424c37ab3b85198c18eb00a83ab63442beb3ffd6ef5fb50",
+      "olean": "43e40a1cec25de5d13fbdca66df8586f2ed708e878f219eb1118b0b87ba75298",
+      "source": "b93cbbe1cbc6c5ed0676b3641540337593327f4a62bec7964b5ee1a293549e3b",
+      "warnings": 3
+    },
+    "Boffa.BitForcing": {
+      "key": "55242337a029c85584988e0562e7bb9b7189f2fa65dcbf558160f8d8e8bfc6ba",
+      "olean": "9d04e5c3723ba4662fb6e5c46e0cac1cfe55718d4fdab2811bbc58a50cbb6ef9",
+      "source": "73fef6dd5c75490d12b58c179694c39e486c4d6c33be34605db06260aab70ce4",
+      "warnings": 0
+    },
+    "Boffa.BoffaConsistency": {
+      "key": "015ef47e8e8947bf24b2c6f48fd4d942c8994e225046b133081e9a4852d27aed",
+      "olean": "5e523658bd7ca5bf9fa4ce5088d1b6d91cb787235e81bfc4f1c18310602b5c6e",
+      "source": "4d2ca26a048cd359f4d3d52ed88aa3a9c6b6f20b19de24f72f27a7d5a62ad51c",
+      "warnings": 0
+    },
+    "Boffa.BoffaDiagonal": {
+      "key": "83ebe073c2ae0db05c1671de1819d42f85a3ada979c434a5c070c9a6e6600f3f",
+      "olean": "be5792f70d25296ee2e4b512485f725d91095a3ca5d1635d6a110cdb54ad2f0f",
+      "source": "40b3c4129c1b49a9d2f3ac7377632e785c3597ea88a20f920896ff08d18cf79e",
+      "warnings": 0
+    },
+    "Boffa.BoffaForward": {
+      "key": "c6e00d4e36f1e3ffc2c8e8f9ed07c62e88556757b23c128afa25a81086920e1d",
+      "olean": "6d02e9581ede3df6d85399c239fb1236243da9facdcd0cdbe43dd65d05998f50",
+      "source": "4a80a5c3b860b5c511ee007efb37e13c02242caa0d0e25f2de5cb68bc47cf45e",
+      "warnings": 1
+    },
+    "Boffa.BoffaGraphUndefinability": {
+      "key": "2c739dc10612d1618b416a8a65481fe7dfbbe3a40e317568005c4ec613fde6a3",
+      "olean": "8dfa2c0a6442920ea75ade7ee5955fd2d294da98ee98cad9c5357b7532d04eb4",
+      "source": "4e6618d454b46bb30de2373e41fce7ff7520785b5f033278d4ecbacb72c8eccc",
+      "warnings": 0
+    },
+    "Boffa.BoffaScottOrbit": {
+      "key": "06678b43e3be7584781d938c3a427371e0ab6f401d25676523b03dc42d02b844",
+      "olean": "d9167512e8a21e0e8ad43819b92f73864042887742b573761acb41cda2738794",
+      "source": "bef7bacc08e105893d4e136606ea04b16d7eacf835c6677e395f4c00550d7c39",
+      "warnings": 0
+    },
+    "Boffa.BoffaTheory": {
+      "key": "f47f172d7940e3261cc5fa12569d19a7be7aa2acca42f544c7090bdccaab33a2",
+      "olean": "a48bed7dc0efc92b43882e49e751a941dd44ce72056c81b3125d68b922a55460",
+      "source": "a794dbab02ab1b7b28bab80f44a455848cdf7478c1c2ceb50218eab689c3a9ea",
+      "warnings": 0
+    },
+    "Boffa.CommonConditionStabilizer": {
+      "key": "e4c712f9884ab2406020ffb822f12a176dbb3baa3d69e216b8eb9ef2e4c5873d",
+      "olean": "86b719065851276d84f9d231f29fe9c59498c9b91941a58f8f22ba578ad248e5",
+      "source": "ed78ac127e6d016b782c0a60039ae40454c042cd0cc31fe4db527fd15ec5eb0b",
+      "warnings": 0
+    },
+    "Boffa.ConcreteHierarchy": {
+      "key": "0c6a310ca02030f4ef4a5088765db6705838b4e49f16b413e72bd1e889ebb52c",
+      "olean": "965dace123d03f7a2c3598a010739d6d6f9d8a765bac06913291fd6058e14226",
+      "source": "98ea0d77db30e8cf57acdb564616fe67c7649a89aca8385135cfed723bd60cc6",
+      "warnings": 0
+    },
+    "Boffa.ConstructibleCopy": {
+      "key": "3e3f0d89a3b63d9bb7fb1a1415573838a22b472336c07203ddbca162da35c13f",
+      "olean": "370fae9aef3971afda3d5e56d8a803b328e6192a2dbd4746a86d445e37deaf0b",
+      "source": "4984edbbce054bf73ea3c88c773e828891159ecc5257bae7bccd05c7c3fd258e",
+      "warnings": 0
+    },
+    "Boffa.CopyEvaluation": {
+      "key": "41694bd8d66add07837404c0237ae3661bb65cf022f285aa544ac437aec9008b",
+      "olean": "37ff51ae15c6d4803640849055bbb10be51796b500cc1ba5e549d879d6f15508",
+      "source": "6f2b3a496f7c63d4c4cdcf2376ca675201150800551b867153cb47cea3674453",
+      "warnings": 0
+    },
+    "Boffa.CopyNames": {
+      "key": "e35d7584962881fe28ec849ded38d2b58f7c1e3699a8dc02f02c0495cde4d77c",
+      "olean": "feb8ac9fcf91c5d94eacf54fe42327890f21fb135cf4799413860f1ad39c3a39",
+      "source": "b463e40f4e4eb47873d885dfe1b9e8f0d221ae4dc49f6e5e131bb8c794bd9477",
+      "warnings": 4
+    },
+    "Boffa.CopySeed": {
+      "key": "8419e12b7a573d8be898a3a9f9ca8b6da0ad71dbb2eec92076b2ff85efce6517",
+      "olean": "906a7baafef41e86fc6ddf484fdb7fb4be9134b40f030db23bb2da36782466d7",
+      "source": "3e268ecdb04e2065f4cfa2ea04c410c1efc03b193467b958fb74e46b980ecb51",
+      "warnings": 2
+    },
+    "Boffa.CountableAutomorphism": {
+      "key": "0cfed9086cce00895f9f85131710d269ae441e82537414a6432a0913065b0f81",
+      "olean": "ecc60f9377aef01e6aa6e6c5a9e8d6976c73b6505119a5e21dd0726fcc71dec1",
+      "source": "d27d851dc0078aa52b5d5852f665af5493de1c6f7569d3523f215ec01c74a468",
+      "warnings": 2
+    },
+    "Boffa.CountableGeneric": {
+      "key": "ce9fa0fc646672992f2c5bd22055e5d818d5a060db6b477eeba6ccec4effe517",
+      "olean": "6a2321051dcb9876cebac1465ddc746fc62369dc04f59cfb28803312927331d6",
+      "source": "30249856679f7b97ee48b0cbbd4f1aeda33a1bd6c9f7d1351e3456f96a58117f",
+      "warnings": 1
+    },
+    "Boffa.CountableSyntax": {
+      "key": "41806a5588147d2d1e9ec469c58eaa177dc21ae04511d8c2f48c1b84318e7d27",
+      "olean": "d84dcbf0c0a30790bc966ce87cb7f1b5ff64d2cc98dbf2218e11baa8211ff515",
+      "source": "e39a577c945f39407249682bf1544762078e0102e74ba66c3a349d1e2b282d87",
+      "warnings": 1
+    },
+    "Boffa.Displacement": {
+      "key": "177903f15beb0bf2bc0ee60f09ebe78e34a40de1a596ddde1f26c02fb1645c88",
+      "olean": "631bbec481d15faae0f4305ef91b9cf47cd546400969cfaadbefd9fe9415276e",
+      "source": "40f9764087cd78039514aeeb30fe52d3ad0cacb7048f07161bacb3dad1359fc9",
+      "warnings": 11
+    },
+    "Boffa.Elementary": {
+      "key": "c5ee4afe2401ac1031d1c0cf32187efd8c873281b09e1a4c9cc2fc03a97bad14",
+      "olean": "4deabd3d2f1df033d339ef75e775154b60b73b1e5cdb7a28ba6a64dea1dd1776",
+      "source": "6cd08a702dba01090394d80abb5786de3121f7b6a257e371dd18295898a00e23",
+      "warnings": 0
+    },
+    "Boffa.FiberPermutations": {
+      "key": "1b6df86801a6d9b48a67afc68b25248d9e7fecb8e7c2c69f2d362b9816628401",
+      "olean": "06920e49975bad9bd3528dd8fd2e8fe2e607da1e84fe7d99f5bd3ac43a7bd9bc",
+      "source": "df95ff133581f60c047240ae407cdf5d35841bded6464d1bf62924ec34f3eb95",
+      "warnings": 0
+    },
+    "Boffa.FiniteEvaluation": {
+      "key": "9311cba468856429f862a128725bfd435494bfb27820a0d4d3388b384713f768",
+      "olean": "82822a9beef231fb0a89352c431e83a0913606d0882ff593383cf8776b05b93e",
+      "source": "0c74c2989bff45c975dbe0005d08f8b6dd77b4f41b615ad5e2ac531af1e89f5c",
+      "warnings": 0
+    },
+    "Boffa.FiniteNameGenericTransport": {
+      "key": "d90018a3fcc8a63b8038b6c9d15c0bcaeaf94d29a341b128257ac7d7135c5803",
+      "olean": "7b16aa6a5e0eff9fa30963f545b1586f049e5affd774c3778542d14dca557e63",
+      "source": "d3babfafdea37f28bde6abdaf811e685a6cbaa85aac9c867bdc291bb6493a3b0",
+      "warnings": 0
+    },
+    "Boffa.FiniteNameInterpretation": {
+      "key": "527cc6ace6d004b6495a413601907dcf7edd99b2d8b6cc8d4369c3b50e77d356",
+      "olean": "23964d627a8007b256d108adc4e234e4311a86119ca484ce4de45f9103719a2c",
+      "source": "1542bfaf6b67d24ffa33544ca853541f14bb5fff100d9d21f827d461f800397c",
+      "warnings": 0
+    },
+    "Boffa.FiniteSupport": {
+      "key": "589367dacf37bf727330beda67534d7958c6e820f5e52557c6b03a2b801cb922",
+      "olean": "7f3c46c1e33503ebf13753ca622712a80ab1b0b8017569e74ab8ae6cd2829e94",
+      "source": "ac6c0fafdfd20352d77ebdcde911bc1572a0a42f5fafad6e3cb04d783d7ce9fa",
+      "warnings": 0
+    },
+    "Boffa.FirstOrderDerivation": {
+      "key": "bd804d00a75c44e3d794d789d50394af6c3e7cca599cd38b8eb736ec93c5d77b",
+      "olean": "d8790a9b5d4699fc3b1a05f65d0c5f631e3831b7fbfeb589a22b842ce85cdd6f",
+      "source": "0eb73f60e26bff362ee9db0da0841020bab50cb351188cecc9cd5bd29ce177b0",
+      "warnings": 1
+    },
+    "Boffa.FixedRowEvaluation": {
+      "key": "5fd3fd3c2359efe72440b1ae7d623900a07b42720789f217c01e9d8c41bdc45e",
+      "olean": "447c0c25983f2a0799bd23f8481f70e2eb1544fe50eb0b097e76788d7dfca8d9",
+      "source": "8e65ff3e1c4af4f17ec7c8fa57d68a6a0fe550b19aabe261d649bdde5e41c184",
+      "warnings": 0
+    },
+    "Boffa.ForcedUniqueOutput": {
+      "key": "07cf788c453ede366e1c00f47b51697c424366b05ccb9fb7fd7ab3d75a5c2c74",
+      "olean": "d46ebae8a01cc08206559952134b6102e92cad5e87661fba829e879b45a0af4c",
+      "source": "be0ae515ae0de1c3be6b17d4dbd2dfc4f9b84357f77ce623b1ff7bbb26783052",
+      "warnings": 0
+    },
+    "Boffa.ForcingClosure": {
+      "key": "d87ff4c2d5b9ef923aca85c9ffbf53b842fed5d7b31eb576c4de2436f1e4d202",
+      "olean": "8f6b4e6676ee55fcd0d9aea62a6ec3a90aaec0dcc8a481c522a93b8a28fe9e08",
+      "source": "04e2a01cbf8bdfd1f1b12f0ff6e7262299a9fdc82ae552f659e70b951d20cb55",
+      "warnings": 4
+    },
+    "Boffa.ForcingConditions": {
+      "key": "1bdbda95e72da25c646af5ef5778720c3a709ddff5e5fee8ba324b0a73a638d8",
+      "olean": "2fd034237d99409f567f6d8ec570d6c935be0f2da87aeb6b66fd7740745939d9",
+      "source": "3d2d8d58b4ea07b0f11cb6a11b521ed1d413bd9ae1deb2ef363d20db95180774",
+      "warnings": 1
+    },
+    "Boffa.ForcingDistributivity": {
+      "key": "9b31ccf8f572fce8642a68af768005336a8700eb6ccce468d8391ed585d3ea6f",
+      "olean": "99c64180a1049f893934d48f2a300e9d982565262449fc863a619d7334c41285",
+      "source": "e71b7299314c7e9c8c0db201391868a8cc064abd4a4dbccd83091824b27e9eb9",
+      "warnings": 2
+    },
+    "Boffa.ForcingFormulaOperations": {
+      "key": "bc642f4447d19d163e0e8d8c135fb2e9cab26966c3a69ce104892b96f49cc0fe",
+      "olean": "8d174ce4716fba375a99942f44ebcc3f0846bcdbb32688366975e036640217aa",
+      "source": "834c83fbcb6c43014c0fbd375130aa512007b74c20482cf733da66c73efdf48e",
+      "warnings": 0
+    },
+    "Boffa.ForcingPullback": {
+      "key": "eb5cc41ed98294e1d79ceeb83f953c230a8aeb05280676cb9ddbfc8e9cf00ffc",
+      "olean": "e64d99cb59df3bb787dea42030142c1343946d86928f2a1d64be3c00521ae4ab",
+      "source": "22e8b1d2477a0609773e704ea94af45a07f40ea6781c510459294e70e7e3be64",
+      "warnings": 0
+    },
+    "Boffa.ForcingSemantics": {
+      "key": "a941c566c2ccb4398d0508ee71d01b0ecb0aa438d9ded602b5004e02f1cd6a7e",
+      "olean": "36d33c9f3d6e125dc30f1eb0e832aa92ff7d2bb541ff1c4e1186c8026e75c57d",
+      "source": "251e648d21b758ce7cf31349f287dbad2f4749c44c69e4bee10fe26d5729af9b",
+      "warnings": 0
+    },
+    "Boffa.ForcingSymmetry": {
+      "key": "90bb79cd6bbddfa90be743f080c361916772acd2ee31aed0013625fc261102af",
+      "olean": "b39fd11e410535b4f690bda1a3610ea49110c97a707a524c562c43e2dfeb2d04",
+      "source": "b5295ce61e8379ae333ca3388b4a8663565bab5913af2768d7dfeb9dc6840ad0",
+      "warnings": 0
+    },
+    "Boffa.ForcingTranslation": {
+      "key": "5ed2649273a89a4d04aa7f05377931c36bc0d1281e57de4dd037aa4e55f775e1",
+      "olean": "f8c34d6222ee91d5a5bcd74ad4997b62fd9f7ebfeed40a6d8498f11a29dfd818",
+      "source": "cabcddbfaa8b8a27fd475b6d5986ddfc38cde1c3a320b4601451263c67cba8f0",
+      "warnings": 5
+    },
+    "Boffa.ForcingTruth": {
+      "key": "abc56c1c33085b6f43dfda6b19082d0d8d667bab45692b2f070867d3844c9da1",
+      "olean": "ca000fdb41e44c12216ba01a51def15d5f45ef6e43346db9209c7e93fd0beb05",
+      "source": "c76ff16b3be0fcf0bae2a31c7d04c3f0a60d1ab95f2ff0a10a1e229431c47407",
+      "warnings": 0
+    },
+    "Boffa.FormulaOperations": {
+      "key": "7555864883e6b1146eac2eb6f534b15bca3a903ae3e0973d3624c4f90273a862",
+      "olean": "5ac39a2db5778020226c46347e190cbcbb516fdde8528f5ebb93a0d642c6e5a5",
+      "source": "7eb407c1f735daa5430eac027400817d16f03f6a22cbe1896c893b86a182e057",
+      "warnings": 0
+    },
+    "Boffa.FreshBits": {
+      "key": "464ee89bec098a0666d1b3f26ef2565c8bc5c78672e16652ad4ae36ec9c84e02",
+      "olean": "7d2ad2f1770ed5d137891f6c99a3b7268685529f9b120e762c961ae19704bdf3",
+      "source": "b32de376996a51f59a183c90047c13c2dfe4cc7c43f879158cd2aa816bc09de8",
+      "warnings": 1
+    },
+    "Boffa.GeneralFilters": {
+      "key": "2d255a9c82721480cb0404ddd664690a6c5b8af3ffdac70d14e59427efd6fa03",
+      "olean": "7d7e85dbb2f45b31c1c05518dbe0f3d036be008eba004b32878943d1b98ee1ff",
+      "source": "cc4c583c71e5d909c29749e86db15dbb2856982ebec0d95009a5a20b48afee7d",
+      "warnings": 2
+    },
+    "Boffa.GenericCopy": {
+      "key": "61c9ed125e5e29b452a06d36d533df44f8f37786c35e3d51a99604e9f3b82af3",
+      "olean": "3e1a4ffae84f5f55eb83092ab7fd24b90939cf6d4e4a8e9829c14ca523768e85",
+      "source": "10cb1f9a1b63e459901c4ed1513897140218968f61ae877851facbcab500f4c2",
+      "warnings": 0
+    },
+    "Boffa.GenericQuotient": {
+      "key": "d1549262c4fd5f6eb301cfd1587bb0974edba6a2b26b828b59142248741c74c9",
+      "olean": "3f22bf254e827b7c158eafe333c69170ea622f2c156059ebd66630c974062d0d",
+      "source": "528f8906d298d6b54a6ee28d914bdcb17df710f5a7c1255855ed5534b9fc7e50",
+      "warnings": 0
+    },
+    "Boffa.GenericTransport": {
+      "key": "1ebbaa2452080b6a790a718bdfae5695e66777636d7af924eb7f845a3c8250fc",
+      "olean": "841b0794264309517ba90ca638fbe99e7d88d42742472ce874eb031f67de6dd5",
+      "source": "1e823fc76aef5bb2d721744733890dbef1d4fe29de4cc70babddff5ca73f52bf",
+      "warnings": 0
+    },
+    "Boffa.GraphBackAndForth": {
+      "key": "54ffba78d4dc5d9d0cac5f0c32df15bb15ebff56add29e68a247abe5b85425fb",
+      "olean": "192ffef358ad7e26794e7b05de3445571a2b804ffac3c07c6f9aae7dad36d372",
+      "source": "0b08d5054de296e08276a501ced3fa737fc54921f678844495ad660a6425b38d",
+      "warnings": 0
+    },
+    "Boffa.GraphCoding": {
+      "key": "9b081295d6edc0c9d3e4a7a907804b5036b14a587e2e38539e605448d2cb34d1",
+      "olean": "2deb16feb05dbc121c3f4c2973d4c9759170eb52922d5f315976aa0f6812c5fa",
+      "source": "66be6c4f1facca9628d5d93e596bdb71804aeac5d3b809d541d12d7977e539fc",
+      "warnings": 0
+    },
+    "Boffa.GraphCombinatorics": {
+      "key": "6c5daa3a77df6cca3e33cbd6d6b3fee769185489fc2e84c519f9081ded3a4b59",
+      "olean": "015299c3c7fe332f2f415ecae7112ba6566b02e1391458a14da8c1b3956b5cfc",
+      "source": "356904b668c7131b75a306df551561b3b9e6a5b3987eb34b167c2eecb449f2fa",
+      "warnings": 0
+    },
+    "Boffa.GraphHomogeneity": {
+      "key": "e161f81983bdf68661f2700c10c41db78a31305e0d1c044484fb874f9f1aa0e8",
+      "olean": "742f599727bbf10469da3d94d53f86e233e36decb9b7b6e7c0c5363ff096bbfe",
+      "source": "a2749e68d5e5251f50aac5d27087dbf994310604342b8f2c55c9d978274ea7e7",
+      "warnings": 1
+    },
+    "Boffa.GraphMaps": {
+      "key": "21790d11d05b172670b7c9fc4c2b9d81edda3167348173ae7e8ae8c86a4bbce5",
+      "olean": "3c2ab86fee518d18e42dc8fa7b5d53b25ba73613e9a7d9228183a83d3ad89235",
+      "source": "581c4c3ca39e27a10f531c1eb3adb355c66201585197492b36a80ac1a24d3447",
+      "warnings": 0
+    },
+    "Boffa.GreatestPostfixedTransport": {
+      "key": "e4ae6896c6223cce0212cb2ddd45de779529b9f79bd2796ac76eb0e18deb3431",
+      "olean": "e58c45d9d5fbcb8305f8fc1a36e5897e8c7ffdae1be1e675039423cff2537769",
+      "source": "2161b511a420e6a479b63465ab06bd152fd8d73592757d28729ff5812a41b139",
+      "warnings": 0
+    },
+    "Boffa.GroundForcing": {
+      "key": "808b69dcc3b15dc823e24585d975b7cd0af814e64e00335fadda65221abff6bb",
+      "olean": "60409b623c390434e2f51e011bc6daab5f340526e518f46b88b0d815d5973980",
+      "source": "5f0fad27d3095ef60afa389c6e161e6b23022ab173a07e7eaa3622c4f29e5066",
+      "warnings": 0
+    },
+    "Boffa.GroundGenericTransport": {
+      "key": "70122b8db8074b4de9e2855529519435a1876e157d4187f39e7c6bd9858da82a",
+      "olean": "cad359f1d66524d9b55ec12139ed4be38ae61e2b5ae8400030cebfc7229f80a4",
+      "source": "f984d569ba3da698375c2b44bfbb82c6d60c3f066bec6724819de3be3948268a",
+      "warnings": 0
+    },
+    "Boffa.GroundNameMap": {
+      "key": "088918241b57d3aaeb55f268a44b6e2b83c3d088fbdd34bdf04dceb1c33ae3a1",
+      "olean": "13f28ede007f399379d565a8e9419986577f64efc2aac5e522eb6bbd691bf576",
+      "source": "6a406c7d1f08a20846d5af032c3e046d44761189f8dd5bbb7864c4b71de0d13e",
+      "warnings": 0
+    },
+    "Boffa.GroundPoset": {
+      "key": "4f9b929b22a3469a24f843fca3d43e5d34dcec278f68b6cdf02487eff24bb006",
+      "olean": "55697d45c24230dd7f507dc39937402887043b91a2eb6a2129b0b68e788895f4",
+      "source": "5d1eb611a40e0363ce23dbfc133dd16f99bf0beac2c86d85c6dfcb3cc18409c7",
+      "warnings": 0
+    },
+    "Boffa.GroundSupport": {
+      "key": "d1543fc2384f1089fbd1c78b49966d89e9788218b799a1cf3cc2458732791290",
+      "olean": "0d04b68d4bf6709a4933864bda606c64520943fd625101063aaceb565280d84f",
+      "source": "82972aa0b752a816da7d5480b8086f8e300a45f390b08f0de970b6fe058b9775",
+      "warnings": 0
+    },
+    "Boffa.GroundTruthSet": {
+      "key": "04b863be790738a0c3123c4aefbe0b8343e5a65a914fcff28a6f3d0495921124",
+      "olean": "8999df340815de6b93d613b149cab0d2fc838894a523ef16f20a9673e566963d",
+      "source": "347a040b03b5e1198b8a940509365642beede817edf0a23f1e7a903746b96ab2",
+      "warnings": 2
+    },
+    "Boffa.HenkinExtension": {
+      "key": "270eb98bdb070c2575e29582786e75330458655917de756cfc4071970d3e10fb",
+      "olean": "e1013a4aa534da8ceb8a0bdb21635151601307f0cd875d814f356523de472504",
+      "source": "a5659d9f90dea800d7968dcec89799ce14e1548578462bf52be3130103bc5f79",
+      "warnings": 3
+    },
+    "Boffa.HenkinModel": {
+      "key": "f0d29c10896a9bd3b53572c81ab2fb4680436ab33379d1163109c13d22ff91eb",
+      "olean": "50f26f33ff100c13669667a0bc2a2290b8ab9576d51e2dfa8a90255caa58c9e3",
+      "source": "6fcdd8131f26c2a18c857b6fd0dfd95c409f535e9c6c465809348c881102ef38",
+      "warnings": 0
+    },
+    "Boffa.HierarchyEvaluation": {
+      "key": "663f9e6c051a071ff0e06c359502d6f49dff4e17f4da6f4113a1e181fa3c508d",
+      "olean": "2278017fe23bb6a78616afdb8c497f43099886802976d495a883b5915e2cae5d",
+      "source": "b9c207c44e9de6340a1333fe30e7fd1e2bf79090ce1f675164ab857df0be9d93",
+      "warnings": 0
+    },
+    "Boffa.HomogeneityBase": {
+      "key": "fc4341c7f014737d80b706b47115e58d0b07b6f1bd85869c938007044fc3143e",
+      "olean": "4539b69e967b08bcdacefa9b53b62327b00faf12ee7f1befa053485aa286ccba",
+      "source": "f57447b66b3775703b8c07cde168065fb10be4efd43cfd17a00328c8270cb083",
+      "warnings": 1
+    },
+    "Boffa.HomogeneityExtension": {
+      "key": "233941ebf7a717c2f4319b87951d0f276d9521f86fac82b828d5cfdd4300541d",
+      "olean": "4a864b76c60933773ab8cc7ccb670ebf05eafd083c202f7975055bcbda1f63b3",
+      "source": "93472fa04e152cf2a1d54f73702635f053297ef8deec6f8abed0410c31f8090e",
+      "warnings": 18
+    },
+    "Boffa.IndexedGraph": {
+      "key": "4d8db07da4da76e0514873ee5d077ea4a85d1449e6413647b0311e80d472efe0",
+      "olean": "18360819f6180457d39d0d910985f0177bfec58e68ec9ceffdb3c00b113fef35",
+      "source": "99eec4e4ed6f0d41336cedc6c92ad8cfb051f0e0c3e8a8b58941a940bdfdce39",
+      "warnings": 1
+    },
+    "Boffa.InitialEmbedding": {
+      "key": "be9673ef89f61dc03144a6101009c93c07b1a9c577e7e9cfb574dc149efe178b",
+      "olean": "13fc7d1c7a39b0fb3d51ed16063b3678afa284141048a5559e5b4ed27cd814b3",
+      "source": "95db3e66017ae8717d2ed412964c9ec76164f003044e41a4b166d78f3005a18e",
+      "warnings": 0
+    },
+    "Boffa.InitialEmbeddingCodes": {
+      "key": "f77bcb0e8fbd4d2f904bd70abcb63e30967d2e1655512b5984587894c9603109",
+      "olean": "ee463b9515262be92e1b0c8700fb7d77a9e2a3bb24e1100eb285b40e7a05d990",
+      "source": "fae98eb3030292f8624300020005615d0cb2250c6c139af57e4a485db90f8dac",
+      "warnings": 0
+    },
+    "Boffa.InitialEmbeddingNaturals": {
+      "key": "600a1b96c79af63863f1a30fd327fd8b8f1f2db24c581ad9636eb5976fd9ff51",
+      "olean": "e14d8bf6e99e0fb65f0c8e75b1b5375699517a7ed5732a89e36ca6cb1ebee77b",
+      "source": "0c33556c969867c2c94857c3b1f667cb892fe958e6557aefe51a132dcf5684af",
+      "warnings": 0
+    },
+    "Boffa.InitialEmbeddingTermCodes": {
+      "key": "e6165802a50effdbf15a5a00398fa413463fc8f50cdf22808fe0bd89aa4fb93b",
+      "olean": "5aeac3ed744404519c7088d1ea5be7853830b2a2accac680e86dbff9a3854de4",
+      "source": "df4cb0624c10d145708e45f93068b22f939875815041998e910b0399b704ae18",
+      "warnings": 0
+    },
+    "Boffa.InternalActionLaws": {
+      "key": "a08db918b09813bc7bb11ad05c394dca6808a15616d18863a114433f7f4e6dd2",
+      "olean": "8a1b15252f8c012f1a8b43a07c67a8077b65215a9b04fda50be8cad8566621ff",
+      "source": "43679bc7999f8cdfd8f6258394726840e110474ce6976e9fec07d15c8ec1bced",
+      "warnings": 0
+    },
+    "Boffa.InternalAtomicAction": {
+      "key": "8e592f9d38631cb1c4eb8e545d91dccebf15a77e14fd6b34d06695979275f9f3",
+      "olean": "3efbd7a561d84d0245a672f585ea99056313386c0be8085b31354918d4e44c9a",
+      "source": "e9f508bc1b44421c56a6a8c21d8c207342ff5bb0e512e6dc1c624b62d52620f9",
+      "warnings": 0
+    },
+    "Boffa.InternalAtomicForcing": {
+      "key": "0507a2ceb2e202be607d4ecb42d16abee77e1523a39f5394e3579dc29b973449",
+      "olean": "9dd74904bb314698eadb4dd478b3d208689677ad507800a2c4d6ffa3d2d7da38",
+      "source": "5532fdf7a932e703b8855db2bcbe6491c7c2df73b4ad5f962c29d10eeb32a1a7",
+      "warnings": 0
+    },
+    "Boffa.InternalAtomicSymmetry": {
+      "key": "45cede56b79c5ebc757a9435e54306a298d0b74364c59bf052707611cbb21d8a",
+      "olean": "8d420ff7e9f4403f8e3db7a8d6f20c6edc1e1e6a1a629d1a3cef62dfc09c2499",
+      "source": "9e6924d51349caeff695cddc930b08938fa8e4907c14cf629f8851128de7f9ad",
+      "warnings": 0
+    },
+    "Boffa.InternalBinaryClosure": {
+      "key": "57cbd7eb5848e9fb89e09fcc4d5ec9def6404b9103e4afd69b77d7bf9448c3f6",
+      "olean": "b72f82f9d8f9d7140d1385b957526b6b2b5e781f3bae84823256f59ada8ebb34",
+      "source": "8867b13b177d9ec5cf1844e2274fa03dc76e7fac0a7fc190ef37d263c38432f4",
+      "warnings": 0
+    },
+    "Boffa.InternalBitForcing": {
+      "key": "07f865d3a3fb55d55a9489eef509f05b1be4ea3fbb8109260d11d2ff501ff1e4",
+      "olean": "2cdca4f0274881c0e7ffbab2c1325d9d4fea0403dfac00203d2a0fca4f987c6f",
+      "source": "d3f83912eb519c1db6fa0ac07a8677b266b05ac1232d7b0ef8ca1d76cc18aebf",
+      "warnings": 0
+    },
+    "Boffa.InternalBitNames": {
+      "key": "278bb3dc6540cb405f7ef8528a71f4795d86170627233e24c5fb0e152acd30df",
+      "olean": "55dc6f4abac905d7081edd7b773734fefd50c175580cbf3b128387932db370ac",
+      "source": "ff3480a9a48273e6b68260c614ad40777177063228f86ffbc478759ed6d97f0c",
+      "warnings": 1
+    },
+    "Boffa.InternalBitRepresentation": {
+      "key": "003c60896a99e8eede0c0dc0145731368a43ea29d9b60adc9d3000b4f4aeec59",
+      "olean": "c7bf0d69936da582d720314041c1cbed45720e6e78aa24d88a9a9635fde8f9ba",
+      "source": "1af0a545ff3770ef62f0301c7b8611c6adcacaa75f40c7ada98ce5e8cfa590ea",
+      "warnings": 0
+    },
+    "Boffa.InternalBitScope": {
+      "key": "3e3247ea8d813ac4641857a9412e82cfe9eb0f85f77ead327ed0d53bbaf584bd",
+      "olean": "d6fcb7dfa47e59edbf25aef001339993d917eebbdbc6ddb2c9d5c5f4176f6671",
+      "source": "ebed08377daeddcbd539ceb14ef4612a198cc9aa18c114d547dbe9124c62e15b",
+      "warnings": 0
+    },
+    "Boffa.InternalBoundedAbsoluteness": {
+      "key": "0976886f0d5f916e8da16dfd29eb29aff8d6f2a14faba6af30df11eb4b579ade",
+      "olean": "2b5fb9cf07986fdce4d7516b9ae4bec0100ffda955fab99b51af5d6c803b5364",
+      "source": "a7d8e56429ee82b532ba0fa41fdb03e4f8e1220fc975fe5518285e72aa939590",
+      "warnings": 1
+    },
+    "Boffa.InternalBoundedProjections": {
+      "key": "a3bd008c03c0211c2f51a70b7d8eb9cfecf22ed674193d0d85443b71af2ddd89",
+      "olean": "65e83ec58ff3772c67061042d7d1168e27834dac2917f65787e637160991e794",
+      "source": "77a5c99cddd562e0ddec4a5a97a8f75272e0e70a00d80c366cea5b2635d12933",
+      "warnings": 0
+    },
+    "Boffa.InternalBoundedRecovery": {
+      "key": "4fcde99e1c0293d5cd90dd14c0fd94ea45fbc0b11160adcde2074819c321c532",
+      "olean": "083f6e5ea3e158a262ac1560b7f60d17cc91fb3908c272a6bcc0c7b48bb70af1",
+      "source": "23e1e05ce24dce95e5b6cbe587400eefd0bf075544dcd3bb8a6c30b583063ea4",
+      "warnings": 1
+    },
+    "Boffa.InternalBoundedRecursion": {
+      "key": "049e6ac3f0f91942ba4cd0ad7edcf34df266803b1634c081d02f17a7daaba572",
+      "olean": "11aff50a8722a47a9836873bfc8c7e8d6049cfa0418178eb925b74c45633bf87",
+      "source": "31a71ee724a611e2a0c9b0f8ffcdc268f41138860efdf5e2023d2739c6d712bb",
+      "warnings": 0
+    },
+    "Boffa.InternalBoundedSetReadouts": {
+      "key": "88eab4a758cc679a9dd2e2c5ce71fb65fd1de61585e7525ae3db15b2a73df821",
+      "olean": "fd6483756d430440ffc595578e3cd85f204754f5118ec010568c9d8c223f6453",
+      "source": "062f10f44ce8ee8e5e72bca9bf4449540b7b2b5a80e861b2e5863c77cf6645de",
+      "warnings": 2
+    },
+    "Boffa.InternalCantorBernstein": {
+      "key": "f20d318cfe733dd601b710d107b4f16c81844673957ab1087d92df11fd4c9b97",
+      "olean": "84974a757abd79f9abed0f1bcb5fef0668dbcaa883372832f0a2af2c15ed8f4d",
+      "source": "9e18c35075b2e84f3b9925c7ada9211ca4cb15a0c462c14937d1983710908e38",
+      "warnings": 2
+    },
+    "Boffa.InternalCardinalProducts": {
+      "key": "787fb6094ec400ae28bacd31fbb85b2affee2f23498da8ef34be0940c73104bc",
+      "olean": "b4a976380dd5714d76551a115f1939ae5c3552bf9de62dd14d6c2a2d06644d4b",
+      "source": "a4bbf33b6a79f6982e0a90143ebb67a4cce2e24baefa3b1d71764c4b93a05ff4",
+      "warnings": 0
+    },
+    "Boffa.InternalCardinality": {
+      "key": "20c8f3b57f855e838942c5e39d9f7f94620cd0547959ea801f7192011e35543c",
+      "olean": "2e696955637c035f5c79f98dfdc3a9811161cd3378b0404496d9ee5b88f9708e",
+      "source": "7f010711761b6ec421b0c92dab86ef72cda113c6206b8c258f1b97d4101d28f9",
+      "warnings": 0
+    },
+    "Boffa.InternalCardinals": {
+      "key": "83126807395b79fd7c67e40a1e33a3a5b9e7770344ba666f55f71f461724728c",
+      "olean": "a25e6480879fdd24d1acbe0afc29879deaba4cdc6ba2de4ed06b3be4f0979c6a",
+      "source": "bd270cf5e95c2618393cdf55a23d55547f5178b2b6977ef140dd6f6516e5d878",
+      "warnings": 0
+    },
+    "Boffa.InternalCheckEmbedding": {
+      "key": "f91107e96abe131a156600c4843f7505f3a047f353c547c375ae81bfc0ea79dd",
+      "olean": "82fb5671d8626f0d71fad562451d9c248c85e346d58cb69842482bf22a62f008",
+      "source": "9204d1e73e0708cf92c542891897c362a1a8e79a71bada45e5ddb7b0e83f7b8a",
+      "warnings": 0
+    },
+    "Boffa.InternalCheckNames": {
+      "key": "3e8a7f1dbdb3a3c9467b137c0096b6dbd6976537f91a5955f6685a58ff8e85ce",
+      "olean": "229d37675f7ecb85c7e82dd5f7d25cd865a3192582413bfa67e61449ca47f4e7",
+      "source": "54873d4001394bfbc69fa52c9614c63126d838eadf19198b0e3f059219ee9458",
+      "warnings": 0
+    },
+    "Boffa.InternalCheckTransport": {
+      "key": "9e4f206f721af160772414e795209a0fd04b2e9c3f1f436761f787804493de23",
+      "olean": "ac9abe4acc85f3ad33dd21535234b99a42f9f4d0a4bc582972ffb135d25afdf9",
+      "source": "9a932154a4192cba9f0cfc4e74c850e77c6a93a6f8365f6ebe5cf5cc9564caa7",
+      "warnings": 0
+    },
+    "Boffa.InternalChoice": {
+      "key": "30194035d4bbbad9ea233a260e1db44826cfe720154f732562a5bf6e6b9fe91a",
+      "olean": "2d3d80ae545781c74a1f6a23fcef5a25be64cf950868d13224ad4c7f13f96229",
+      "source": "0c9eb658d6418c89e29283357135151c834d6ce246f1c64802b9278cc6a016b4",
+      "warnings": 0
+    },
+    "Boffa.InternalChoiceRecursion": {
+      "key": "524be354a42c4e6656fa8bfdb021c665ea515b27834f4b05dac5c3f3ebf51ab0",
+      "olean": "69a3c19049b53d26e247553bf3f37b81e0128809ba582a88daddd12a0a232429",
+      "source": "ca7bf7d480be4cdfd6704db4421d02d62d625077e9ec05ecea7c33f35f15bc4e",
+      "warnings": 0
+    },
+    "Boffa.InternalChoiceSelection": {
+      "key": "f7c9104ccd4c5dd2c90f574ce2843a3f62a417809d79630c657887a1b1a420a8",
+      "olean": "960afa8d93247a8f9205b55f108c480d757eb33e5ea6dffb3d54347ef6486233",
+      "source": "00cdb0ec5ab832965691a6508ae856ebb1e30681a5da082acdc2c7aa04cdae1e",
+      "warnings": 0
+    },
+    "Boffa.InternalChoiceWellOrdering": {
+      "key": "a7aeaa03037e7227388eb76595bc000965c3214e908ada44aabf205982b0181d",
+      "olean": "38b4d0d3fbb76f50b30e487f23c4b42db9cc3ce6e2238d8cc5d3e7a291936345",
+      "source": "e74bf42e70b3de4a7c4949adc57e8514d12e5dedc7e682aca2bfba464df90b53",
+      "warnings": 0
+    },
+    "Boffa.InternalClassRelativization": {
+      "key": "ce08775b4ee4083f8ddab20405528334d6d07aaff4d8281fb75f1aa620049c7e",
+      "olean": "02410a171c4d98a3dd16da589438b1ce7c64f4048188922c8cf897c8ca8ab5d2",
+      "source": "96cec74864e541a542e177e0e542eda43a60f5be68146fdfd5aa977be3cc442d",
+      "warnings": 0
+    },
+    "Boffa.InternalCollection": {
+      "key": "9a8703082611069a51c5c66104b3030d8551a865407b0f04c163aad1876c793e",
+      "olean": "e90d3db8751281895a709eada8e154d445c8f02c2f1741e10fd3629bd852e32b",
+      "source": "4678c27998a3666ea19b4a246533b08d9df26ef2ad709ef66e873f61a36d61e2",
+      "warnings": 0
+    },
+    "Boffa.InternalColorBounds": {
+      "key": "dbf47d4cea8927f5ab66d2f69e5087bd499b5ce6ab09891554a1d63b90b111a1",
+      "olean": "61b437c986d46d431b9fac89278f967a26557b5e2b8d9dc8b60ed92e58a6db00",
+      "source": "df22aaf44cdbe5bd85fa908e7b5264a5b2f2b11400e9c5d2143a4539ff340a47",
+      "warnings": 0
+    },
+    "Boffa.InternalColorCompatibility": {
+      "key": "9bda043b971e9968b3146a8a52091ef657b9270420e87dbc08d5d2ef45402f15",
+      "olean": "3a0033b1974db8825633d15ff19ca11410f3622bf1d2e280512c7007199c9090",
+      "source": "e9fa67af1c7d2d7233afb1b6dc8b1e1bd508b30f43349917134f7eac72d01020",
+      "warnings": 2
+    },
+    "Boffa.InternalColors": {
+      "key": "f0adb73063f52e8a3ea50d5df1185cf2d8d429935a6236da7e928ab2f6160722",
+      "olean": "ff3dbf7dd0157d5d01ef040883c547b7669487c4b5a6b2caa35cd111825d41a4",
+      "source": "cd8d2c7514925e85a89a3997d22edee8336b4c4a96202ca5d2110023db17b7df",
+      "warnings": 0
+    },
+    "Boffa.InternalCompatibleUnions": {
+      "key": "88453cfb34159e54a5b48c8df72dc4384f7eaa414a414386cd390297e5c24f33",
+      "olean": "5d201632ba49fbe5a550561e7f14172d863bcdc4b49df506677e761cc7585be9",
+      "source": "8f5d2ae17b1c575918a88f76376a32d3df64a2e91f67738f5f7f7183ff3ccd41",
+      "warnings": 0
+    },
+    "Boffa.InternalConditionAction": {
+      "key": "254542ffd97b6ece88f5fb6dcc23cbc9a9849d12a4f53f559acdcb3c2d485775",
+      "olean": "7993e3a4c4e0f6553ed5da45930467523b2bba1510c82272ed7e3b4a8076cb21",
+      "source": "d0a386183f3714d504ac761942399cc1f1bad093b1db1ff749807c219cbc1e84",
+      "warnings": 5
+    },
+    "Boffa.InternalConeForcingTransport": {
+      "key": "71f6036a1116b83cb6a1d69bf9f71d592008c0a18fcac21d69ffa553d5e4b1c2",
+      "olean": "daf5b6816c3de646fbf28ff4d28319f974387a97610f18c6649e4cbbcf240b93",
+      "source": "97f23f61bf93814466939c311d1cea68dc8b2fcbad22d2f033bea01949a539a8",
+      "warnings": 0
+    },
+    "Boffa.InternalConeNameComparison": {
+      "key": "a8b1a0603c487e7577f361c73fa99f22f8ba1ceead2e61092e739a0a4def59b3",
+      "olean": "6a79ad1a452d058d72a03d6d77a0263e94a1152319ee67cc249ce6632c997ece",
+      "source": "0f2b29a94f48760b4fffe056dee22b39806aeaafcc32842aa478eb297ce15473",
+      "warnings": 0
+    },
+    "Boffa.InternalConeNameTransport": {
+      "key": "ec62d70659c0318b760f314c5f96d9928f7a0a35f390e4c734c6b2a1f8879c98",
+      "olean": "c05237be2c57e8c4647fafeee26840724c78a7ec78cc0c36ce07a35ba3c13b3c",
+      "source": "5a672fbd6d2ff4713b55a36440bcf6cebbef7cb3b23125542845b68df4a06fce",
+      "warnings": 0
+    },
+    "Boffa.InternalConstructibleChoice": {
+      "key": "b6bde4cfd45229ec2eff4758adda114ae854d77e6e1f92d2bad03d366e5fa428",
+      "olean": "d4821bfb9e419385f3f482223a7f742296bedafe9f88f5751942b01614f27760",
+      "source": "2e0cc7616c650a555265d97a47c03f3b2037b9faef9674c2fd0bf5a5584cac02",
+      "warnings": 0
+    },
+    "Boffa.InternalConstructibleClass": {
+      "key": "f88c05d78b4dcf00505927d6a37dfc46053cbeb2c03bba312a38ac82935f41d3",
+      "olean": "f8ba25725aaf48986c607865eda612d52a1977cb536fd18ee1901f671ceb0060",
+      "source": "aafd0c261b5944875f2977ea86aaf524b5ba9075f574212bab8335d7367f4188",
+      "warnings": 0
+    },
+    "Boffa.InternalCopiedGraph": {
+      "key": "21bfda49e904e55939b396a475c15158379db12dedc179ecaeade7423f2487fe",
+      "olean": "5c9afd7e9bfb164c989e2bfc2c47aca033773bd863b5a9fe731a1875055515a0",
+      "source": "59df35ea1900dd7180625d523947f34e372a51a711a140e340340d9db34ff726",
+      "warnings": 0
+    },
+    "Boffa.InternalCopiedNeighborhoodCode": {
+      "key": "cfa3e5344c17a664c31ca8e9bff7a33049354cdf79729150b09f5f6e997fec7a",
+      "olean": "588119f593ac94d32baa3d568752cf02fd3a334350bf852abcf422e0a83ef6ed",
+      "source": "8d440a76aede30a63dd9a76dd3d6a14780079c23ce682e4f0704b4b1e270eeff",
+      "warnings": 0
+    },
+    "Boffa.InternalCopiedRecordDecoder": {
+      "key": "224a9779d49af7e5573d2782504f7c0c680e121df527c258fb8263ed9209abbb",
+      "olean": "a853545997be7c916d8440be1aabce4436b2dad424108902b8c084a175b45da3",
+      "source": "56fcbdaafedb668dbd5799049b12bdc59680296e8df18774462fb658551f8fa5",
+      "warnings": 0
+    },
+    "Boffa.InternalCopiedTuples": {
+      "key": "4dca8b3e38f049318e5fc69bf5d3d15a4eacf2280c0d1e3f04d886c9304c1f9b",
+      "olean": "3b7148d22b93a4aa915edd39e1e54535179d08c36b971734adfcfb206983992b",
+      "source": "10fdf642d55a3ab092ce12accc627774e2f7ce1771d6e306d74e6805a5c3e87a",
+      "warnings": 0
+    },
+    "Boffa.InternalCopyPullback": {
+      "key": "1f3f6d93e265b6460c6139dbe6dcb4ec09a2151c0eb914962ed12207cdb24326",
+      "olean": "f3ba91f40f41af0d823cbd4eaa755475fbb9f08867e3b8c40c9557531c88d183",
+      "source": "10b00b19b43d33927c128ce3ad817cf93c526b7693fc072952758ad769ebb9e8",
+      "warnings": 0
+    },
+    "Boffa.InternalCumulativeHierarchy": {
+      "key": "9a7887577124b19833bb2d1b707ee48f26b0aa6139e109a219b938342922b9a2",
+      "olean": "e93223f77954a31e6a1bd30769d0fadab4b73ff49952c29f5036916c765e5475",
+      "source": "67bc5da14b3f54028692702769be4d7a8bd410c2eede925dd15acdfd95177afb",
+      "warnings": 0
+    },
+    "Boffa.InternalCumulativeProperties": {
+      "key": "ce19644db1634d1ebebde344e0f72368a25d6353cd1f8aef2908eb5e6438eca8",
+      "olean": "4a83b07a37c6d47e2822ba62cb254acfc858607c0a28e6e4a8f77203144486f6",
+      "source": "a873821734d115584143119ad47ffeee531e428fab6444242deda09a109353d7",
+      "warnings": 0
+    },
+    "Boffa.InternalDecisionSequence": {
+      "key": "71ac10104d71404ebbcb9948d76b8269b1591adaa29bc436788f922855b64265",
+      "olean": "32eb4f21a121d347759b2af4ca2f70c1bf6bec20a2bfc2cee5906fbd585b2385",
+      "source": "3972358a19d73ae5dd984acb8f5655e8888ced3ce496f9b22cb808aa3bb58953",
+      "warnings": 0
+    },
+    "Boffa.InternalDefinability": {
+      "key": "70ce4c7e8fcef1321ae65d954b4367a119caba06ffd00c3a52138bb8ae3b4ea7",
+      "olean": "7035e9e9ef2867b4230fa7bcef1781f7cf8896910ac4319b4424407d82c52c7e",
+      "source": "5642cf16b5582cf3a0882e2008c36c9d0845e9408360c2f44ca8f600603e5592",
+      "warnings": 0
+    },
+    "Boffa.InternalDefinabilityAdequacy": {
+      "key": "d9e336e56337ef8bb0ceebd1b24973b44db9730ee703c8e838ca476564a63368",
+      "olean": "c1d6e694dd8aa8eca98d803dfca04d26b2261961e31388f3ee247b69483c1422",
+      "source": "da05d75fd92c513a082d96aaa76192a0e13da377e11c207574966a1a87b7ed7d",
+      "warnings": 0
+    },
+    "Boffa.InternalDefinabilityHierarchy": {
+      "key": "9bfc9497207d0d89426f39767e9d16cc77b9247f8dcb1894a49043021c13bb83",
+      "olean": "e0a963fd37a0e0f5e8c795483295ffb3a884abeed4bdd3e9992a4d14739c9961",
+      "source": "19ea94715ad7e994dade155e41175b0a10433aab3eab3d46daeb7ce2ada40de6",
+      "warnings": 0
+    },
+    "Boffa.InternalDefinableOperation": {
+      "key": "08eed81ebcb24cfb26bd77df3c9a20a89675c93f126745dc2e8ac95f36635402",
+      "olean": "87b8eabe8d24b253dfd022cc5f5f77a1fed9f618f8638360695b03c635dee97b",
+      "source": "7828cac2d80ef2af74d9fdd4f92a2c0ef97ba0003114e317890613264ce9db0d",
+      "warnings": 0
+    },
+    "Boffa.InternalDenseFamilies": {
+      "key": "5e371b6e9ccab6ac0bad878a0ab182c5afcc1bf91be25b201bbf1ed23233db6c",
+      "olean": "28211a50e85cc8ca1c7fb7d53a3778335ed509ceea55c57500ad6475706c2331",
+      "source": "3d9cd3b6ca3284a3784ace5aef0d15e45563e987491eae7c766af622dbf93e95",
+      "warnings": 0
+    },
+    "Boffa.InternalDisplacement": {
+      "key": "46d28a456d8232033b7141824f7ed0f15720ea9839483f93bf86842426c0973d",
+      "olean": "9535c3eefd544f096829f44bd156035fdc5e031092201a68fa9692ba4f4099f4",
+      "source": "9ebcb94db4083e6393956b424cc1e9b9e01859a36abfb619ec1dd285f77a7649",
+      "warnings": 1
+    },
+    "Boffa.InternalFamilyChoice": {
+      "key": "d4a2bff7c02f5c7faf6c69511b89c6a773834f937101372aaf0925842d316235",
+      "olean": "790e76dc68968a84297e3776afd413bdef4ed9512d55e6f0c65da99adf1fab71",
+      "source": "1a1493a287039ddb5490d2cab24dd683b8e55bf0fa9a63cf29e4982cbd2f48af",
+      "warnings": 0
+    },
+    "Boffa.InternalFamilyClosure": {
+      "key": "f1e92e4a98bd3d639a634025e7185a4f44031c79131de4f0d95f5d351063d731",
+      "olean": "2abccff1bbc8cc23275506108f4cf31c0424f1fca0b3bf2c6af494bb4d1669e0",
+      "source": "f33a3f943e96e311f1b7a25dba592e429983acb790be7abf332f35ac16fcc3c1",
+      "warnings": 0
+    },
+    "Boffa.InternalFamilyInjection": {
+      "key": "192b23e5b505603a889a00cfc290ac5e200f1344836266fd06e81808452ce136",
+      "olean": "2654998e9d8294b0b14b04c3ed318cf592785830dfc70426ac1347540b9b33ea",
+      "source": "3bb8215c01ab8033d671b254d0b657022a7c95d1d2bd8ae1ff65737ab1f403f2",
+      "warnings": 0
+    },
+    "Boffa.InternalFiberSwap": {
+      "key": "086d1882cb52da0651a5fc68caf06b9b3d117b58525fdd0a264172e0fecc515e",
+      "olean": "74a02ec5b1c09256ecf9535fd4ab55d191f0180bd816c5ea2b76bad8094d9a71",
+      "source": "215f65835bfb6d988b7e8073d728cbef0fa9db34addcad88b2aea1dc8cb8abcb",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteChoiceRecursion": {
+      "key": "ff5daefe495bab19f8347287b2b0194f1ae4d0552d9a1bf1872e7aaeb7266c04",
+      "olean": "3f262bc3c181e6c095cb34a5eb3bd34798970d23235c482710a42e99aba82a10",
+      "source": "4414cc1b72559832e606c6320257be205d44ac42203d6b5ef32c46bbe92ab958",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteEvaluationExtension": {
+      "key": "f1d20693a3e4b96bc4b0d34c2a1abc399384a168abe77ef633f9a19c0507cde8",
+      "olean": "7f891d293636f7f513424680112b74d368210675e247e8646e79c04e6746e51b",
+      "source": "3add0cb73bab8724663f13e40d39944cb2fac202e95670095cb80cd58c51cef3",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteLabelRecovery": {
+      "key": "6aa8f05cd2415f8ef9aa0af813f4a2d04aa3ded7af5a78ada76372e12724fbab",
+      "olean": "21a5eba62d7030427c69ec59ea26c6e4240473ec2c4e3294a8cb2a9fd4484c0d",
+      "source": "95738b8407b8893905d22950f6afabf3b3e3bd76853408808da126188cce936a",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteOrbits": {
+      "key": "44e83d3b01e8dd54176cc47028b6062f856e592cad22b05d0c736f80b9908aba",
+      "olean": "f0183447d9daa76b5bdf0b5a7390a745713844144ae105faa3c665dcdf979c0c",
+      "source": "fdc099a9878ad4890ed54767ca58898bd11b775e55e43442440a150b00df889f",
+      "warnings": 1
+    },
+    "Boffa.InternalFiniteRangeFamily": {
+      "key": "605fa310d312604a8c9955fdd1aaddc9f4ea105b47343bca04200bb1e59cbbae",
+      "olean": "dd44c3a0a8a181d31530a47b7d4989b7f1870323bc87eba0b4b914b5dc8f506b",
+      "source": "de0d516cf41b9f450356fb45340690f0efa5fe15ecbb5211e4e5d938eb75a879",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteRangeFilter": {
+      "key": "97d5957b1faf218086ef97b7b244d38fbe9566ec55b2e256075e08fcd67f5c63",
+      "olean": "cb3d27d267045793d0a9718b89ca3f7b70205b2cd01c69694eb4558385052119",
+      "source": "9b27a1399aa5bd8fae0a8f05d9abc4c1e69b065bf72921022472308ef93edba1",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteRangeUnion": {
+      "key": "3502a659345d217e32b4c9676291780839b5edb69ea8a507c754316089d37015",
+      "olean": "f4e7ddc2fcc1c9cef0c1155a81635bd8658c0e3368381c00961f5d279a9a69dc",
+      "source": "35fb73eb3b73010512a9112e28595672b318b37f4c3c6ad7f740ef6f94f2543a",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteSequenceWellOrder": {
+      "key": "f85d8fb65c5aef46f8feef64b9e337c86ae1263011551ba1e4f470b2331a09b3",
+      "olean": "cdb9bd6ab85f4a7c78bbf26d047ea98ccf505835e8fd7a54b5f0626648d8503e",
+      "source": "3e0356a5485230da6505436d32ce43d2d0b7eea8567480e26270590e2e3843c9",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteSequences": {
+      "key": "97ccf60535b82f26018b72e742abc27db5b540ab9e8a9397e10472f3a76590e5",
+      "olean": "4b55da8c9dd516667660e2fd650e601574794e20e14b96dbab2ee1356c576492",
+      "source": "f1f60e16708288160cbe76630b460339328ecb3b6e8e6daf7cb091053c430789",
+      "warnings": 0
+    },
+    "Boffa.InternalFiniteSets": {
+      "key": "6eafa004c5b4588fcd032d455b699482b86b0fefe60a7f20b8e2cfce9bd7f371",
+      "olean": "bf636d9c2b3b7ca4577646660f5b2cf2f0e417ce401b7df0a037df10e568902a",
+      "source": "97a99d42dea873e4941c0df7f5d7985b634d09a56a5e891ed5a1081ade864285",
+      "warnings": 0
+    },
+    "Boffa.InternalForcing": {
+      "key": "03774d236a8156c0f38f4c9e4eab9c48eb19978e7f21809e6afbc57f4949872f",
+      "olean": "7f1d852e2917cd8312fa37dda81eb44e952ff87e13986f09b9c69d96828388b1",
+      "source": "2b31994689eb5932620bad20c2166907bd7c562d5f9785aba22d388817562b7f",
+      "warnings": 0
+    },
+    "Boffa.InternalForcingAction": {
+      "key": "27f6d55450349694f1a11cd44bc598a71a16508e18354b0071e6f0ec4d830e10",
+      "olean": "227a3563f541d85792ce9c55ea5008d04d8715e714c7a73bd7966f70049ecfdb",
+      "source": "b2f0eb7555260b93d6449ddff0f9fa15837cef8e997c528c2dce06e5aa75ccbe",
+      "warnings": 0
+    },
+    "Boffa.InternalForcingCardinals": {
+      "key": "7a8a48d1086b9344b02f41e389a9f7f5f841fd334d63069e8a852608bed22130",
+      "olean": "508616f9e84ca27e22a240a046c66921308de06cd577b4aa0c3a4b6a2418142f",
+      "source": "9c78cf9a153b1c8ebfcdb806521ea4214cb92cbd353faca2b76751ae61ca15c6",
+      "warnings": 0
+    },
+    "Boffa.InternalForcingDecisions": {
+      "key": "2d29f4dfe785efea126d5b961e6c15d83becac96d8ab662e215277ca9ba05a6c",
+      "olean": "2748f0d096a41737a3b489993f0d3d07073cba47bf91289c7df4bb066cb227e5",
+      "source": "12611b260cbdc6f7a9f6e050a9229cee61542e13c75235d47d2dff858fe68203",
+      "warnings": 0
+    },
+    "Boffa.InternalForcingRecipe": {
+      "key": "a51ad41a3847268548aa267e7fcdeb7f9ec093e572205490a2cc5b52abc3233c",
+      "olean": "26e679250cd4720b39f45fdd214a95f304461aa1ef2088390ff0f9c3d06b9a7d",
+      "source": "d26b00c14cdba38113b9916f02cde93c93c67aeded631d4e8aeb80ca63077bea",
+      "warnings": 0
+    },
+    "Boffa.InternalFormulaCodePreservation": {
+      "key": "b76d9663e2665e9007e4389dca7f4c508154601d6625cd534bd92478af152c00",
+      "olean": "e5711b420ee4990292a5d7eec2a32d93f117ff956f433c21dd9d36727e0495d6",
+      "source": "49ca66a0f7a8c681196e4e81709f239a4779706af79d41e26fd661a819a238bf",
+      "warnings": 0
+    },
+    "Boffa.InternalFormulaCodes": {
+      "key": "9c5731bc2c792b4452555a9544390b9ba8043ceaa5bd890fb8c393c6deed469d",
+      "olean": "bf306743260d0b77c01ea154466afc2d0e6e8b9cbfb36dfb549d0420973a13e7",
+      "source": "b8d00729cd25f8de8f36215f59edbaeb30d3173739a2c0380c61db9ccdc5921c",
+      "warnings": 0
+    },
+    "Boffa.InternalFormulaCompilation": {
+      "key": "28c656bed4facbab07242b008fd9498a0f9eafbf6dc801c641c68228fd6d3478",
+      "olean": "553efbf93d5417ddefe3ecc1f116ca39de027f96d8049de8e6d28b35ce43dd88",
+      "source": "71614bcbd5f3ddf53c09d29fc88fb868053a3de0b2b8cb5007ed7b4ccef97139",
+      "warnings": 0
+    },
+    "Boffa.InternalFormulaProgramBuilders": {
+      "key": "4aab69df3b39e4d437bd51cbdb6c3f633581ffbc6bad6fcfaf9549549ce9605c",
+      "olean": "4bc978e222f2b5890ef2c58b94c337be9772861874325e714efb6d3a2ccd46fe",
+      "source": "8a72ac99b4e34fb5730fd270ff5941873b4106940960c22e5fa8cefe91e996a1",
+      "warnings": 0
+    },
+    "Boffa.InternalFreeUltrafilter": {
+      "key": "432ca1b904b4c68b9d55890b57511ebc5b45c46181c94d9c7cb22399efbb6877",
+      "olean": "2d693e9964c07cd5f6f0d663d83be56278a43c8b31f5f887098beb3232b4349f",
+      "source": "2010fb30ccb329a6ca13cb848571edd2cf8909a9ab657f2b8c48a4a093f06c60",
+      "warnings": 0
+    },
+    "Boffa.InternalFreshConditions": {
+      "key": "fa33915a1d320163c14400fd4d9c5e305329e01c48324f43c632a1302cbf47e1",
+      "olean": "837ce5a79c61501c7f6c5f6adc5e3d71cb3fcb091943d5dfef8a19421be253d1",
+      "source": "31a4699fc9f0e277e008e5da4a1abc51386dc1f6c8817c0cf3c975a0d919a8be",
+      "warnings": 0
+    },
+    "Boffa.InternalFreshLabels": {
+      "key": "b176c71dc68df74ab06ad562eeb7859a1c679f8a9f7237e4b286eb3a76f1f285",
+      "olean": "9d79a6bce62384b63b80a623a6cb31c341e30a71360e3edaf1d798aa1ed8f4d2",
+      "source": "7f7e19a21d6d5898575523849be8ea96750e152d236f87c23e12a32172cfa85c",
+      "warnings": 0
+    },
+    "Boffa.InternalFreshRows": {
+      "key": "0f05c9720ba9c0bc71ce99a419f1a5d05dfd56ac63034c89a3c460257a27cb77",
+      "olean": "25a559763057c549007da6d28db7f1b3440c4cfdbb8b350a094dbfb2dfff0820",
+      "source": "94261feda52b34e388e48e8798ffb976a4d9a4145697ddb6f353c48c1223311a",
+      "warnings": 0
+    },
+    "Boffa.InternalFullNameDecisions": {
+      "key": "5b1fbe0d0ef8ea4bfeb56ae7fdfdcc745f56ae3aba2109d9429472847f581d2c",
+      "olean": "4488229d6a9a98675391b2d8f8a16a8e5754c7882e3d6c185f7a5a0b42aa2928",
+      "source": "d0544ef9e0bf8738dd273f3c8fe24ee994d8eaf530fd2d33d9dfd902ccc70153",
+      "warnings": 0
+    },
+    "Boffa.InternalFunctionFamilies": {
+      "key": "5909fdb0577cd66db9961bdeda8decc9c04c19e18c2fc61678923b031081ad35",
+      "olean": "c3700096efcfe390bb8fcd5c3c53a410355549167684cfa9b91a8dfeb2ee2576",
+      "source": "41093126ff9573fbe1b7ef3a9daa153c6b8e8b4535a71512c5e41e99e3a1f22b",
+      "warnings": 0
+    },
+    "Boffa.InternalFunctionFormulas": {
+      "key": "a90f3a06d16a96a4226a01aa5f3f23d3f2b5fdb53682f575571a9d3dbe41d284",
+      "olean": "27754d4a846a35fec0aae7caa6d61106be11dc3b8853b5c8e63f465120b99bd4",
+      "source": "791a2e2b577e71b1c0b87aac1cc854638439cbbee69bdd1a689498c0898b559f",
+      "warnings": 0
+    },
+    "Boffa.InternalFunctionRestrictions": {
+      "key": "79bcdd37e4022b196c613ffc0a0be0520817218c9768c821e26ce9acf435cd9e",
+      "olean": "ed8b8ca633834177ba3d7bfe0f2eae3e86fd11269e1ec05523c7aa2c811db67a",
+      "source": "53ff08a9226a30d212b521d5bc96fbc273ad0b6ef7c7a39604158e402c16efd6",
+      "warnings": 0
+    },
+    "Boffa.InternalFunctionUpdates": {
+      "key": "846860bad69faa7e6213e645f275ccaa3e60ff59ba2a69cd3f33ac48a9f7c6dd",
+      "olean": "1a99cfbb78b8e49a52000e56d59ee303da24641708d4c71a361547f952c15833",
+      "source": "10abd75573330169c91d0fe0e917304c46075acf12c0844ca415eaf69caf6e7a",
+      "warnings": 1
+    },
+    "Boffa.InternalFunctions": {
+      "key": "c4923c943cce2666fe584fc539846ae4419a98c12d21e5fd1b61110c95e11802",
+      "olean": "ccde05b1e47cf1b6766f3e68dd77e5caa9595016a1e8f1f2ecb5855609b776b4",
+      "source": "5e3318a29e8d58f03df90f1bca9518ea416a4a569b493dcec2df05a0127959b4",
+      "warnings": 0
+    },
+    "Boffa.InternalGenericFunction": {
+      "key": "6c1f9aec8ed58b9ebbe9a9aea8d944fb1f2cac882734448417b7defb3fe7caff",
+      "olean": "97ef919b8c97f29d49a51189f431304b36333e0275e6475c6b72bd4cb133872b",
+      "source": "d4bc40e0dc2a83bfa47155d03aa848772474da5b2ec04d48f8c18c1d29386473",
+      "warnings": 0
+    },
+    "Boffa.InternalGenericInvariance": {
+      "key": "cbcbd57f1c85937330319fce641caf057eac90051b951240472dea7fef86b9cf",
+      "olean": "2dbcdd12fe697e95b157ebe5951c3f24769ff150a0d483a9a64ffc6c87c4635b",
+      "source": "79dd5f674ad8cc1cb18efb622db2dc8f49e0078e0cd15e0e26aa5e72b6b87f16",
+      "warnings": 0
+    },
+    "Boffa.InternalGenericRows": {
+      "key": "f36e5f3c503b8de0d19221be8ff20206855e35e72f4c8e9a31d72c744a234bc4",
+      "olean": "57003bc55c206ff68ab14607089cdc328e11081306fdabe607d670430d5cc286",
+      "source": "befb38c759cd6404b96f93b3a63523630bef1772e9c733b5388fdb4cfbbc5b1a",
+      "warnings": 0
+    },
+    "Boffa.InternalGenericVertices": {
+      "key": "56f3b07879814f097c847eeca0b3e9282a590cc0132f803feb945ac31f50afe3",
+      "olean": "2bbaec18185533431405ca7ae52bfd896230cfa56ba5cbb36c9dec1d89a4eb25",
+      "source": "440f40486b2ad4029a0470ebb0f2a057027e3edd55009f8fa9f8152c581f4430",
+      "warnings": 0
+    },
+    "Boffa.InternalGlobalNameAction": {
+      "key": "d07181d9a1ecf0541508fed7e324bef1224d734ed29d86fe444677d847bec41d",
+      "olean": "65e53ac745e778c006ab4d1b611a2f45534a73d31e36bd419bb5f46059fe98ca",
+      "source": "3cb92bffd09925d5737bd90d0426c3aa429903c40437805556d48b6e7e4d97bd",
+      "warnings": 1
+    },
+    "Boffa.InternalGlobalNameActionSpec": {
+      "key": "88908ece2ca62f5212749625867dd3136a79cb6334a8e687e1e8a2c5bafad617",
+      "olean": "a4d08c54cdab7ed6d85dbef4832a410d37406b7bf66787d3ed471520f32d95aa",
+      "source": "7f078582f5f09b851998fdce8a61e36f9693f86389c509487f40e86b3906ff05",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphAction": {
+      "key": "f9e128c297e1f20f3498c183e79b8ffdb5ca0852d24e833c625a8a2619e5b2e3",
+      "olean": "65bd68f0edf955ca17c1f273dd5ee87bd5fe459dcc5f931ff0965d31b1d35358",
+      "source": "5bcef0fb637b241657906529f8a9148d4690da9e0a1db34ae3d41e3dddbf85cb",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphAutomorphisms": {
+      "key": "8139e25415eb1079876b8417f712a2987f4397923df0bb0ae17fa97e74d6ae29",
+      "olean": "039fa8f173fad9bfa6f119b64e42ed5e1b2268dd1bd488ab3518ae919c5963f8",
+      "source": "a8e6f139509b3543c280063f2f33697790cb19f8d46615ed8f5e8f9e7458626c",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphCopy": {
+      "key": "926d5adcb4a6a7103212fc7d439f0d22d07ee99579210051da75e21c4b753de6",
+      "olean": "e488736598d60f594de6fae79d6b54d025317143d88b9b4db420f655e811757f",
+      "source": "5bd42a64c1e9e2d87c13c17eb10cf4e74357393767201cb40040e1764c7551f3",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphDecoder": {
+      "key": "babb3fb04eb57037cb4be2b7c5610ff3d075cc7de348f757ca0d0a8377a2c796",
+      "olean": "cc1400de714bfec042a169f17056968cc694520308c8ec6b82f54f1c3e5ddea9",
+      "source": "71f539de415a142b73379f0a4f5615eb88660f6f363d6d57c508ba98ed8e7f0e",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphNeighborhoods": {
+      "key": "9d5219f4aba50d6df46c77c3abacfef71050c0ee5251019a8854b70bcf9be337",
+      "olean": "102c9d1ff235d0737c2d3432c9f03efc429c550156fdfb0a97da21bfa2285c2e",
+      "source": "f33b2defb4a74fda51b818890d249666e08219d86a80ed940c2ae994e0fcb0dd",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphReadout": {
+      "key": "0c1a2be804322b6bb9703c86ce7c5ab019b409348e24f61c402aaf1ed99a845e",
+      "olean": "71d69f561ef82b7d86392f40f87ea524f0a9ceaf818936451179aa1cdb0f1131",
+      "source": "7a04582717c3e34cdeed129c75c9b2ed064ca7a0dd06e93765e22b489a648c26",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphRecords": {
+      "key": "c6d1aabc8fe6f83a3c5dd59db9c62ddd2e0eacb01cdcf6fef5dc2c8a431bbb7e",
+      "olean": "01ea06ab7a53cf4164ca9d0241997a57655886a7eea79ca70e8dde4085ee36ce",
+      "source": "a7c4aa92ebb87875b8a9797f595d126465506fc2744101df4a1915a78fe2855f",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphSeedCover": {
+      "key": "9e2812388cd63b57d19aae3595f78b0d7565e92988bf5a82b9ac8cdf05e4b183",
+      "olean": "6609ab1ffe85c3617c3db8a054daea19dde2f280fee1c3d0b53c9f62060e86de",
+      "source": "af0bd00d912edee2d40d15f5e99775855a905d7be0470eff4fc47c8511913427",
+      "warnings": 0
+    },
+    "Boffa.InternalGraphSeedTerms": {
+      "key": "240b25d62685e4e6c353c5bd467aa20f65e88587e9e4ff1c96fa2dd7048b7a96",
+      "olean": "9699b4e322a5d517853c01efa2fbe3c89de6c532048df3e9c1267cf3626d7c9d",
+      "source": "354a5e2cd170190550b3c811ec12609ab3a80226d361f02a7ca2e77140a36979",
+      "warnings": 0
+    },
+    "Boffa.InternalGroundCones": {
+      "key": "671fbe1d166bfb328c3f19177aa0586127bc50084c28ad8de32f9864561dafd0",
+      "olean": "6e07328d726b49ee33049cd89eb03b7e36c974b31607813162204c6d225cf681",
+      "source": "d31f2770904d6aa9b6694a8bd9a5ec08c250305004b0baa8762d86b61451526b",
+      "warnings": 0
+    },
+    "Boffa.InternalGroundFiniteEvaluation": {
+      "key": "f2662e8528d623bb6ecb0b686a7b440b2dcde6bc95ec4cce6fc20db637be3667",
+      "olean": "bcdf5d82821a1e5f09b392b0fa354279a6ee40a9140081b35c0705460bf3ddd4",
+      "source": "3aa87c33094d7751f0b7569faed785403d646e4ee61a7dd2e8da8380b84f45c5",
+      "warnings": 0
+    },
+    "Boffa.InternalGroundFunctionPreservation": {
+      "key": "e723880181e5284d767ee739bb2747fcf1dec1167aaec81a9c6246410e5b8c40",
+      "olean": "017b51773cfd1419edd0cc1b786c32931255046da1ad5aeb0698516880c13773",
+      "source": "f07f092ccc6742dcac4941a3f849c4330f3db410e3a7e12ad87b2f8591df891f",
+      "warnings": 0
+    },
+    "Boffa.InternalGroundPostfixedTransport": {
+      "key": "bdc09e845a716cce853e7067e8bd33ab138e01c6086fea688a063a26027fbbb5",
+      "olean": "0710c777c09e9eebaaa7c31175786223cdc20f79a795d8e4318d1f3bdbc85de7",
+      "source": "1992b9d03cf38f3bff9ffd3cebdc73f394d94a7dabeabb396c4398fd7c184b24",
+      "warnings": 0
+    },
+    "Boffa.InternalGroundSeedTables": {
+      "key": "5e7108fc2c88b215a86eee5801794c5cee0550b8e19398a4a7df2c6a21ddfea3",
+      "olean": "fd5442a8747ffdc6c577b7fd133baceb78ae19fdd632b22ebc677f63841b57a9",
+      "source": "9246a3524c8b9376b8767d676f70d2941d10265bfdca7e09b28ff76d8ad2ca24",
+      "warnings": 0
+    },
+    "Boffa.InternalGroundSupport": {
+      "key": "e024b38ccfb92f3e78e30144b1e82cdbd11fab20b2ba69c2a860535d34cdf463",
+      "olean": "219b39d87e6c37715cd656111b165fabe1026c7f7d710330ad1d3aff4b2b04ba",
+      "source": "78237586a7c7dbb6465eb583714f8c46749c84160b7d29d10846a7741893b458",
+      "warnings": 0
+    },
+    "Boffa.InternalGroundWitnessImage": {
+      "key": "71cf45cf44dba48522fe5c8ef071594dc015c713b8715d7aab341009f4d96067",
+      "olean": "adad13fb1b09c77b25524352c3e2a16be8a4ccd07db1054786ada12ef02b4110",
+      "source": "8aff4a552d15abba652697223c14022017a988b08a53a603b9b3631285107632",
+      "warnings": 0
+    },
+    "Boffa.InternalHartogs": {
+      "key": "1d0a9d88a79803539f5fb2af752bdab3dc27766a8b2dc4077f57d8b7bd2968f1",
+      "olean": "5a1ff25ac7343c4cd1c215984f8ad1b5ea52afc9872810e156a5d9961b2deaa6",
+      "source": "ea18b534cfa49d65b0d0fb2a7156f4dc17cf8f5fedbe1bee24720ae0f5c84a76",
+      "warnings": 0
+    },
+    "Boffa.InternalHierarchyInduction": {
+      "key": "0a6b81e3697761c36e6e58442f47329ff2e19ceae99036bddd809de9ff40f677",
+      "olean": "7209f07750496540a55c4ce5183d77aca97a2242f099537f8f0733c69dd4a082",
+      "source": "f9f5615099fea771f0d14c78720d46c550bf6622008e248b5c36447fa0503e72",
+      "warnings": 0
+    },
+    "Boffa.InternalHierarchySatisfaction": {
+      "key": "9b63f0d516b047a43bb8287cd233e008ef8ebc403c4563d4865a22cdcd6343c4",
+      "olean": "c18e759e51385703e1493c6376920e80e43469a6b4131334f59e7ee9d0a2612d",
+      "source": "0f730b15abdf154b4c8ac6c61911e9825b5634ee1e0d8f6e816f849ab9c433cb",
+      "warnings": 0
+    },
+    "Boffa.InternalHierarchyTuples": {
+      "key": "f7f3a702b457e6e4feda63032d9a6578317ae18c708f72da2d184867d633da21",
+      "olean": "0e9a58bca2683223bc53a3fef265fd2847e06ba60c4dcd7ac1c4c25bd5fcb426",
+      "source": "e114048a7bbe2321dcfa7f56e036b81172cca700a50759e139104c36e79a2507",
+      "warnings": 0
+    },
+    "Boffa.InternalHierarchyZF": {
+      "key": "907150e756924e09f2b0b718dc250e1bfd7da434747f399c149375a9b0eb336f",
+      "olean": "41fda9751df587b302db8a6ff8378caa45f5e704bec861b9d254591441565ecd",
+      "source": "1a3ff23ccf7d7181d6e66a2d0a4d02442c70d7333032ed7a4fa1fc57ff25a3fb",
+      "warnings": 0
+    },
+    "Boffa.InternalHistoryInvariant": {
+      "key": "15dff9e6a91ccc12cd90caf8e2273c0e072e79cf95e79ea25361478e8d0630f2",
+      "olean": "0b43cb29b34060987acabf678b7d265fc27cab37e8188c0f8afff217a81082f7",
+      "source": "16fdaaea74c1c068ffef3acb955b826eaa832343c85ffc25e39e0e5a6db8eea0",
+      "warnings": 0
+    },
+    "Boffa.InternalIndexedDecisions": {
+      "key": "c17f6942eb7916143935842c066c5ecdc1d9ddc1f774cff9351477fed3c724ca",
+      "olean": "f196e75f61fefd51468889c11736e5b1c58feee8c6d76aa98c51b918e18097f1",
+      "source": "a594ec2fee994695cb224e756c1e94c8c833cf6a797e6a91ab8535c60bcd9ed5",
+      "warnings": 0
+    },
+    "Boffa.InternalInduction": {
+      "key": "cbf3edd502fc0dcd185a14f1bcf5daad46e66df45022ce803a4832df6f1654bc",
+      "olean": "09b05aaa7a4228954fe508d75badda93134519069c83dd412db21aa05b206656",
+      "source": "c2ccc97d5f329ce33bda453e26f49260027cb84ac7c1b73dc4516e31e1da6b0e",
+      "warnings": 0
+    },
+    "Boffa.InternalInfiniteCardinals": {
+      "key": "2e62eb96af9be10c2c413ff1b063df72567f8f7d70ebd3f6cfe42f69498bf30a",
+      "olean": "a16a657d35b337b56a78ff1a0fe2c9f749505106813787fb1b8d92728c19421f",
+      "source": "1ae5c2a1e25d76c1abc849302497b907448786bd2b5f04624e82a10de53b663e",
+      "warnings": 0
+    },
+    "Boffa.InternalLexProducts": {
+      "key": "54bc05c1ae9c0c5ea6bdd14b8f6bf590e0272cdd4d3063b5e7e2d5400e8897e5",
+      "olean": "c7b7e11127a759b017cabb4e24f8b6c168e2edee9e241f7a787f525aeb0c0b7c",
+      "source": "8daa7db3f5e9fa6d5e7dd8b3b1e71b50eed06e3a24e7f0d234275db892734c25",
+      "warnings": 0
+    },
+    "Boffa.InternalManuscriptAction": {
+      "key": "9578e43c163ba0beac2395b00eb845ff834a20c548eb184cdaa37f184829c011",
+      "olean": "f070679713e76efd6024d0865f22a48fa294ae986b3ed21d147d520526161e68",
+      "source": "0a3fcc1403b4a5a083106730f5e1d24ea789f01dd96a26b9ad7cea49f64673ae",
+      "warnings": 0
+    },
+    "Boffa.InternalManuscriptDecisions": {
+      "key": "bb6cfaed7998c4f222ceae85d6ea28a90489f5e298a9d19d2fb72cb9452a7213",
+      "olean": "6acdc2af20ea0fe108a638eb323a861166e60b8c0cb4c5566abad2312c100f45",
+      "source": "5d0c9ce77f718db0f0967e17a703a28823691138cccf695dfec4c62ecbfdb4a2",
+      "warnings": 0
+    },
+    "Boffa.InternalManuscriptExtension": {
+      "key": "c034d5cb6b47594f875e22cd4296c71a8a450a008044cc53c162da2a59b17375",
+      "olean": "51653bad8d6219efac5a30b3a4c393055b6807d2237a75c98aaa6dd990d5f31d",
+      "source": "d506437eda0eadd8e28508d861e08cd6e6d269391c6c0178861386074550443e",
+      "warnings": 0
+    },
+    "Boffa.InternalMatchSyntax": {
+      "key": "e3422a3b9b7ec7d4cb49b456acc6cefc02d5873c58807cce757904516a8f48e8",
+      "olean": "0541f27375a030e98e2b54639f1af24c0942ea171177efc975745e5d24c45d7b",
+      "source": "95fbed3ecf2eec557c3e39ea884a07d6332751e273b12d7ef43b5e39b71c1dc5",
+      "warnings": 0
+    },
+    "Boffa.InternalNameActionInverse": {
+      "key": "162deb97b5d369803bfdedf1e16f7ba1c8a49e6ea3d4bc9498ba01979c865596",
+      "olean": "c42e3b62e2928e03db9729825de2823b0faedac14756edd6d3908cb169401e23",
+      "source": "b3bb507839b78cfb034bd45e8f648d07490701c5a8ee7b2dc0c32c03999f824f",
+      "warnings": 0
+    },
+    "Boffa.InternalNameActionStep": {
+      "key": "d71ad72d167b70881d18c08bd769e784b92c522a781b8a40e9108d394a236d86",
+      "olean": "90a5527dfe5f223cabaec94e7ca677eda59263ae9f9f97b9ab938e2b1ad48ac6",
+      "source": "e54aac6497e4f356941946653f629cca491281647057fcfe31fff5d1ac98f61d",
+      "warnings": 0
+    },
+    "Boffa.InternalNameAssignments": {
+      "key": "62540408d0fd1379600fb44a0380fa72d510af088f6b24dfa578466fedb2f87e",
+      "olean": "1a207e63dff8c46167782f066fa02f95afe30e7019715ff46928d15edf44349e",
+      "source": "a75e794518ce7a4ab3809e2c27da7bda85b8d9cb8cff198d1dd32861d0b2ec8d",
+      "warnings": 0
+    },
+    "Boffa.InternalNameEvaluation": {
+      "key": "2d723e8d809065878c7ff2cd2a5708393b56657541b60872212c2eb25df28e4f",
+      "olean": "40c507c7bb87b0d1197a991c45fa7f822aa2693eb8773dab0e40f90d6ebed64d",
+      "source": "92a7233b1c065e2d0571171639a00385242f3b1245cbeff2ebedae6f7b2ef0d8",
+      "warnings": 0
+    },
+    "Boffa.InternalNameInduction": {
+      "key": "8883f261b4be77282c3885c353dd6f0c3e9f81aeff49083f2c2f601d94e5959a",
+      "olean": "0707048d5c74c88c61dcfc6d02719540a7c49091f30a4eedbb8348f62ab830f6",
+      "source": "37c76f1dc64f738795982b4ab7d63602f630313d7f771bacb3e927e02424d2b7",
+      "warnings": 0
+    },
+    "Boffa.InternalNameInterpretation": {
+      "key": "4030335a4e0387dd89b1245bac9836abeb2f729f5b88b419c617e19b095da24b",
+      "olean": "e142cd50824b54c72a66fa30c9d76e410cf5bc3a187849e8080530259fb19d92",
+      "source": "8c5b023e7fcc312121ae9ffedd0f46ce7831e3ea69ab4c084376d03fb2def456",
+      "warnings": 0
+    },
+    "Boffa.InternalNameOperations": {
+      "key": "90e6aeb51868c661d5c3b9249be9ce9b7a29122c7c50f0a2d187aae99fcdbb9a",
+      "olean": "c7b055e1015e1e84db5102dcc25b863acbcea4db1d2c130b8a994b34d78951ef",
+      "source": "137c65c349cfa474488a36d34be87e331a4b12f8786d495e74e5befca5c06a8d",
+      "warnings": 0
+    },
+    "Boffa.InternalNameRecursion": {
+      "key": "612111f0c753867d6a4aa5460352bc76798cf65b96563042c23e8654e4b93be8",
+      "olean": "9f228ce85a6818012eb87d8aec215d995eca458ab28050d775f470eed5512d3b",
+      "source": "7b38378b3ad8ca712e47a8711452a9a49733247f1fd09f7377aff216a679e640",
+      "warnings": 0
+    },
+    "Boffa.InternalNameRelations": {
+      "key": "e962f85db988ee11511da3e4ff1c7cd6049e36aeeb8b732316c1b6efb34cc6fc",
+      "olean": "080a49451b2441006c2017867a4f35f9c0cc70fb09e5458bbf4a7adf6f8715b1",
+      "source": "5a9af360b49e5d7c48c260ba9bd98ac3f0868245a638df1c1edcaf9c5614d41f",
+      "warnings": 0
+    },
+    "Boffa.InternalNeighborhoodCode": {
+      "key": "16f828d202293c97baaea0e753e541203cbd6080eda2eba802b25a458dfe04b9",
+      "olean": "d8f90826329868ba64a2c92aea4ec23df344f22c0fac02d52049c92852525849",
+      "source": "9644de5fc8a24dc6546c62bff189e91fcb54bfe28ddbba11d04aaed035e27079",
+      "warnings": 0
+    },
+    "Boffa.InternalNoNewSubsets": {
+      "key": "b3e005ac04dec741cb4dcf5f832fb5b429048b18419195ecde5dcc74f4b8aa2b",
+      "olean": "0ba2d77d43970ded2a7350f92eaf05bb63e2f15b045d0597812f4e9fa8e3cd56",
+      "source": "813071b8eb9fbc01b40015ef333760878bdfcff537b34f8f1a80d126a781e014",
+      "warnings": 0
+    },
+    "Boffa.InternalOldTermRepresentation": {
+      "key": "5106db8baa717b7f327e23bc92af25270112de5faed50e9f7a4c246735a0f411",
+      "olean": "a2a671f345cd87de8d1f6e7642fc737cfed1ac62c459201d4816e76ee2871509",
+      "source": "178788d716f5a5ba9f907c6d5359fa4454f4809bdbb0f5dc07c77a469177b73c",
+      "warnings": 0
+    },
+    "Boffa.InternalOmega": {
+      "key": "ebf63b08cf03720c1d13d6ee9b7c5e0ec90584a436c9ed8dd69975fbce389f80",
+      "olean": "ccc09a78dbadf771acb7aa0884609157686455b9d6bf898183571b517ec8606e",
+      "source": "c192e5041c4952cb64981dd84c5d101edfe39ee57c632b755d79076a33c3b0ef",
+      "warnings": 1
+    },
+    "Boffa.InternalOmegaSquared": {
+      "key": "624a7a4029840bfd26c33f9b2dd4f81e0572027bc87e3948d050359629349a33",
+      "olean": "b50878ee39bf482db3379a10bb57adeee2343a79e4b17e7fea1cc066a7d5b9c5",
+      "source": "878e9b63ddcc6c893538512fc43c1b09530ac53af5de7181ace0be40bd8e9ffc",
+      "warnings": 0
+    },
+    "Boffa.InternalOrderTypes": {
+      "key": "175fdb75eabc698df7dfaf99cb2fc36721cf1a234eb7a91f5fbb82cb3acd850c",
+      "olean": "8368c3e7283262fa966a3c8b5b252b052d2c3b75947a430a97633e3557c454ce",
+      "source": "db711816c8ba18e96bb02422028e8d75bfd12c898b3549cf6653867c37fbac14",
+      "warnings": 0
+    },
+    "Boffa.InternalOrdinalChoice": {
+      "key": "a0d8f34ae1fb3ed72b54b7cdb5a48e42eb43b5edc5b4b7e41c5021d00d987791",
+      "olean": "a92823a6b8a0d07265d92cbec41c4fbea4b17234596e0450c25a42045f8fe9d3",
+      "source": "447e2a13968134e79cb4a1a7d4408b81b6d4aed551d2ff0e447eb5d49a737c14",
+      "warnings": 0
+    },
+    "Boffa.InternalOrdinalPreservation": {
+      "key": "685a53b14663911499a0faddd5ff325c0e42b83e1d3415da6b39dffd1c38d188",
+      "olean": "818b534f08b33f7d0346703bd0ab064a7888d028b7087413a864d5a109c92573",
+      "source": "c1978acfb49c3b382bf4f15812a1724bb3dd753bf0ae0fce24fe7eadbbec5ba8",
+      "warnings": 0
+    },
+    "Boffa.InternalOrdinalUnions": {
+      "key": "4be772229fde2916aec486b59fee5760d24b95a68783f825ee10415aceba76cd",
+      "olean": "7b95e4d76d6f1ba074b8dfeee624edf52360f61ab0794bd560d65e959908298f",
+      "source": "37bc1a3e61d9c0445d2491fdb4ee90c0699eb3ed408962b1d01ca96487728e72",
+      "warnings": 0
+    },
+    "Boffa.InternalOrdinals": {
+      "key": "956b7f8192f11aaa642af7bcb6cc018f4a11d9a276d00f64be93383a659949be",
+      "olean": "33d3bab85bf68eb3bcffe18214fd8a00e9ff5a4cae162aff61d33b2550c33762",
+      "source": "839390077a5e27ee445a87409445e70f6177d1b963239cfbcd70dbc475aaa51a",
+      "warnings": 0
+    },
+    "Boffa.InternalPackedTermEvaluation": {
+      "key": "2e0a0c620c6b57d47aecf30c2ef2d7bdfb054f82a08158b2c7137dfba794b5c3",
+      "olean": "75ab956047923f89cc0e38d1c06b4cecbb927945ac6c09947b67f5170fa19f96",
+      "source": "a7868fc7317248576a4890ac77ed9208c9b5a57ca6749379321986f6a4c6aa70",
+      "warnings": 0
+    },
+    "Boffa.InternalPairClosedHull": {
+      "key": "6919f524009a26c4d5cc5077d0851bf82c226ff5be8d00710af824b9d0336fc2",
+      "olean": "fd4c5580228e98d7705b144570eec6d178dad2d24cb3d965ada0a8e90316004d",
+      "source": "fcc0f0fdadffcbac6e20b9820feacfee5de65151092c45f3accec9926dc7b45f",
+      "warnings": 0
+    },
+    "Boffa.InternalPairHull": {
+      "key": "305a23386124486ac1a1560d201d1eec2475083643f4b45b7e8bc7db918dd04e",
+      "olean": "57692482b6c9db2fc7f97c499771d3e59ff9ea5e5449ab2de32b7af7aec61555",
+      "source": "36513e3d6e9ef602f72a773f96a8efe887e0175d69717a0a2a2fc64955156ed6",
+      "warnings": 0
+    },
+    "Boffa.InternalPairRunOrder": {
+      "key": "58c88f6673cec0d0f362b10f7ad13c61ee1f600ad724d9515a987bcd0fd8f188",
+      "olean": "5ea45d76e3d7494ed36ae93e408771813a4bb080f621928d258bb7fe7ad40c10",
+      "source": "8d4817f989b94c5aa350ed8d9d5149e0275bff770e50ef86a8e016b14317dbf5",
+      "warnings": 0
+    },
+    "Boffa.InternalParameterizedTerms": {
+      "key": "03bb49d22250894078355f909367ed3a3320560c4342fc7799afd192a160410d",
+      "olean": "9f376fd5d07a85ffa2854d6fa8f492a4a116d577531549c42aa9dc6a8d2332e4",
+      "source": "4ccbe02c614c7b2431fbd26ba8328ba26490e2e5391f9d577ebed572ae9ff177",
+      "warnings": 0
+    },
+    "Boffa.InternalPowerShift": {
+      "key": "abbe69adf965d414db9ad833154dd22869deaa92ed6665745c3e1e3b0b120355",
+      "olean": "bf29a11a1d68deb69cfc9d0e2810f432add0fb0a2434561aa6de28b672adbec3",
+      "source": "24828ba1b24ffc605800581478b5982f1d00d2b5ef9a97f7c74994f911103ee2",
+      "warnings": 1
+    },
+    "Boffa.InternalProductInjections": {
+      "key": "9c20c213d8f33d9d645800217219eaee917e91800bdb2dbe2056f2868495621d",
+      "olean": "cc1fe62e2b5c4e2a83b092aaabb85797d3231a9d6535323da0d5eb290e6cd4a7",
+      "source": "ac60955d9f238f0e761ae4a561e48b7f741f51680c22cbf75a9d9175b1251c1d",
+      "warnings": 0
+    },
+    "Boffa.InternalProgramEvaluation": {
+      "key": "56fbad8ff43b3646b01ea74e7dea61354d12a0c88afa992fcb3877a311501549",
+      "olean": "82720b005f1a44ac7d406fd68fb27a46f88a44ceb4845efc6b5be8e0edbed7e7",
+      "source": "800c80a2e29d658324eaa7e86474517604dc73d86bb02b85e03a8100f8215677",
+      "warnings": 0
+    },
+    "Boffa.InternalRankReservoir": {
+      "key": "8a4de140b63d8da9c9b4ffac71f603fd0073f10655e8d87803627a0492bf6ffb",
+      "olean": "16098c6c64bbd8f3e22e90060abcf45215d4cf4bbea27c7b6fa0b56d68f5bbdc",
+      "source": "e3b2e9b54807fdd02cee0ba80e8daafb59b5b5f5cf2ff92b0f3c8f118dd6b48d",
+      "warnings": 0
+    },
+    "Boffa.InternalRankedRecords": {
+      "key": "183bbece0dce6381391df98e30802355c7197ad4492ed5d4d568903330b13250",
+      "olean": "85f34673ce9b1cd15a4298de86ecc638a0b1bba388b96cdca4bc6d97c1b2a113",
+      "source": "643dee2a38659c079545d23f754af758caf6764372623ebb7fad84a485b1a3ff",
+      "warnings": 0
+    },
+    "Boffa.InternalRawForcing": {
+      "key": "ce79b22a187bc7096fbe17766d2c724a864baaad2a4f807427cb3933c264a407",
+      "olean": "81212949807054f585109ab6dad6c7745a0d66a92fd45d9f65f0cfa54e32b9f2",
+      "source": "549b3a23ff9616ae0147c2c8c776fa24da922a17abf9344a6e301c9a9d7738b9",
+      "warnings": 0
+    },
+    "Boffa.InternalRecordTransport": {
+      "key": "df166298f3997ca386ad8c9fa854d5b4f822a7bbcaf28cbecc835837bdf67af1",
+      "olean": "0535fdc1d6d618a93f1a40220d98acfc3f1a252d6fc6d1dd8712a1eb64a8dab1",
+      "source": "70af248e031f3963e8dd70c415550cdc22122dc12c6960aef5965e83ed8d566a",
+      "warnings": 0
+    },
+    "Boffa.InternalReflection": {
+      "key": "917c03baf6bdabdfdf18472103a33127cadb82c9fc2e2de62913048051a83256",
+      "olean": "4e577f7c71817d60d94c0266964639b20c2ff5d634dfa946acba38e9771e2620",
+      "source": "1a0ff89057617592bd361f4d6b21e422a1cfe8b9ef639e5f23ae65338766d618",
+      "warnings": 0
+    },
+    "Boffa.InternalReflectionBounds": {
+      "key": "a0224241aca97efcacbd7df6bb71df51ac56bb3201aef2c0c25855c8b9f267c2",
+      "olean": "c8fe86898be1c6ed5ba2b3191649067c3449d0d09a8d29af8e87d6e4d59558d6",
+      "source": "bc4a1241cb8f23b01eb0c14fde59f2511ff0a80b88036001a80392bcbfdc263e",
+      "warnings": 2
+    },
+    "Boffa.InternalRelationOperations": {
+      "key": "06d67434f9cea4e57f25d733ed388548920fddfcc341662f52d88734cb1476fc",
+      "olean": "7b41554916db6cd0c2ed4fa565b0b52668336972e8b381b7ed0e38addc602050",
+      "source": "147d6ad619971dd0297106e6fe76eb4cd0a17490fd7d0bce9bf8b19c133b3139",
+      "warnings": 0
+    },
+    "Boffa.InternalRowAction": {
+      "key": "ff5c7a1dfa045ae6c76f13784c9c8bf09ae3cc25c666bd11fad4be939e0334a8",
+      "olean": "2095c23dc9a6d7909c686c5c0bf09c6f7e6b778940099cb1380ad36a60275cc4",
+      "source": "7e72030b443090f61a14081024f098f3d7eab2b716578042fc5b1df7eb324194",
+      "warnings": 0
+    },
+    "Boffa.InternalRowEnumeration": {
+      "key": "9de288f5f249021e73b87418b3e808e04d44ab6acd405a812c9eeb104277cd95",
+      "olean": "461eab4c60dd21c5bded988fcac09774f5718b3dc05170d3bd40399767a0aae1",
+      "source": "e04d6810305c2eb47319f65365bdd2df819e60186a59aed5a4b7fb36f3ef5963",
+      "warnings": 4
+    },
+    "Boffa.InternalRowIndexFootprint": {
+      "key": "1063b447b7280687ef228fed90ff21702e935b6e14ce676ed47d101cb5e4e7bf",
+      "olean": "2c152d9af0e3bc82a3f86d6652e97183570f23700452f514147513d0f00cb52c",
+      "source": "13a6cba2fa448d62ab47f586a3c250cbd4925c5a1d25df886a9cb58443ccee96",
+      "warnings": 0
+    },
+    "Boffa.InternalRowTupleRecovery": {
+      "key": "3a7f1723815ef6c21d3d9fb22389ba9dbb08aa2c1327d60ec1593e9242c4ea32",
+      "olean": "4a050a8ea81b8e7869ad37db9ca83692ee49d0b8dbd3466bde2d95a5724d23f0",
+      "source": "b091f7da4a000d3811dd79c3499094cc009d031aabca8613e8737c56f687daf6",
+      "warnings": 0
+    },
+    "Boffa.InternalSatisfactionExtension": {
+      "key": "fdc8eafb50c3ec25900c2577b9f5269ca7e3d9a0fe72d5f06289d22637e27e08",
+      "olean": "6bb97a43f8f090f41f157ee835b0ac115d5aa14f3bd65768ffbb883952846046",
+      "source": "81b24b60cfb6fb4bd13cff1e9a342dafeb0ed213059bab7318aba76cebe7ebfd",
+      "warnings": 0
+    },
+    "Boffa.InternalSatisfactionHierarchy": {
+      "key": "8149791e98a2211451f0455ddca0a8645a4215b4249fca7778962f4735ecf1ff",
+      "olean": "869a6e6ed34e225b624be3c87f39a0280fb141aa4c31a2a398217f1e64c8d9b9",
+      "source": "bafe1d7ec9171525ac476d3330e5812df0ce07e29a164a7013ec2c8f6aba84b2",
+      "warnings": 0
+    },
+    "Boffa.InternalSatisfactionLaws": {
+      "key": "fbbebeb3605852857f540f1973451e2a5feaa1b7c634ab73a318638beff861fd",
+      "olean": "fce3882f218840e0bda885c0795e407442328e3d92412e2430afaf61081d8793",
+      "source": "f17b34f03b63532b36dd59f0a00cf0529ab5301bdddafc04e5853cf7a1243eaf",
+      "warnings": 1
+    },
+    "Boffa.InternalSatisfactionStep": {
+      "key": "574b6d37a240fdded4641124c2cc2d9546bbff3352efe172b9da83e31be88dc7",
+      "olean": "0a6497e52841fecb9476293826d7f36fa2e4285062980675649907e2d4d80c69",
+      "source": "be38002298b3252fa09acfdc46f4efb6175c3cf920077d4bae3b8bb29a6b2e07",
+      "warnings": 0
+    },
+    "Boffa.InternalSeedTableCoding": {
+      "key": "9d87d925373d6684afeff436d673cc4c7460312313dd62bd1b5eaade22819c37",
+      "olean": "b816da6168d0bffe16f2242eaa311950e2c73349f5a88331e49d9d331b7557ec",
+      "source": "bab2415955ddb40be46586311fd065dfee3548aa1ecdff4bf17e9c67cb231b04",
+      "warnings": 0
+    },
+    "Boffa.InternalSeedTableDecoding": {
+      "key": "f2224c48a9b69c50622d19c447f29ec413df7fdabe7e54ac466c942bd5c77af2",
+      "olean": "0ce357ec04c3db37f8e1a1ca00c0d0647b1ee5aca7afe75408952de7842a1501",
+      "source": "2a165808ecf905a3a7d3189a705dc8b294acb21112a2e8580242150296fbdd12",
+      "warnings": 0
+    },
+    "Boffa.InternalSequenceCons": {
+      "key": "4f7d771933c94f242fd78eb5196b2253a77ec28af0012b20a7f21508633afbb4",
+      "olean": "864947c150058b8510ed2e1315d97474643255b31cb62d094026ddea1bfd612b",
+      "source": "161b20c5e0cee734ac51ecbd3bbc494ccb42d517e3f66ef7cf1b0f0eecd8f0c1",
+      "warnings": 0
+    },
+    "Boffa.InternalSequenceOrder": {
+      "key": "eda362383f02a0b44175fcb4693c79f75feb9170d383e12d7cc7ff1912c1526b",
+      "olean": "f89e1cc5985470fac716eb280de23d263ddca726405663c911e458b25a334421",
+      "source": "38d363cea4b589508f24ef90dad1a945f4c7b9426eb4fe12e320e2d8c4976cba",
+      "warnings": 0
+    },
+    "Boffa.InternalSetDefinability": {
+      "key": "f0aafcee628b054e4e1783f3aa3997046c451c2828cdd5f0afcda2c4afa1f8db",
+      "olean": "ff65b775c059595ee260a41e24042a4819c1824a19fe437cabcab1556482afa9",
+      "source": "851e183862d441172fb45e387a044e74c297b71f25205060cf0257d458e7c9b3",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameChoice": {
+      "key": "09b775b097c34d978a2d04096b7b1d5b866cf4977ce62d793da587dd72c7b868",
+      "olean": "4ade491826aad1f8365c649164d0609c36ca7b1a03265f4a09262640eb8fa912",
+      "source": "09bb05c3dad5b8a56089cbf0571190971ce0aec85a203ff6ba4eb96f73cc13d3",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameForcing": {
+      "key": "b34edad24590bd9a60a730dbf4e049e91ba349893592ba148ae607ca1e515cb4",
+      "olean": "56fd26e41b029c8523a8566cd95a4d93031f66c2f64b4c529a7a6e4c398893aa",
+      "source": "484cf4b6f3fedb52f9d08d8c1ad68d30ecb0093cc32768ce2345cfda54c3d0f2",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameForcingFormulas": {
+      "key": "e6bc91bd8a85623a56fd674fa8598d28ae4f607a469442a9678b29f15ef77847",
+      "olean": "b1a8498b5260b1d823f0e02ac424f07eca1cfe516be0758ad9719e5a65e205be",
+      "source": "31e497ceb7a5223d564c6454ca2118576064ed48933fdff13cdfbe127da791ec",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameFoundation": {
+      "key": "53119d54e2b194c15d8e59f25ae1fc1ad12e3439c6a8e0058416883effb86eea",
+      "olean": "5337d5227c9f7751d82f79dc0f4bc7d18ef7b043030249934d1f15b424c6866c",
+      "source": "c476180635b3480d580dd88e50e469230032f8b14883cdf98443186a0911347f",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameInfinity": {
+      "key": "de10f749fa907a5c55e0254764a438e3e3c080955f6c0500b1e5e8cd11be393c",
+      "olean": "d121acf56ebfd7575b60ec4938f377acef7b8ac214cc58415519df879d03c79d",
+      "source": "2d14f2d9ad07cc016c57b0ff69236064799c72680767814c37476a387bf04f32",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNamePowerSet": {
+      "key": "ae71ad8ce525add2c58d8619c6c637a08b569126100866c667598881b68563e6",
+      "olean": "b57f39ba48f1bb46f0f96896d7c896e70b25e7f2d38321fb569c1c7b92c82264",
+      "source": "d43049509b2a0932aacbe035990b05b0fcd60bb6c52d3cc483d2f17e9e8edb2b",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameQuotient": {
+      "key": "55fd3007658032bef89c966425592fdffd5ae3c08cbdebf13a7903c5d8bb39dd",
+      "olean": "a39f9068a96f30d767c44e2b73542901cc27e26a512500477699b9f78c13fa79",
+      "source": "4d77bf125348a37dd8c492c0b83156c74921a0e1cf8fe909f077f6be31bc7361",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameReplacement": {
+      "key": "345264473c50dc5b802aefeab85c34c9f61930c4237206c4ef686a9951e9f634",
+      "olean": "b40dfad86d1957b4b42eb1d3ddc4ad1fbd58ce996a13b6703c6763a07000eaa8",
+      "source": "884f6a1234f582d2e67190a131cad621df668c9d4e009281e3d6c310d3f46587",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameRepresentation": {
+      "key": "f70b688e1c1227938f119d6ba9c67d7eb7d22d7eddcb0db38e82933312198e54",
+      "olean": "ddf430a03a91d23bd61c990fcabe3b68c965af11bbb0f6ab29c3edad81995ead",
+      "source": "1dbdb8306668762f354373a5edcbca67cb2a8dc72dad44be41bd055e7939408f",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameSeparation": {
+      "key": "e383a5c57053b488dcaddd9d38a79f6a2e158abc7452e20cbd35a05ea6e9048d",
+      "olean": "dd5f96ecc1026b26008d351b019659939880cfcb2595d2d80462692c6a08f39d",
+      "source": "7a78fd4bf35dfbd8fe927d6ee26c39bd390d811a46dd0419f5812c1d63c4ad92",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNameZF": {
+      "key": "5fba40418ecc645109409a41260b8d391c3882ecb1dd028588b0ab1e091d7176",
+      "olean": "60267d2c68cdfc079f0f434d61690063ae4b83f8f788675b26bfad4b38f6c8b1",
+      "source": "abc75ee1b543b6f9139c0f580233640491c6c98f9e6920e1868666f20ae525a1",
+      "warnings": 0
+    },
+    "Boffa.InternalSetNames": {
+      "key": "2b448ac64e464071b7f196266e5e0e8498772a290de753f610ed7d21577bba5d",
+      "olean": "596e84a5d70de2f3e17977d02f4d9d1786fd8474159e7ecd149160d1b7780360",
+      "source": "db02b45fb5598310391201cd1541391b5d65480ddd01cd8b245b1cda100d5797",
+      "warnings": 0
+    },
+    "Boffa.InternalSetRanks": {
+      "key": "532337dd732ae3e17b082d6119ed37dd25f4495bad8dc1d7cf42687cc529267c",
+      "olean": "05f29d00ad4e79ff0eed020972e61ff04d938fe9eafc72d0ca0dabb927cf52d8",
+      "source": "6971a702dd956e55e5bea20387755864967d1ff697d3ef4e83457c7d19667152",
+      "warnings": 0
+    },
+    "Boffa.InternalSetRecursion": {
+      "key": "fd375a79b6321c792615fbe36e2d9493210ef0a10e5a271e37439031f41ab43e",
+      "olean": "84a6e89e9cc45c72e7725345b798a52eabfbe8da54b53b2d495e9a07c1715b3b",
+      "source": "e266c2ccaff60edf6642191c06348904fef23e64e742945e0fedee44ef177aa9",
+      "warnings": 0
+    },
+    "Boffa.InternalSetSatisfaction": {
+      "key": "bbdb19e9c1a5227a5b652f2cb82e311f6c12dcb3608e3a08dd70c378819e53a4",
+      "olean": "3ea42be8127750df851e128314ad2dbdc0d930651af8d78a21a477d7905714ed",
+      "source": "3cbec0cd7cc9a9c985bf1df1d00b14e07cd943a4df3f739fe552f71a0597f7b2",
+      "warnings": 0
+    },
+    "Boffa.InternalSets": {
+      "key": "73b0d2bb7f069426a7179a03c470fe9626d9cd552839e6f5d6b83503e034cd6b",
+      "olean": "bc95725925140ef4b5b08219566c666311a703a8e58761d5a4f6828a15693ef7",
+      "source": "e911c8612ad82b563e9c51c509defcb5270184c7a109725d9d1606de1d5d485e",
+      "warnings": 9
+    },
+    "Boffa.InternalSimultaneousSelection": {
+      "key": "5100d413957c822df71432bcc83a3f28b0ec2dd175dc64763f90074d56ff1b65",
+      "olean": "d6de209fb543c56c796e3bd7c3938a6322a5233facff90e7459c2bcfccfc05a4",
+      "source": "385b38b41b6402eaaa702219c4c2fb013f9af2d4fa0e835477aa4f38394fd9cf",
+      "warnings": 0
+    },
+    "Boffa.InternalStageExtension": {
+      "key": "07665fe6b7cc064a3c93cd2069d370097298ab2d20fdbe331f6d5b83996e64f2",
+      "olean": "af5dbe828b6e1de5bceb9323b487dacfaf1a736b8292a07bf6e45c04db3b7e5b",
+      "source": "c179df9636fa03f51f00a862f77e9d722c5711b9f7b8acd3285fc93d8619e0bb",
+      "warnings": 0
+    },
+    "Boffa.InternalStageMatching": {
+      "key": "2d27e8d6c2ed64dea4161a202101b91d6d3493cf8110fcbf196484964f73cffc",
+      "olean": "ebab0e449240524b1aebbd26ed85da96e5ee015282e719426a308bab465b1196",
+      "source": "c382b18dc21c156b3f8ac3f10649c26553c9036aad50dab82f43b7daa1f82936",
+      "warnings": 1
+    },
+    "Boffa.InternalStagedGraph": {
+      "key": "22f71aa66a0dea90a1a0fa6b8508ea705100afaaf97b819c7a7b1cd17ce196d7",
+      "olean": "57091734f87c79acd1ecae954f8cf01c9607912fd37a5a84ba10cfc04684a207",
+      "source": "4e9983177a6cdc731ffd45c5d406cb359a8c404d51d29aa37560f6415b4020f1",
+      "warnings": 1
+    },
+    "Boffa.InternalSuccessorCardinals": {
+      "key": "3c212b3c3d0253aa7bbdcd5c78e8d3f9b824217444587009cbd74d00c1534a56",
+      "olean": "535c5ddc4b37f495e321cea94fd8e9c72e3735b387020d01c31d573c82b6c253",
+      "source": "e49593865bcef4f6b7698c2faff3dbb1d44e43574049bf75dc2c1a5bff75ee81",
+      "warnings": 0
+    },
+    "Boffa.InternalSupportAssertion": {
+      "key": "36c7cc95b50f186bbf04ac8cfe8c09bbe8ad1290cc3f44b37cd714eb95494127",
+      "olean": "466f27874999b6c2fd488b9176792a7557c235c370040921e71a1bd9fff5aed6",
+      "source": "b18fb4f2d6873487e7769551280cb7708afa2880630be5df2d1af5661612b437",
+      "warnings": 0
+    },
+    "Boffa.InternalSupportComparison": {
+      "key": "fd43afbe66230378be7bf3db61a2dad449324170835f42a4b9b53acc53d1d990",
+      "olean": "c253c1150ebb1db4059e639ed9b360ee432e55612fe7ba8e434504169cf69a65",
+      "source": "848ccb4b10f3ce3b3ac52695bd8885f6a51c66c37af77beccb9180bc8e02e93e",
+      "warnings": 0
+    },
+    "Boffa.InternalSupportCondition": {
+      "key": "e081ea86f7e3ff08742031f5da328004f2024aabb08c6ee3170626091a1b924d",
+      "olean": "0cc2cc1ce480855f6ccf8b9240c0e676d27e1a1167ec8fe6575cf2daabfd2ee4",
+      "source": "4ef1695d9d861061842c2b76852ed8151d4e2c34679d4a608fb1e845c83011bf",
+      "warnings": 0
+    },
+    "Boffa.InternalSupportedRecords": {
+      "key": "ab5e72a3fb771cdb328aed6cde7a01c4af072a39ada70732913d2c9e9aa0bb78",
+      "olean": "3a9dee971cfc846bbb45e421315fb4e4b6c9ded4be068735d0a1e920ce19132e",
+      "source": "c3e6089205dcb4ce1191b61bc97e50aeb72dd4ea34e9aa72fef4392c7a7ba023",
+      "warnings": 0
+    },
+    "Boffa.InternalTermAssembly": {
+      "key": "0a1ea264b30e295328edbb1072a71c8eb4ea816ebc45e21113daa2fe90f2254b",
+      "olean": "d016af0e481dc34473f90f348e3dff1423e888fb03f6e43d498aa07e8013da96",
+      "source": "ff158388899fead59b60f6386c5098b5ae7808af90b3fedc76b6322568f5abd4",
+      "warnings": 0
+    },
+    "Boffa.InternalTermClosure": {
+      "key": "df624b0a0bbde2e381ab6db6d9bf561c8af375f80ae67dcde91c26ec0eed88f1",
+      "olean": "92bb1fded0efc9e6f8439905d44398e217fdb5848473a6e39a1a9822c12d7ce2",
+      "source": "bd4eb2fa946a68da4b489bbf782b5e6615dc02b86ac672b1d49148fba988bddf",
+      "warnings": 0
+    },
+    "Boffa.InternalTermCodePreservation": {
+      "key": "85bcb9cb17a47110c6a334a538079a72da1b9d80dd9780645489d415dfe54dc9",
+      "olean": "f9940ea8631b69b2e5cacc4ff50ac6cde74b306e3931d83d0b377d0d56395635",
+      "source": "797b1684e22f77467addf5358757f57866d01fd3c4e5dba6808cde46b79a0ba2",
+      "warnings": 0
+    },
+    "Boffa.InternalTermEvaluation": {
+      "key": "4c8b8b87599ec81d2708dc102f3757277d83c57e767756f537be7407a36afb0a",
+      "olean": "a19d4383ab816ebab65bfa8a0b34e1d213efff43a90e1e91fc3737ee0cc111fe",
+      "source": "5d344a98cce2e3a2d53e7f5a5ca6dd5d765c14765489a0a54ccb73d026ec2c57",
+      "warnings": 0
+    },
+    "Boffa.InternalTermExtension": {
+      "key": "35237acf8051a657d7425f6a3fcc24dc4c3e0b2516a9082f449fafa8bf9e1f01",
+      "olean": "3bcaa2746d710adc7cc99600ed138d23cdb6118a9682277825d63f908da752d2",
+      "source": "842509ed53471111d5fce2695dda15f37fdebb82c13d00778bde97760de43fcc",
+      "warnings": 0
+    },
+    "Boffa.InternalTermExtensions": {
+      "key": "7df27a9ef9aa5605d364b6dbf76b49bccea3511c3ed90bd48c8e0a2be53c4100",
+      "olean": "435a4a6173baf041b6d6dbfa2ff19a3b8d69aac0f0e16b7311ff68205ed39f58",
+      "source": "c740e0d14f1cc8ac1482fc451a98f9f920b5cd1dfdf25fe29b37ff6bff7a9131",
+      "warnings": 2
+    },
+    "Boffa.InternalTermInstructions": {
+      "key": "96ea50f072aab19ca180171b5269cca5d79e5b94e974afb2acbdc2e26ddabe7a",
+      "olean": "08cfa0f089cc0a07f82ec49067bb825406acd9abd1f0545c8c2bb9ad38f34ce0",
+      "source": "584931765b4cc3529a881a83775c251198909ded350e43028b5b3991afeca75e",
+      "warnings": 0
+    },
+    "Boffa.InternalTermRecoding": {
+      "key": "4263745aba37bf3b2c0aca21bf3eda763e15b2cac6572271c2c8b7a5f5da81eb",
+      "olean": "d1fc5d853f1189a76f1c0e0836969d7c7d561aa8b0d4fe626208ed73b47f7c88",
+      "source": "515d2e9b4a64728f205c580f599dd3ee9ce15e798f6b7123ea8823cd933270b6",
+      "warnings": 0
+    },
+    "Boffa.InternalTermRepresentability": {
+      "key": "466e44887e66f319f6bda379efe39a33859e82182e17c9e6c8dc920b13ba2c84",
+      "olean": "6b9e05ee44683bf2213ba97a77fc091d4941c1a26ca564d8b7ef6c09690551a8",
+      "source": "1068afbf49bbba93bd8ae50be011dc31acfdb992999889cfa15582b4a7a31143",
+      "warnings": 0
+    },
+    "Boffa.InternalTermStandardDefinitions": {
+      "key": "424f7c3995b6fae2e0339ea7f0af598b5d01129897c1b41ee0e7c57722ac8570",
+      "olean": "3f20be3f789cfa2222ebb8281328e1a4d1e20b381ce4bd20d4ae6ee42cbd23ce",
+      "source": "48e75dba0d5b9c95877cf38a5d36e4020fff7b6489a5f0fe90d4d25f0212f3fc",
+      "warnings": 0
+    },
+    "Boffa.InternalTermSubstitution": {
+      "key": "01dc42942f95ae2f219f1c8242b8be059d33cd66cbb7f137afc38cdaaec9b12f",
+      "olean": "fb6790836fbe873a8076573cae91a48684c86cbc2b955b4762337c3f454ebcf0",
+      "source": "5f033874553c1634bf3539d30f3bb9f20216ef1326458d2f1bd9de7c1247bc02",
+      "warnings": 0
+    },
+    "Boffa.InternalTermValues": {
+      "key": "e85aced7141a32fc9b3270319f1bac8ddfd0a2457a07879a8d266fdf21ca664b",
+      "olean": "d769ec61c7382c2083b050d5355dcbfb41ed50e5cd203471c66822a0ae69ca48",
+      "source": "ad961f9659890b9cf5e4907315cf34e2e981628188a48677f6c5c78b344de2ac",
+      "warnings": 0
+    },
+    "Boffa.InternalTermWellOrder": {
+      "key": "e5ebfc491175634f43315dbc42aab4a72f5587c921aa97707cc313802dfea00d",
+      "olean": "db70d3f959fa8297576677d4a31c7bfed80a9059cea4549b6ef95bad7a474562",
+      "source": "8b15d7ef29a9035a3e76b97f68354362566e03992d4ea3a3ab620d32b4fb9cfc",
+      "warnings": 0
+    },
+    "Boffa.InternalTransfiniteRecursion": {
+      "key": "b2c5bcabd9fbbb025ad0bb01380957bccc71db5c829b5913e4884a483c9bd9ce",
+      "olean": "8b0ffca594719a2823b50f46fc87de495c90acfc4d54a6c9e5099bb10605d723",
+      "source": "09cccebbc152848518334767aeb11b67d99ebf34e2631420ad09a786d3c64289",
+      "warnings": 0
+    },
+    "Boffa.InternalTransitiveClosure": {
+      "key": "e80f587791371e16910d590faf5bf5d33e491490eb992134227915c22c094764",
+      "olean": "25d7f98690d76bb52267850dcd2e79c8f9c365b38c48c3fb6be455aa0c9428f5",
+      "source": "fc7d10ffee5e2285e77720234fa986d9d2a3aa679a5b298a35ff743e93ea1034",
+      "warnings": 0
+    },
+    "Boffa.InternalTreeBranch": {
+      "key": "d423da1de0eec09f6596b3dc065aa6c990a98aa55983c5ff9c94c55b2ffb5665",
+      "olean": "9c3f506e965ecd00f844732c55be3796c35f8bf5b26a827a7b833aec97bec65e",
+      "source": "5c23ba409d7401cd033b5155328a5c372f26feb4a368e9c689ba4c23e634e7b1",
+      "warnings": 1
+    },
+    "Boffa.InternalTreeBranchInterpretation": {
+      "key": "c90fabcac2600c8c5797292c014eb21f5a80a2cce818f50f0ebefd013c06eb00",
+      "olean": "54cd4c890e3db1941d342e3ef24616f636026726b0c2cc16f4899a006af4d03f",
+      "source": "3bef1c7864b431bffd1a44eb62ce2da6e06a9c867c3328c1d887dda74322440a",
+      "warnings": 0
+    },
+    "Boffa.InternalTreeBranchTail": {
+      "key": "64fc4956d68ab5d1e7b85cbfb4ee66a89ffad798a04eb6b0de69223e0e3235c3",
+      "olean": "f3e6833821c273af302cda0a1a4fc7b6fb11d38b10a6618f2458b90679006f86",
+      "source": "572fc8d7e214ec28be2fa8d91ae33abb6ef7c09b99e9031bbe1ccb6545c4be47",
+      "warnings": 0
+    },
+    "Boffa.InternalTreeFiniteAgreement": {
+      "key": "21cc8bbb3f9c2fdae3193c99334411454e7baaf08beac150a4fa187df51ee500",
+      "olean": "f024037b0a12675d2ca54fc05a65437093494482c00d536aaa8bd385ba7e0b80",
+      "source": "9057d9542425458c54acf358ebee9387e494d649ec85068cbb94674f5f99ab6f",
+      "warnings": 1
+    },
+    "Boffa.InternalTreeGrafting": {
+      "key": "68e6699c3ba7c81cf3356da08294d9d809339063711ef974e94b0998d94c0c21",
+      "olean": "97d6fffb95e8b06727a155e872adfee9ca9deb4f25dbd25ad75e0c91567007af",
+      "source": "862e5fdab3fef453a7079342bf15cd2b9ea2cc40e62b5c30425f1c3b12400929",
+      "warnings": 0
+    },
+    "Boffa.InternalTreeNameForcing": {
+      "key": "57303b205f18b0d733a008d669e27e8b6e4014ee18fc0c24a703de786a1cbde7",
+      "olean": "c2752228ac0e184ca3e145f63272b132797276bd409c8dc1f3d5ab6e49bc5db1",
+      "source": "d9343f8f97f712c46bd3ba953891264a871e64ba4ee5c6457486f250e489cedc",
+      "warnings": 0
+    },
+    "Boffa.InternalTreePrefix": {
+      "key": "5d43a0301185f1a955755c852ead0d2ac6fd7ad6b8e84e01a830cfd126471733",
+      "olean": "c97ce4f2fc7f88e507d96736d5203c054b1baa0fc72db12d8478a334c4927ff8",
+      "source": "6ca92de1ceb016ccab27a5a027c4bd1534318b1f0c2af12fe79678882a9589c3",
+      "warnings": 0
+    },
+    "Boffa.InternalTreePruning": {
+      "key": "c7b18a5a1c9acc628c137533517a31c744c3a801d68716fcd48197f5ca30273c",
+      "olean": "5f27da758105c904afe6bec7055db5923787d01f4d42a2107b1efeec974f4f71",
+      "source": "c1912670dacd7eefd1efd67f5c206aaf8f74d2bc7bd30644e76b215a115a7fd2",
+      "warnings": 0
+    },
+    "Boffa.InternalTreePureDecision": {
+      "key": "d553ab74d1b42326027ad847b7628b56ca93048dec226a78d55c655bfb5746b3",
+      "olean": "bfc99dae511827f47cdbc1802f199fb5e88408c0d9dc1a660fd67211a34cef57",
+      "source": "1cc95a6d01f755875c792ad2e1577c6df4d0afeb777bbcfc95e6643da5d8497d",
+      "warnings": 0
+    },
+    "Boffa.InternalTreeTailCones": {
+      "key": "cf5262177fa9635a67a243554bb886105d785050c8a7e5d543d729d2ebb94093",
+      "olean": "baee3301b9f204272604bc027f096c2276f3058edb12f9af20004d693f897584",
+      "source": "ad9f7755719b33a87de02f3b343ad952dd9bc5366ce2268f11b159602b11d5f2",
+      "warnings": 0
+    },
+    "Boffa.InternalTripleForcing": {
+      "key": "d55a139adf4b19a2bcdfd3b841293a65bbc032fc9df61deb7aad6ccc1191e585",
+      "olean": "bbadcc616989e21ec1feeaef6db2d7c57a28e38ec8081773c745b9161cb5e8e1",
+      "source": "81e8ec168f255410afddbe80d063c976686b91ffc0e57b005bff6ca8b360e726",
+      "warnings": 0
+    },
+    "Boffa.InternalTupleAction": {
+      "key": "d6c8ff5d5317685c494a44327ffb7f824c12bb68d94238d87847fac54861e73c",
+      "olean": "a4922d0df561ead660bf0cbd068ff24d7e111ac1ef80c13400577277bea31d62",
+      "source": "a352ee63053d1cb80355ee9cb091e01453f664d62b8deb4aa0142ab01d55db44",
+      "warnings": 0
+    },
+    "Boffa.InternalTupleCollection": {
+      "key": "5eae9472735c9b09e5561e42a0f4464cf168ba493212e9d98dba156ad2e7fc9a",
+      "olean": "6cbef543d2691d3278b777ec0049572838eaedf6bc0dbd55e474bf7a699f3e98",
+      "source": "a5696892a14737f84ddb2134e84e7d691d0fdf2ef2227e947f7f270a848d5933",
+      "warnings": 0
+    },
+    "Boffa.InternalTupleDomains": {
+      "key": "e5e68096fdbc2083a5bc38fa834a687ccb546ee3738e9f063f2bb56fda65405e",
+      "olean": "aa2b0704ea26a783396a0a07093ae58bb65a0cd1b48cff26582df7688eea5082",
+      "source": "f3b659d9a8ac984b7d46ca319e5c066d9635d23c2ca2c8853a52bee4e50aa601",
+      "warnings": 0
+    },
+    "Boffa.InternalTupleTransport": {
+      "key": "5377f49b0fcf55defe264b0f21fe2bf9213107a5ed0f05b7cc2b138bac67836a",
+      "olean": "b3bf8c51d48d9a6f18643f306e1ab13f388db2c576f15e900fe809c1108d4cbc",
+      "source": "a2ad48f36e1bbe21b93cf9315640abd67e0346550fa484bd99a29bf0f133e312",
+      "warnings": 0
+    },
+    "Boffa.InternalTypeTransfer": {
+      "key": "a87725554fc871b78dc1e1e8b88a35e95d64934ee14aa7780ae848370d5be314",
+      "olean": "e57ee3984d17da806e6176d66075a208f91b5d787d4441d2f3514c0cf266f470",
+      "source": "077dfe9c576ba8239e06b38d22500ae70a427ac5a136aafdb7a1dc9c55134039",
+      "warnings": 7
+    },
+    "Boffa.InternalUltrafilterTrees": {
+      "key": "254266a96d33ac4b974d3856ce3e198c01af867c09a3c79f9a382df09c135b5b",
+      "olean": "d4e3a9f329800fd0e3ba77709ab0c5ebe81648c2cb01b776fd4d411b3c517518",
+      "source": "b9480ad26d989e12cdf44f45191e6f0074646b88e36716b4ab815485bfb9e041",
+      "warnings": 0
+    },
+    "Boffa.InternalUnboundedFunctions": {
+      "key": "6c852d8e7e67104dfacf8cd4db932ee9a14b69f4be36242438eb4ea37368cda9",
+      "olean": "121ed84609686a69c71cf7b519f46e8f309291d75b3e650b6e40ee3be5e05bcd",
+      "source": "65ad3be5ffd8620f88608ead5cb3549afae5c7f25249a2e5ac709485055dfb78",
+      "warnings": 0
+    },
+    "Boffa.InternalUniformGraph": {
+      "key": "b7c471431aa5d26810edc9fbf858e7842843e04a4a7874caa4a972d377e1e04b",
+      "olean": "f4c5f07e67ecb3bb9b2560f498cedea6e95466de159f548ddb98883bab4b1cc4",
+      "source": "9ed73baa06fd1e59faf3350ca348fe3b1dfee298ee1494b3e8d2fdfb55a73899",
+      "warnings": 0
+    },
+    "Boffa.InternalUsedLabels": {
+      "key": "d5ab8b2877e186a441cf65f98dc2fd530afa3330eceb3ec3e3d2078e12a9888d",
+      "olean": "1d5aeb1bd59787260cb0e0a2fb510bedee8c5e771064f2e921e6ea9b9959997d",
+      "source": "d3fe855d58b844395506a848e9067e02ad248d22db98cf6a19ead065d32270e5",
+      "warnings": 0
+    },
+    "Boffa.InternalValuations": {
+      "key": "cefed08341648ab65eabc9b5ebc8ad13c18b3862e025680dfe651b233555390d",
+      "olean": "d1cec5b1c4bfc8a0093c65cd8b9cd50df409199027ed089d6283122f72f76a00",
+      "source": "62211e2c628568f35f4105e4a5f0da3f2c5e9805ec2e2bb97d64c83bba9dbb8e",
+      "warnings": 0
+    },
+    "Boffa.InternalVertexStage": {
+      "key": "7dcc0bf5e5f401d1ef04b0c0904ea18e21635ad615ec538bbf94e279fe9b5791",
+      "olean": "b758097eb1b707810f6f769c815b57646f5b964ef0cbec4128a0171d1bf8e192",
+      "source": "cf4579e58988a2bb0e64a1102cc81dd3e650c418fd2e3a08169ed064bbf69cc0",
+      "warnings": 0
+    },
+    "Boffa.InternalWeakHomogeneity": {
+      "key": "4c9ebac1fa695b14c4ed5211339f3eace1792d64b7a11252934f9fcc47212f4d",
+      "olean": "1f2647c5c977811d1aa9c61913b36ae6a46c2e7fcaf94865325078a1b99b757f",
+      "source": "7660054501c77d5e13dc01ac3dd419ea1f34e7e7cc4a0ca69fad14317bca23a3",
+      "warnings": 0
+    },
+    "Boffa.InternalWellOrderImage": {
+      "key": "7d9f1a510b6418d75ea2cbed1f5a688a12cdce30aa14bc0d4b0dcc81e26c3968",
+      "olean": "2481e2e349ffd4140eb491809436506e302cd6d550ea68267fe4d920a5ed980a",
+      "source": "cea00619d62e2b3dd6b49c4b765424eb52e5eb3ddb4df1ad9b46dae967f04193",
+      "warnings": 0
+    },
+    "Boffa.InternalWellOrderTransport": {
+      "key": "c3a71dac1ee5582a4818c7855e1a5b502e2c1e3ab28c00ab508e196af55d4b1f",
+      "olean": "cfa9e2fb139cfeea723117a4c5b67167a571a47177f45f7096e30165e115d415",
+      "source": "0819e4e0092ad8db2e2f8e0332ccb4fadabf204f0666c54865e70d2843b91d88",
+      "warnings": 0
+    },
+    "Boffa.InternalWellOrdering": {
+      "key": "407fb3b36105c2641b50dbdb30a85ead0cc57d34be8c1429f7b1804775b0619e",
+      "olean": "e3b9e51eff4eb34cdd32a1c79f164ee384c42a88c95743ee90fa460c314842d5",
+      "source": "ffb4423cdfc11727d50b3aac39c52e568471772d6759f7bdf1cb93b11e28c67e",
+      "warnings": 0
+    },
+    "Boffa.InternalWellOrders": {
+      "key": "979bb866d22f820af397b5553e6e3c021b0059bc80b780b33798b17b88d3a6ab",
+      "olean": "b814f6ed7bb515de69f65881e878af985e112c319c9249940e92bae197c3a591",
+      "source": "722126c031e36d6c4b961ba2c3bd44464e242d069a1947f799ef4fedd9e9fd72",
+      "warnings": 0
+    },
+    "Boffa.InternalZFCDecisions": {
+      "key": "2ca43984b75638a4f083b1bc71ea5f788b5b3fb79359770f06e4b33d370dbef7",
+      "olean": "a7238a9badd9d55aa7e4890729f917385adaee54f3eb4d04b73705db47430198",
+      "source": "5ac7bd1b363ecbd6b57221581fe5aa0e0a593ac11cb7cfdec509c1b4672da4d7",
+      "warnings": 0
+    },
+    "Boffa.LemmaTwo": {
+      "key": "94c692b797d3b442e0b74bb98ae598e5c375893155bf7f67af8c09f8bb6f5e10",
+      "olean": "abe92a607ff0ce002b379edc8d1c5b2a1194731b42e228be1981641cde890083",
+      "source": "e3fefd4647ebcd30dad2577b69c68c4c58f97a25e8849fdc976e8734ba83eb15",
+      "warnings": 0
+    },
+    "Boffa.LocalDecoder": {
+      "key": "96a5221c3cb56621b84963b86ed348aee1c37d0512a07c267daa2c6ee74d8f0f",
+      "olean": "ae17886c54e00561647ab6a12980dbf171f2d3b735ce46b7b5f31eec8ce0d06b",
+      "source": "9eab09336bcba26cde49ef933c47f838c42a64c3d14a003ff5962a63405a5624",
+      "warnings": 0
+    },
+    "Boffa.ManuscriptAssembly": {
+      "key": "df1caa1c0c609bb80fb96ce35fedecf3dada7fe4886d64d6f745c3844594e1fd",
+      "olean": "33b89a3bf2f31308f81a4010f49ba8b0aa078b6512f6381d028305867da68a47",
+      "source": "13583d1ba67164efd46acf43d425722b5e1c7e5f309321632ca352f7077f3b1c",
+      "warnings": 3
+    },
+    "Boffa.ManuscriptGraphShift": {
+      "key": "e64cc3f47aabc02557b30f5ceb9e9ed6cb9034b0bd32ddb5ae1f466f7636ef47",
+      "olean": "c81ba0c3e1d118044210bef4993649d6088de485c6052b212fb3d6419a1b8d7f",
+      "source": "dd2cb21ad5da7dda703ccd3a76cd4523402dd37106207783b2617ab3b717f396",
+      "warnings": 1
+    },
+    "Boffa.MembershipLanguage": {
+      "key": "0f004833603e5850b6205b95c86a87cb660df43f67eca907b270a82ee3703218",
+      "olean": "16c0fd8b80cd40e5960dc5eb152c402f8739f18c0736781543b1e4df70660383",
+      "source": "c8dd2a9bac53a5796aca009f1731a3d1bb2fac7ef7bbc623a0750563b18a3a95",
+      "warnings": 0
+    },
+    "Boffa.MembershipUltraproduct": {
+      "key": "ef43ade0f4d74d96788714c976fa96d8cd64bfa6db14b575283701c421980f4a",
+      "olean": "a209e5bdd5e8e1e5ed06fc273d8d426cb174aa163d69a1e7bc9018c8f79e9691",
+      "source": "d3b5a25c4be1e234963e0125fd6942230e650f5bde7c63b6d33430b1967841e7",
+      "warnings": 1
+    },
+    "Boffa.NeighborhoodEncoding": {
+      "key": "4d4a020fa53bb9cdd1af6d4999d563a124548767f95a614d14a385dff1c060e8",
+      "olean": "60431ba1dee6f8aa12d7a9439a6251d3524bc5297990ca22e33e749d60f43367",
+      "source": "ee7c1c553b6854cc8801642b511aa74b6107fe4de9e46ffb2fc1a5a041253b90",
+      "warnings": 0
+    },
+    "Boffa.NewFoundations": {
+      "key": "0d6a797950cad9c7bbaf0c56f52e65eddb2cc4dc0ca8d5fcd0af32219f21012a",
+      "olean": "70ddb23dea957bf9f7ef5483ef9c043c3d9ee7e888028987f93900af7a9c692d",
+      "source": "af73e077da9376da1586ab952fefd1b3ff2722dacb5d48b5f27cd2c666876cdb",
+      "warnings": 0
+    },
+    "Boffa.Obligations": {
+      "key": "3d3b631ab3bc6c50bb5fa51d437d5cdafb4c20e373975386a52fd0a3477669dd",
+      "olean": "2bde252aec1eaadba90f3a2d2ab9030a559a36a5366315305a039df68f96d2af",
+      "source": "8dabee6e2616090c1329f46c75a26a4eb5cb3fdee7b5fe166fb5186396e56385",
+      "warnings": 0
+    },
+    "Boffa.OrdinalCoding": {
+      "key": "3c2fe41236c653359747965de34ffecb020262895dd50999f895a8bcf60bd32d",
+      "olean": "bccd6877d902f11f36eced5823b7d4601e26b761c0524c78a9dda9eee5b3864b",
+      "source": "e0fb5e5c10b69ebd1c8698f1a3ef8dc6ce2fa3481a83551e4f521dbff4819266",
+      "warnings": 0
+    },
+    "Boffa.PermutationConditions": {
+      "key": "58f46bbba74ee1bf8842cabd4b310c58fbc8c241b902d4f5ca7c8ebb3eb402d3",
+      "olean": "bbdc91229925e99b2c41244a950ee265fe521cfd24ab392d2cb3bb3858ffb753",
+      "source": "7cab05efc657ccc746e92e32c83f094b3eee5196a369c6355c55e3780ead2d12",
+      "warnings": 0
+    },
+    "Boffa.PowerSetEquivalence": {
+      "key": "00fe7e9f003be01406608b2e59e18a2f7a5e3d6576ffbfd07da0b93de8a2ff53",
+      "olean": "51f697eb6ebd41c3e30456b1ff500e97be8dce0572878cd1880fda35d1d132eb",
+      "source": "67638dfcf2f342de09e17f6bd3aae88a660ba5f98044a303d1c5ee5673c8a170",
+      "warnings": 0
+    },
+    "Boffa.ProtectedDisplacement": {
+      "key": "968be7bc8f41e53c5a203583a9cd1f88f8048e8d60b0b31eec5eb36416b231db",
+      "olean": "6f1a6359a6d48ec3549c00546d8d199b62dc5ef5865e4c7061a52d0f2818ca7c",
+      "source": "3d88718f3f95df4e6ca43b9807b54efcec4908970b553ed10043018b6bc72bbd",
+      "warnings": 0
+    },
+    "Boffa.RankBoundedNameAction": {
+      "key": "0a76bb1b96cc851ee7402f34ee045b761493771933545afac5a44039322fb0a3",
+      "olean": "44a391d17687abb53abf35938f1c2f7f7c4bee9cc87f7e811769aa27dd8dd6cd",
+      "source": "966ef9518fd650e9d7510aeab790ae5390129e5bef7c580ac9daf94d3c276237",
+      "warnings": 2
+    },
+    "Boffa.RecordCoding": {
+      "key": "8d563ea29322e4a23cdc9048af1067b301edc05a6c21c982c65085dea2d57f2c",
+      "olean": "b0779344ec8174e6f05f8c5b97153b07978a74c0d3b830660003fb56649d581b",
+      "source": "e0fd270d67af2a90dfda380574c2163f653b9ff002c8b62b26a15d98e514227b",
+      "warnings": 0
+    },
+    "Boffa.RecordCollection": {
+      "key": "54f51a80b6afcf89812781e1b63b0ee38ffb11a7366282d81ead30a8362d9d07",
+      "olean": "73cac0314db1e496e96256e6fcdb2a7e16646c09b9f146b65b95de216cd72ac7",
+      "source": "3d44afdb4512d46b0ca52f835b38fc27e9460f63a0e34ebbd8c551e123e9cc5c",
+      "warnings": 3
+    },
+    "Boffa.RecordRanks": {
+      "key": "1abcd770ce7c04513f2b40f7def181f79176f1a8d9ed6afd4b56a7e37e9ae62b",
+      "olean": "a4d732d56ec666dce0352b32d63474050382d5b397474d908180fa377fb0f760",
+      "source": "e25441977b56ab3d5a2f04cffab97132ddb5960e505a477aaa46f8bd9329cb98",
+      "warnings": 0
+    },
+    "Boffa.RecordRegions": {
+      "key": "ce78f111cafd5ecaeff2850ea365a1a1602e9ad235d0bb63a3ae18b61d428a3c",
+      "olean": "6d64ddc2bb45d561a102e46ef18ad7d4b8c04dff5cf705be5ba87300325049d3",
+      "source": "649c367f04ea1d789d6ce4f4f7e156f3358e8a10727725b7426579c2aad2bd97",
+      "warnings": 0
+    },
+    "Boffa.RelationalLogic": {
+      "key": "61bb3844a84f01f4b519207393f23171a9200a02b26026f74ede1a5b1a29ac70",
+      "olean": "98a55ee1b3ca183ea625f79ffb9a18d82e701c87d14d317bf238788c25bc32c3",
+      "source": "8752af704db7e28ef32b258a9dbda3dbea1d8eec79dde7656eb2b6893ef8d921",
+      "warnings": 1
+    },
+    "Boffa.ScottCardinals": {
+      "key": "d9679251ef7bfe39d4f8ef8321a4f7f14594767e23b659c7368044ab5cbb25cf",
+      "olean": "b4d5a7a70ba4bb0645e2cc43b325ad3c8be3444af193380d120df02f4f388272",
+      "source": "406613c9222a90b460262b6f6b6b9a79ac87e0b016af6252d94ba71dc4bcac03",
+      "warnings": 0
+    },
+    "Boffa.SequenceCompactness": {
+      "key": "373411015d6a741f4d18cca0091e6023d824171e8d16239912e05f4549c2c7fa",
+      "olean": "0914bbe0c50f3ef7e11a702f193b5825b8cd4ea856c592acb4ad1fa53fbbcef4",
+      "source": "0cbc41c532bb741faae0b015427e8eb5d13de0fb473b7b499c62e684e37ed7d9",
+      "warnings": 3
+    },
+    "Boffa.SequenceTail": {
+      "key": "bbc671393ee1c0f8963a4b53b42b854cca43c080de300f02cfcb0ebb831b8bf6",
+      "olean": "d824a95a8240a3962b52fa2cf2a24a167003069d340e3809e3d3b2315896982b",
+      "source": "3ed14b7a1a18d9c5e9f69a4ecd232cf10a9f0ce66768cf0d8a14f1fc39bf6f9f",
+      "warnings": 0
+    },
+    "Boffa.SetDefinability": {
+      "key": "1c73c025435cc620fe2640a2b9c9449263aab2c2ef643356f78ebf35495e835d",
+      "olean": "8ad1dbf02984df640d232bb951b443f1d7d3684a70d0c1ed1027c934d7aeb1b7",
+      "source": "3ec9d445e48f36182b34bb1625fa7dd5a1ee22a0413059f883ddddac3e4ed947",
+      "warnings": 0
+    },
+    "Boffa.SetNameForcingLaws": {
+      "key": "8b72970504816f333e96080a5df6885246a4cfd87341d0bbb4e508030f11dc21",
+      "olean": "d76e4603e4c21329a45976574efe79b380e024b91b3661cdbeab461ccabbef27",
+      "source": "5e592732e0c7fd04ea85cc78754e8025131f5c24110d216188aa7a7d1359a656",
+      "warnings": 1
+    },
+    "Boffa.SetNameQuotientAxioms": {
+      "key": "861dc96bf47e58d199607178926e46a5e09951dd15e68caca9690f128901b046",
+      "olean": "ba3f15130a89086505252695e2cf3a7615be2cb04a0db94ffb8eaa737502c292",
+      "source": "0794d963ad4d8a9690de0f7a6c7385f82a4dcaaeaf63829879ab03e718f1dabe",
+      "warnings": 0
+    },
+    "Boffa.SmallBitsOrder": {
+      "key": "9bfc8378bd556c5ecb7acb2133ffebff4344e6d95f57e9ac535363eea253eb40",
+      "olean": "58db43ea02b5f9feb18ffabc8142686be551405cdd33273d223d07d5638337a2",
+      "source": "8d7eeb7840a161ad49fa805b57ce124762a0554eb7317776a458680855cb8338",
+      "warnings": 0
+    },
+    "Boffa.StagedGraph": {
+      "key": "987751af3f4bbfc867cc822d99747487bd046fce6bde083abdee4a55357adf64",
+      "olean": "e0d54d8f905a62f610f09ceda969cd6ed42a0a20d03b109922a0191d1fa819af",
+      "source": "72c8bfcc8b3603b14fa8b78e3c33fb8c07472459511392b1f410b2d056cd85a5",
+      "warnings": 1
+    },
+    "Boffa.SupportComparison": {
+      "key": "0c43432d715de0d1643b63934f6e48a330f4cbc7ef2f7217875f66b41f6a1354",
+      "olean": "5af3e343ce97750292c5981b2987cebcb37e9d257b61c7a6acc9a96730eea97b",
+      "source": "48b49bcdd47b9f839b60c135af8d49839482bf10e10279a66ca807f592bdd6c7",
+      "warnings": 0
+    },
+    "Boffa.SymmetryComposition": {
+      "key": "5a98e2f175470f52e67d580cddd7c6456c8da4b02afdd389a1a00131dca6c237",
+      "olean": "5b145f6c9a704e56fb5a9c015042166732ffe0888b35ce58348fba5e0b920816",
+      "source": "8603674fab97bbb4a3316bf57f178f0d375182bd5ac43c2462b42ec0a2812259",
+      "warnings": 0
+    },
+    "Boffa.TransportedEvaluation": {
+      "key": "425e241ad6ab13e0bd7316af8b25926d802c2111a2287d2a928c84dd85560cb5",
+      "olean": "a32edd328a55399d3df6921f7e5af1ac2e738e199438f74c16259d008c34fd1b",
+      "source": "8f6f980ce639561fb552028620bdd2cd204944e87420b5e32f8bea9893d0c303",
+      "warnings": 0
+    },
+    "Boffa.TransportedPullbackStabilizer": {
+      "key": "bf3499e5f52cf56064bd94b2a9cfe85e92ceba3909775ccc382a75fbf5ff7090",
+      "olean": "e986a3abf2ab9c26e70a83623bb49d73f565572d28eb5da400fd6cccc18a3973",
+      "source": "fd0d79f5d8c4ae31bfe4efb5de5a53351099b12cbaf674a909f6dcd829725475",
+      "warnings": 0
+    },
+    "Boffa.TruthGeneric": {
+      "key": "b6955a6738ae2b3740c345baa3c80da63b5a07c964fbdae6dce637450a73ef6c",
+      "olean": "f150649ebf5f8b5d996073e6ef006267399e1406b2de1d338a15540ee6b7dfaa",
+      "source": "d0f3bb9a9b9cbe2b0dfa1f155e092712284bbc4db738da851ca2125eecc0425f",
+      "warnings": 0
+    },
+    "Boffa.TupleRecords": {
+      "key": "6888dda05934c1c8171080b11c4ae64865e00ee11a3f2fcf0de3e3d1c6cd84d6",
+      "olean": "cfa383a097ec48a21e3996c74ebd3c918fe82ade4148e842f41837313b870ddc",
+      "source": "a12e65d15a725ce2c75b37025d37e519d5aa89d08f3f8d44533b5d5f3be55f77",
+      "warnings": 10
+    },
+    "Boffa.UniformTruth": {
+      "key": "3f3c99f0f2a5f93c00b01a99fa6198ee6d490f9af54285341252b92524dabc34",
+      "olean": "9851872221f4c3919e0a62dc9fae338f046df24854f6c81f05196a45755b1b9b",
+      "source": "d2891ab95cc25310b38097b366ca636461276722ca3b5b0db00d0b4495945604",
+      "warnings": 2
+    },
+    "Boffa.UniqueEvaluation": {
+      "key": "20ced85fff836535d98ef994ab085662ee5ba7d6692933cd32ef234a931a41cc",
+      "olean": "0bfa850bbab0f09f96ad9f81af3b52b718a72fe2f5ae634d167948865f49712a",
+      "source": "17561b58a80cfc2f4b4bf7c9ee4e37d42bbe73a93d4202f8c5db93c9c07f2bc4",
+      "warnings": 0
+    },
+    "Boffa.VariableEncoding": {
+      "key": "d6736ddfc9e328be6444dba91a67262e3e2b4d91f6415112ba342ab315934531",
+      "olean": "972dfc3aaff1e43f0fd3c9bbaa60c55da17101c79e49ae448f6528fc06b46149",
+      "source": "bf8464324b5d3326c63f515157994ef03692915b961577de42743b856af068ee",
+      "warnings": 0
+    },
+    "Boffa.ZFSentences": {
+      "key": "35bf0ab46e7132cb70f8b87b5e8dec53cd0f5789cc6f03a5234533f94fa97b3c",
+      "olean": "314f6af8c6687565344f0ee808c885eb9c7c00258c61b03b52b6b8f49eaa63d3",
+      "source": "1673305c1eb92466446f182a70288d3cc9eb7b52fdc5c99492fcf8f541c0735b",
+      "warnings": 0
+    }
+  },
+  "projectModules": 337,
+  "trust": 0,
+  "warnings": 144
+}

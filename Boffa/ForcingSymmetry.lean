@@ -152,6 +152,7 @@ def quotientInverse (s : Symmetry F) (G : Set P) (hG : OrderFilter G) :
   Quotient.map s.names.symm (by
     intro a b hab
     apply (eqG_transport_iff s G (s.names.symm a) (s.names.symm b)).mp
+    change EqG F (transport s G) a b at hab
     simpa only [Equiv.apply_symm_apply] using hab)
 
 theorem quotient_left_inverse (s : Symmetry F) (G : Set P) (hG : OrderFilter G) :

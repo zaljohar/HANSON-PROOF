@@ -17,6 +17,7 @@ namespace Boffa.ConcreteHierarchy
 
 open SetDefinability
 open Ordinal Order
+open scoped ZFSet
 
 universe u
 
@@ -146,7 +147,7 @@ theorem level_succ {seed : ZFSet.{u}} (hseed : seed.IsTransitive)
   · intro hx
     exact Def_subset_level seed (lt_succ a) hx
 
-theorem level_limit (seed : ZFSet.{u}) {a : Ordinal.{u}} (ha : a.IsLimit) :
+theorem level_limit (seed : ZFSet.{u}) {a : Ordinal.{u}} (ha : IsSuccLimit a) :
     level seed a = ⋃₀ ZFSet.range (fun b : Set.Iio a => level seed b.val) := by
   apply ZFSet.ext
   intro x
@@ -174,7 +175,7 @@ noncomputable def LLevel (A : ZFSet.{u}) (a : Ordinal.{u}) : ZFSet.{u} :=
 theorem LLevel_succ (A : ZFSet.{u}) (a : Ordinal.{u}) :
     LLevel A (succ a) = Def (LLevel A a) := level_succ (transitive_tc A) a
 
-theorem LLevel_limit (A : ZFSet.{u}) {a : Ordinal.{u}} (ha : a.IsLimit) :
+theorem LLevel_limit (A : ZFSet.{u}) {a : Ordinal.{u}} (ha : IsSuccLimit a) :
     LLevel A a = ⋃₀ ZFSet.range (fun b : Set.Iio a => LLevel A b.val) :=
   level_limit (tc A) ha
 

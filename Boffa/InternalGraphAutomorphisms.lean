@@ -222,7 +222,7 @@ theorem exists_automorphism_of_bounded_match (K : GraphContext hz I C H f) (hc :
     obtain ⟨hx,ha⟩ := rel_typed hz typed hxa
     obtain ⟨hy,hd⟩ := rel_typed hz typed hyd
     rw [rel_edgeGraph,rel_edgeGraph]
-    simpa only [hx,hy,ha,hd,true_and] using (hq.edges x a y d ha' hd').symm
+    simpa only [hx,hy,ha,hd,true_and] using! (hq.edges x a y d ha' hd').symm
   · intro x y b hxy
     obtain ⟨q,hq,hxy'⟩ := (rel_union hz S x y).mp hxy
     obtain ⟨i,hi⟩ := (hS q).mp hq

@@ -1,0 +1,1726 @@
+Resolving dependencies
+Building Challenge
+⚠ [1263/1381] Replayed Boffa.Elementary
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Set.Function` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Order.Monotone.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1264/1381] Ran Boffa.Elementary:irArts
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Set.Function` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Order.Monotone.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1275/1381] Replayed Boffa.VariableEncoding
+warning: Boffa/VariableEncoding.lean: imports `Mathlib.Data.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1276/1381] Ran Boffa.VariableEncoding:irArts
+warning: Boffa/VariableEncoding.lean: imports `Mathlib.Data.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1277/1381] Replayed Boffa.ForcingConditions
+warning: Boffa/ForcingConditions.lean:55:31: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [joinBits, hq, hbd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2007/2147] Replayed Boffa.PermutationConditions
+warning: Boffa/PermutationConditions.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2008/2147] Ran Boffa.PermutationConditions:irArts
+warning: Boffa/PermutationConditions.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2009/2147] Replayed Boffa.PowerSetEquivalence
+warning: Boffa/PowerSetEquivalence.lean: imports `Mathlib.SetTheory.Cardinal.SchroederBernstein` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2010/2147] Ran Boffa.PowerSetEquivalence:irArts
+warning: Boffa/PowerSetEquivalence.lean: imports `Mathlib.SetTheory.Cardinal.SchroederBernstein` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2011/2147] Replayed Boffa.FiniteEvaluation
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2012/2147] Ran Boffa.FiniteEvaluation:irArts
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2013/2147] Replayed Boffa.MembershipLanguage
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Logic.Equiv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Data.Nat.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2014/2147] Ran Boffa.MembershipLanguage:irArts
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Logic.Equiv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Data.Nat.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2015/2147] Replayed Boffa.StagedGraph
+warning: Boffa/StagedGraph.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/StagedGraph.lean:141:13: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2016/2147] Ran Boffa.StagedGraph:irArts
+warning: Boffa/StagedGraph.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2017/2147] Replayed Boffa.Displacement
+warning: Boffa/Displacement.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Displacement.lean:40:32: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:40:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:43:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:43:46: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:48:34: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:48:46: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:53:34: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:53:46: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:88:30: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:93:32: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:105:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2018/2147] Ran Boffa.Displacement:irArts
+warning: Boffa/Displacement.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2021/2147] Replayed Boffa.GraphMaps
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2022/2147] Ran Boffa.GraphMaps:irArts
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2023/2147] Replayed Boffa.TupleRecords
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.Fintype.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.List.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/TupleRecords.lean:90:13: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:135:13: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:161:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:179:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:190:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:269:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:295:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:317:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:329:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:431:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2024/2147] Ran Boffa.TupleRecords:irArts
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.Fintype.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.List.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2035/2147] Replayed Boffa.HomogeneityBase
+warning: Boffa/HomogeneityBase.lean:161:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2037/2147] Replayed Boffa.HomogeneityExtension
+warning: Boffa/HomogeneityExtension.lean:77:41: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:88:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:94:40: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:98:40: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:103:38: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:108:47: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:113:34: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:137:34: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:146:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:191:21: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:196:38: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:215:37: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:234:31: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:242:29: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:260:39: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:309:37: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:315:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:330:31: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2041/2147] Replayed Boffa.GraphHomogeneity
+warning: Boffa/GraphHomogeneity.lean:80:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2051/2147] Replayed Boffa.ForcingClosure
+warning: Boffa/ForcingClosure.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/ForcingClosure.lean:43:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/ForcingClosure.lean:50:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/ForcingClosure.lean:64:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/ForcingClosure.lean:71:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2052/2147] Ran Boffa.ForcingClosure:irArts
+warning: Boffa/ForcingClosure.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2053/2147] Replayed Boffa.ForcingDistributivity
+warning: Boffa/ForcingDistributivity.lean:158:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/ForcingDistributivity.lean:159:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2055/2147] Replayed Boffa.FreshBits
+warning: Boffa/FreshBits.lean:24:21: This simp argument is unused:
+  Function.update_of_ne h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitDomain, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2063/2147] Replayed Boffa.CountableGeneric
+warning: Boffa/CountableGeneric.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableGeneric.lean:3:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [2064/2147] Ran Boffa.CountableGeneric:irArts
+warning: Boffa/CountableGeneric.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2083/2147] Replayed Boffa.SetDefinability
+warning: Boffa/SetDefinability.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2084/2147] Ran Boffa.SetDefinability:irArts
+warning: Boffa/SetDefinability.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2085/2147] Replayed Boffa.ConcreteHierarchy
+warning: Boffa/ConcreteHierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2086/2147] Ran Boffa.ConcreteHierarchy:irArts
+warning: Boffa/ConcreteHierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2089/2147] Replayed Boffa.OrdinalCoding
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2090/2147] Ran Boffa.OrdinalCoding:irArts
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2091/2147] Replayed Boffa.ForcingSemantics
+warning: Boffa/ForcingSemantics.lean: imports `Mathlib.Order.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2092/2147] Ran Boffa.ForcingSemantics:irArts
+warning: Boffa/ForcingSemantics.lean: imports `Mathlib.Order.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2097/2147] Replayed Boffa.ForcingSymmetry
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2098/2147] Ran Boffa.ForcingSymmetry:irArts
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2118/2147] Replayed Boffa.GeneralFilters
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Order.Monotone.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GeneralFilters.lean:2:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+warning: Boffa/GeneralFilters.lean:77:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2119/2147] Ran Boffa.GeneralFilters:irArts
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Order.Monotone.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2121/2759] Replayed Boffa.CountableSyntax
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Logic.Encodable.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean:4:0: 'Mathlib.Data.Countable.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Basic
+⚠ [2122/2759] Ran Boffa.CountableSyntax:irArts
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Logic.Encodable.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2125/2759] Replayed Boffa.UniformTruth
+warning: Boffa/UniformTruth.lean:86:12: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/UniformTruth.lean:89:12: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2131/2759] Replayed Boffa.ForcingTranslation
+warning: Boffa/ForcingTranslation.lean:61:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:77:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:86:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:98:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:106:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+⚠ [2137/2759] Replayed Boffa.GroundTruthSet
+warning: Boffa/GroundTruthSet.lean:136:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/GroundTruthSet.lean:146:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+⚠ [2139/2759] Replayed Boffa.GroundGenericTransport
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2140/2759] Ran Boffa.GroundGenericTransport:irArts
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2153/2759] Replayed Boffa.InternalSets
+warning: Boffa/InternalSets.lean:27:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:34:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:42:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:50:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:58:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:74:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:82:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:90:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:172:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2161/2759] Replayed Boffa.InternalFunctionUpdates
+warning: Boffa/InternalFunctionUpdates.lean:27:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2167/2759] Replayed Boffa.InternalBitNames
+warning: Boffa/InternalBitNames.lean:45:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2219/2759] Replayed Boffa.InternalOmega
+warning: Boffa/InternalOmega.lean:128:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2261/2759] Replayed Boffa.InternalCantorBernstein
+warning: Boffa/InternalCantorBernstein.lean:101:42: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Boffa/InternalCantorBernstein.lean:117:41: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [2279/2759] Replayed Boffa.SetNameForcingLaws
+warning: Boffa/SetNameForcingLaws.lean:145:2: Try this: intro x sx hxa q hqp hqs r hrq
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+⚠ [2375/2759] Replayed Boffa.InternalSatisfactionLaws
+warning: Boffa/InternalSatisfactionLaws.lean:34:36: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF, (numeral_injective hZF).eq_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2409/2759] Replayed Boffa.InternalTermExtensions
+warning: Boffa/InternalTermExtensions.lean:62:5: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2433/2759] Replayed Boffa.InternalRowEnumeration
+warning: Boffa/InternalRowEnumeration.lean:93:69: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Boffa/InternalRowEnumeration.lean:93:79: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Boffa/InternalRowEnumeration.lean:98:69: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Boffa/InternalRowEnumeration.lean:98:79: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [2447/2759] Replayed Boffa.InternalBoundedAbsoluteness
+warning: Boffa/InternalBoundedAbsoluteness.lean:96:25: This simp argument is unused:
+  Classical.not_imp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [not_forall, not_not]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2449/2759] Replayed Boffa.InternalBoundedSetReadouts
+warning: Boffa/InternalBoundedSetReadouts.lean:31:69: This simp argument is unused:
+  realize_allIn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [singletonAt, BoundedFormula.toFormula_and, realize_and, BoundedFormula.toFormula, Realize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/InternalBoundedSetReadouts.lean:47:64: This simp argument is unused:
+  realize_allIn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairAt, BoundedFormula.toFormula_and, realize_and, BoundedFormula.toFormula_or, realize_or,
+    BoundedFormula.toFormula, Realize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2453/2759] Replayed Boffa.InternalBoundedRecovery
+warning: Boffa/InternalBoundedRecovery.lean:50:47: This simp argument is unused:
+  realize_allIn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [membersFormula, membersBoundedFormula, realize_existsIn, BoundedFormula.toFormula_and, realize_and,
+    BoundedFormula.toFormula, Realize, RecoveredMember, UniqueIn, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2485/2759] Replayed Boffa.RankBoundedNameAction
+warning: Boffa/RankBoundedNameAction.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RankBoundedNameAction.lean:46:71: This simp argument is unused:
+  Equiv.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [act, List.map_cons, ih a, Equiv.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/RankBoundedNameAction.lean:65:47: This simp argument is unused:
+  Equiv.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [act, List.map_cons, ih a, Equiv.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2486/2759] Ran Boffa.RankBoundedNameAction:irArts
+warning: Boffa/RankBoundedNameAction.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2511/2759] Replayed Boffa.InternalGlobalNameAction
+warning: Boffa/InternalGlobalNameAction.lean:17:11: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2517/2759] Replayed Boffa.InternalConditionAction
+warning: Boffa/InternalConditionAction.lean:110:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalConditionAction.lean:120:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalConditionAction.lean:125:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalConditionAction.lean:128:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalConditionAction.lean:148:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2541/2759] Replayed Boffa.InternalDisplacement
+warning: Boffa/InternalDisplacement.lean:27:26: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2671/2759] Replayed Boffa.MembershipUltraproduct
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Ultrafilter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Germ.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2672/2759] Ran Boffa.MembershipUltraproduct:irArts
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Ultrafilter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Germ.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2673/2759] Replayed Boffa.BackAndForth
+warning: Boffa/BackAndForth.lean:44:21: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/BackAndForth.lean:44:32: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/BackAndForth.lean:142:39: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2675/2759] Replayed Boffa.CountableAutomorphism
+warning: Boffa/CountableAutomorphism.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableAutomorphism.lean:66:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/CountableAutomorphism.lean:69:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2676/2759] Ran Boffa.CountableAutomorphism:irArts
+warning: Boffa/CountableAutomorphism.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2679/2759] Replayed Boffa.SequenceCompactness
+warning: Boffa/SequenceCompactness.lean:19:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/SequenceCompactness.lean:22:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/SequenceCompactness.lean:25:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2685/2759] Replayed Boffa.InternalPowerShift
+warning: Boffa/InternalPowerShift.lean:95:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2687/2759] Replayed Boffa.RelationalLogic
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean:3:0: 'Mathlib.Data.Countable.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Basic
+⚠ [2688/2759] Ran Boffa.RelationalLogic:irArts
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2691/2759] Replayed Boffa.FirstOrderDerivation
+warning: Boffa/FirstOrderDerivation.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/FirstOrderDerivation.lean:55:55: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2692/2759] Ran Boffa.FirstOrderDerivation:irArts
+warning: Boffa/FirstOrderDerivation.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2693/2759] Replayed Boffa.HenkinExtension
+warning: Boffa/HenkinExtension.lean:14:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Boffa/HenkinExtension.lean:101:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/HenkinExtension.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2707/2759] Replayed Boffa.InternalTypeTransfer
+warning: Boffa/InternalTypeTransfer.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/InternalTypeTransfer.lean:76:26: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalTypeTransfer.lean:76:59: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalTypeTransfer.lean:79:26: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalTypeTransfer.lean:79:59: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalTypeTransfer.lean:114:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalTypeTransfer.lean:118:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalTypeTransfer.lean:119:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2708/2759] Ran Boffa.InternalTypeTransfer:irArts
+warning: Boffa/InternalTypeTransfer.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2713/2759] Replayed Boffa.InternalReflectionBounds
+warning: Boffa/InternalReflectionBounds.lean:46:27: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Boffa/InternalReflectionBounds.lean:65:87: This simp argument is unused:
+  not_not
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, false_implies, true_and, true_implies, not_exists, not_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2719/2759] Replayed Boffa.ManuscriptAssembly
+warning: Boffa/ManuscriptAssembly.lean:27:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/ManuscriptAssembly.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/ManuscriptAssembly.lean:58:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2727/2759] Replayed Boffa.InternalColorCompatibility
+warning: Boffa/InternalColorCompatibility.lean:34:66: This simp argument is unused:
+  forall_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [omegaSet_iff_eq hz, exists_eq_left, isSuccessor_iff hz, CompatibleIndices, Tail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/InternalColorCompatibility.lean:68:4: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2731/2759] Replayed Boffa.InternalStagedGraph
+warning: Boffa/InternalStagedGraph.lean:98:33: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2737/2759] Replayed Boffa.InternalStageMatching
+warning: Boffa/InternalStageMatching.lean:82:9: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2754/2852] Replayed Boffa.InternalFiniteOrbits
+warning: Boffa/InternalFiniteOrbits.lean:49:10: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2770/2852] Replayed Boffa.ManuscriptGraphShift
+warning: Boffa/ManuscriptGraphShift.lean:50:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2784/2852] Replayed Boffa.InternalTreeBranch
+warning: Boffa/InternalTreeBranch.lean:47:13: This simp argument is unused:
+  ev
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [isCheck_iff_eq hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2802/2852] Replayed Boffa.InternalTreeFiniteAgreement
+warning: Boffa/InternalTreeFiniteAgreement.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2816/2852] Replayed Boffa.BoffaForward
+warning: Boffa/BoffaForward.lean:12:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2826/2852] Built Boffa.IndexedGraph (1.1s)
+warning: Boffa/IndexedGraph.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/IndexedGraph.lean:41:4: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2827/2852] Ran Boffa.IndexedGraph:irArts
+warning: Boffa/IndexedGraph.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2830/2852] Built Boffa.RecordRanks (1.1s)
+⚠ [2832/2852] Built Boffa.RecordCollection (1.1s)
+warning: Boffa/RecordCollection.lean:63:2: Unused tactic linter: `change
+  ZFSet.rank (RecordRanks.recordCode r.val) < IndexedGraph.rankBound v` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Boffa/RecordCollection.lean:126:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/RecordCollection.lean:131:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2834/2852] Built Boffa.CopyNames (1.1s)
+warning: Boffa/CopyNames.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CopyNames.lean:29:40: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [setValue, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/CopyNames.lean:174:48: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vertexCollection, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/CopyNames.lean:189:46: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeCollection, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/CopyNames.lean:207:47: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [colorCollection, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2835/2852] Ran Boffa.CopyNames:irArts
+warning: Boffa/CopyNames.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2836/2852] Built Boffa.CopyEvaluation (1.2s)
+✔ [2838/2852] Built Boffa.GraphCoding (1.3s)
+⚠ [2840/2852] Built Boffa.CopySeed (1.3s)
+warning: Boffa/CopySeed.lean:37:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/CopySeed.lean:63:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [2842/2852] Built Boffa.ConstructibleCopy (1.0s)
+✔ [2844/2852] Built Boffa.LocalDecoder (971ms)
+✔ [2846/2852] Built Boffa (904ms)
+✔ [2848/2852] Built ReferenceNF (1.2s)
+✔ [2850/2852] Built Challenge (1.2s)
+Build completed successfully (2852 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, frozenForward, frozenConverse, frozenShift, frozenDiagonal, frozenDiagonalProvable, frozenGraphUndefinability, frozenUnrepresentedRestriction, frozenStrictOrbit, frozenCountableOrbit, frozenIntegerOrbit, frozenCountableIntegerOrbit, frozenBoffaToNF, frozenZFToNF, frozenShiftToNFModel, frozenZFToNFModel, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [1263/1523] Replayed Boffa.Elementary
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Set.Function` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Order.Monotone.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1264/1523] Ran Boffa.Elementary:irArts
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Set.Function` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Elementary.lean: imports `Mathlib.Order.Monotone.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1275/1523] Replayed Boffa.VariableEncoding
+warning: Boffa/VariableEncoding.lean: imports `Mathlib.Data.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1276/1523] Ran Boffa.VariableEncoding:irArts
+warning: Boffa/VariableEncoding.lean: imports `Mathlib.Data.List.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1277/1523] Replayed Boffa.ForcingConditions
+warning: Boffa/ForcingConditions.lean:55:31: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [joinBits, hq, hbd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2007/2307] Replayed Boffa.PermutationConditions
+warning: Boffa/PermutationConditions.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2008/2307] Ran Boffa.PermutationConditions:irArts
+warning: Boffa/PermutationConditions.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2009/2307] Replayed Boffa.PowerSetEquivalence
+warning: Boffa/PowerSetEquivalence.lean: imports `Mathlib.SetTheory.Cardinal.SchroederBernstein` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2010/2307] Ran Boffa.PowerSetEquivalence:irArts
+warning: Boffa/PowerSetEquivalence.lean: imports `Mathlib.SetTheory.Cardinal.SchroederBernstein` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2011/2307] Replayed Boffa.FiniteEvaluation
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2012/2307] Ran Boffa.FiniteEvaluation:irArts
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/FiniteEvaluation.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2013/2307] Replayed Boffa.MembershipLanguage
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Logic.Equiv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Data.Nat.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2014/2307] Ran Boffa.MembershipLanguage:irArts
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Logic.Equiv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipLanguage.lean: imports `Mathlib.Data.Nat.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2015/2307] Replayed Boffa.StagedGraph
+warning: Boffa/StagedGraph.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/StagedGraph.lean:141:13: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2016/2307] Ran Boffa.StagedGraph:irArts
+warning: Boffa/StagedGraph.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2017/2307] Replayed Boffa.Displacement
+warning: Boffa/Displacement.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/Displacement.lean:40:32: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:40:44: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:43:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:43:46: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:48:34: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:48:46: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:53:34: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:53:46: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:88:30: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/Displacement.lean:93:32: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/Displacement.lean:105:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2018/2307] Ran Boffa.Displacement:irArts
+warning: Boffa/Displacement.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2021/2307] Replayed Boffa.GraphMaps
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2022/2307] Ran Boffa.GraphMaps:irArts
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GraphMaps.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2023/2307] Replayed Boffa.TupleRecords
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.Fintype.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.List.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/TupleRecords.lean:90:13: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:135:13: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:161:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:179:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:190:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:269:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:295:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:317:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:329:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/TupleRecords.lean:431:54: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2024/2307] Ran Boffa.TupleRecords:irArts
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.Fintype.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/TupleRecords.lean: imports `Mathlib.Data.List.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2035/2307] Replayed Boffa.IndexedGraph
+warning: Boffa/IndexedGraph.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/IndexedGraph.lean:41:4: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2036/2307] Ran Boffa.IndexedGraph:irArts
+warning: Boffa/IndexedGraph.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2037/2307] Replayed Boffa.HomogeneityBase
+warning: Boffa/HomogeneityBase.lean:161:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2039/2307] Replayed Boffa.HomogeneityExtension
+warning: Boffa/HomogeneityExtension.lean:77:41: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:88:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:94:40: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:98:40: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:103:38: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:108:47: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:113:34: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:137:34: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:146:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:191:21: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:196:38: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:215:37: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:234:31: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:242:29: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:260:39: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:309:37: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:315:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+warning: Boffa/HomogeneityExtension.lean:330:31: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2043/2307] Replayed Boffa.GraphHomogeneity
+warning: Boffa/GraphHomogeneity.lean:80:36: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2049/2307] Replayed Boffa.RecordCollection
+warning: Boffa/RecordCollection.lean:63:2: Unused tactic linter: `change
+  ZFSet.rank (RecordRanks.recordCode r.val) < IndexedGraph.rankBound v` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Boffa/RecordCollection.lean:126:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/RecordCollection.lean:131:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2061/2307] Replayed Boffa.ForcingClosure
+warning: Boffa/ForcingClosure.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/ForcingClosure.lean:43:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/ForcingClosure.lean:50:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/ForcingClosure.lean:64:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/ForcingClosure.lean:71:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2062/2307] Ran Boffa.ForcingClosure:irArts
+warning: Boffa/ForcingClosure.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2063/2307] Replayed Boffa.ForcingDistributivity
+warning: Boffa/ForcingDistributivity.lean:158:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/ForcingDistributivity.lean:159:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2065/2307] Replayed Boffa.FreshBits
+warning: Boffa/FreshBits.lean:24:21: This simp argument is unused:
+  Function.update_of_ne h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitDomain, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2071/2307] Replayed Boffa.CopyNames
+warning: Boffa/CopyNames.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CopyNames.lean:29:40: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [setValue, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/CopyNames.lean:174:48: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vertexCollection, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/CopyNames.lean:189:46: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeCollection, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/CopyNames.lean:207:47: This simp argument is unused:
+  Set.mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [colorCollection, ZFSet.mem_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2072/2307] Ran Boffa.CopyNames:irArts
+warning: Boffa/CopyNames.lean: imports `Mathlib.SetTheory.ZFC.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2075/2307] Replayed Boffa.CountableGeneric
+warning: Boffa/CountableGeneric.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableGeneric.lean:3:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+⚠ [2076/2307] Ran Boffa.CountableGeneric:irArts
+warning: Boffa/CountableGeneric.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2097/2307] Replayed Boffa.SetDefinability
+warning: Boffa/SetDefinability.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2098/2307] Ran Boffa.SetDefinability:irArts
+warning: Boffa/SetDefinability.lean: imports `Mathlib.SetTheory.ZFC.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2099/2307] Replayed Boffa.ConcreteHierarchy
+warning: Boffa/ConcreteHierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2100/2307] Ran Boffa.ConcreteHierarchy:irArts
+warning: Boffa/ConcreteHierarchy.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2103/2307] Replayed Boffa.CopySeed
+warning: Boffa/CopySeed.lean:37:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/CopySeed.lean:63:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2109/2307] Replayed Boffa.OrdinalCoding
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2110/2307] Ran Boffa.OrdinalCoding:irArts
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.ZFC.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/OrdinalCoding.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2111/2307] Replayed Boffa.ForcingSemantics
+warning: Boffa/ForcingSemantics.lean: imports `Mathlib.Order.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2112/2307] Ran Boffa.ForcingSemantics:irArts
+warning: Boffa/ForcingSemantics.lean: imports `Mathlib.Order.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2117/2307] Replayed Boffa.ForcingSymmetry
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2118/2307] Ran Boffa.ForcingSymmetry:irArts
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/ForcingSymmetry.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2139/2307] Replayed Boffa.CountableSyntax
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Logic.Encodable.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean:4:0: 'Mathlib.Data.Countable.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Basic
+⚠ [2140/2307] Ran Boffa.CountableSyntax:irArts
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Logic.Encodable.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableSyntax.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2141/2307] Replayed Boffa.GeneralFilters
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Order.Monotone.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GeneralFilters.lean:2:0: 'Mathlib.Data.Countable.Defs' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Defs
+warning: Boffa/GeneralFilters.lean:77:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2142/2307] Ran Boffa.GeneralFilters:irArts
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Data.Countable.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GeneralFilters.lean: imports `Mathlib.Order.Monotone.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2145/2307] Replayed Boffa.UniformTruth
+warning: Boffa/UniformTruth.lean:86:12: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/UniformTruth.lean:89:12: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2151/2307] Replayed Boffa.ForcingTranslation
+warning: Boffa/ForcingTranslation.lean:61:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:77:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:86:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:98:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/ForcingTranslation.lean:106:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+⚠ [2157/2307] Replayed Boffa.GroundTruthSet
+warning: Boffa/GroundTruthSet.lean:136:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+warning: Boffa/GroundTruthSet.lean:146:2: Left-hand side of simp theorem is headed by a `.other` key in the discrimination tree (e.g. because it is a lambda expression). This theorem will be tried against all expressions that also have a `.other` key as head, which can cause slowdowns. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.otherHead false` to disable this warning.
+⚠ [2159/2307] Replayed Boffa.GroundGenericTransport
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2160/2307] Ran Boffa.GroundGenericTransport:irArts
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Data.Set.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/GroundGenericTransport.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2173/2307] Replayed Boffa.InternalSets
+warning: Boffa/InternalSets.lean:27:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:34:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:42:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:50:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:58:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:74:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:82:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:90:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+warning: Boffa/InternalSets.lean:172:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2181/2307] Replayed Boffa.InternalFunctionUpdates
+warning: Boffa/InternalFunctionUpdates.lean:27:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2187/2307] Replayed Boffa.InternalBitNames
+warning: Boffa/InternalBitNames.lean:45:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2239/2307] Replayed Boffa.InternalOmega
+warning: Boffa/InternalOmega.lean:128:2: Left-hand side of simp theorem has a variable as head symbol. This means the theorem will be tried on every simp step, which can be expensive. This may be acceptable for `local` or `scoped` simp lemmas.
+Use `set_option warning.simp.varHead false` to disable this warning.
+⚠ [2281/2307] Replayed Boffa.InternalCantorBernstein
+warning: Boffa/InternalCantorBernstein.lean:101:42: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Boffa/InternalCantorBernstein.lean:117:41: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [2299/2307] Replayed Boffa.SetNameForcingLaws
+warning: Boffa/SetNameForcingLaws.lean:145:2: Try this: intro x sx hxa q hqp hqs r hrq
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+⚠ [2396/2852] Replayed Boffa.InternalSatisfactionLaws
+warning: Boffa/InternalSatisfactionLaws.lean:34:36: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF, (numeral_injective hZF).eq_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2430/2852] Replayed Boffa.InternalTermExtensions
+warning: Boffa/InternalTermExtensions.lean:62:5: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2454/2852] Replayed Boffa.InternalRowEnumeration
+warning: Boffa/InternalRowEnumeration.lean:93:69: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Boffa/InternalRowEnumeration.lean:93:79: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Boffa/InternalRowEnumeration.lean:98:69: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Boffa/InternalRowEnumeration.lean:98:79: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [2468/2852] Replayed Boffa.InternalBoundedAbsoluteness
+warning: Boffa/InternalBoundedAbsoluteness.lean:96:25: This simp argument is unused:
+  Classical.not_imp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [not_forall, not_not]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2470/2852] Replayed Boffa.InternalBoundedSetReadouts
+warning: Boffa/InternalBoundedSetReadouts.lean:31:69: This simp argument is unused:
+  realize_allIn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [singletonAt, BoundedFormula.toFormula_and, realize_and, BoundedFormula.toFormula, Realize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/InternalBoundedSetReadouts.lean:47:64: This simp argument is unused:
+  realize_allIn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairAt, BoundedFormula.toFormula_and, realize_and, BoundedFormula.toFormula_or, realize_or,
+    BoundedFormula.toFormula, Realize]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2474/2852] Replayed Boffa.InternalBoundedRecovery
+warning: Boffa/InternalBoundedRecovery.lean:50:47: This simp argument is unused:
+  realize_allIn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [membersFormula, membersBoundedFormula, realize_existsIn, BoundedFormula.toFormula_and, realize_and,
+    BoundedFormula.toFormula, Realize, RecoveredMember, UniqueIn, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2506/2852] Replayed Boffa.RankBoundedNameAction
+warning: Boffa/RankBoundedNameAction.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RankBoundedNameAction.lean:46:71: This simp argument is unused:
+  Equiv.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [act, List.map_cons, ih a, Equiv.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/RankBoundedNameAction.lean:65:47: This simp argument is unused:
+  Equiv.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [act, List.map_cons, ih a, Equiv.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2507/2852] Ran Boffa.RankBoundedNameAction:irArts
+warning: Boffa/RankBoundedNameAction.lean: imports `Mathlib.Logic.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2532/2852] Replayed Boffa.InternalGlobalNameAction
+warning: Boffa/InternalGlobalNameAction.lean:17:11: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2538/2852] Replayed Boffa.InternalConditionAction
+warning: Boffa/InternalConditionAction.lean:110:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalConditionAction.lean:120:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalConditionAction.lean:125:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalConditionAction.lean:128:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalConditionAction.lean:148:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2562/2852] Replayed Boffa.InternalDisplacement
+warning: Boffa/InternalDisplacement.lean:27:26: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2692/2852] Replayed Boffa.MembershipUltraproduct
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Ultrafilter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Germ.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2693/2852] Ran Boffa.MembershipUltraproduct:irArts
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Ultrafilter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Order.Filter.Germ.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/MembershipUltraproduct.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2694/2852] Replayed Boffa.BackAndForth
+warning: Boffa/BackAndForth.lean:44:21: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/BackAndForth.lean:44:32: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/BackAndForth.lean:142:39: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2696/2852] Replayed Boffa.CountableAutomorphism
+warning: Boffa/CountableAutomorphism.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/CountableAutomorphism.lean:66:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/CountableAutomorphism.lean:69:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2697/2852] Ran Boffa.CountableAutomorphism:irArts
+warning: Boffa/CountableAutomorphism.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2700/2852] Replayed Boffa.SequenceCompactness
+warning: Boffa/SequenceCompactness.lean:19:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/SequenceCompactness.lean:22:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/SequenceCompactness.lean:25:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2706/2852] Replayed Boffa.InternalPowerShift
+warning: Boffa/InternalPowerShift.lean:95:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2708/2852] Replayed Boffa.RelationalLogic
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean:3:0: 'Mathlib.Data.Countable.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Countable.Basic
+⚠ [2709/2852] Ran Boffa.RelationalLogic:irArts
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Data.Countable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/RelationalLogic.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2712/2852] Replayed Boffa.FirstOrderDerivation
+warning: Boffa/FirstOrderDerivation.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/FirstOrderDerivation.lean:55:55: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2713/2852] Ran Boffa.FirstOrderDerivation:irArts
+warning: Boffa/FirstOrderDerivation.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2714/2852] Replayed Boffa.HenkinExtension
+warning: Boffa/HenkinExtension.lean:14:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Boffa/HenkinExtension.lean:101:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/HenkinExtension.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2728/2852] Replayed Boffa.InternalTypeTransfer
+warning: Boffa/InternalTypeTransfer.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Boffa/InternalTypeTransfer.lean:76:26: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalTypeTransfer.lean:76:59: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalTypeTransfer.lean:79:26: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalTypeTransfer.lean:79:59: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalTypeTransfer.lean:114:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Boffa/InternalTypeTransfer.lean:118:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Boffa/InternalTypeTransfer.lean:119:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2729/2852] Ran Boffa.InternalTypeTransfer:irArts
+warning: Boffa/InternalTypeTransfer.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2734/2852] Replayed Boffa.InternalReflectionBounds
+warning: Boffa/InternalReflectionBounds.lean:46:27: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Boffa/InternalReflectionBounds.lean:65:87: This simp argument is unused:
+  not_not
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, false_implies, true_and, true_implies, not_exists, not_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2740/2852] Replayed Boffa.ManuscriptAssembly
+warning: Boffa/ManuscriptAssembly.lean:27:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/ManuscriptAssembly.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Boffa/ManuscriptAssembly.lean:58:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2748/2852] Replayed Boffa.InternalColorCompatibility
+warning: Boffa/InternalColorCompatibility.lean:34:66: This simp argument is unused:
+  forall_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [omegaSet_iff_eq hz, exists_eq_left, isSuccessor_iff hz, CompatibleIndices, Tail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Boffa/InternalColorCompatibility.lean:68:4: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2752/2852] Replayed Boffa.InternalStagedGraph
+warning: Boffa/InternalStagedGraph.lean:98:33: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2758/2852] Replayed Boffa.InternalStageMatching
+warning: Boffa/InternalStageMatching.lean:82:9: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2774/2852] Replayed Boffa.InternalFiniteOrbits
+warning: Boffa/InternalFiniteOrbits.lean:49:10: `Symmetric` has been deprecated: Use `Std.Symm` instead
+
+Hint: Replace the deprecated name:
+  S̵y̵m̵m̵e̵t̵r̵i̵c̵S̲t̲d̲.̲S̲y̲m̲m̲
+⚠ [2790/2852] Replayed Boffa.ManuscriptGraphShift
+warning: Boffa/ManuscriptGraphShift.lean:50:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2804/2852] Replayed Boffa.InternalTreeBranch
+warning: Boffa/InternalTreeBranch.lean:47:13: This simp argument is unused:
+  ev
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [isCheck_iff_eq hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2822/2852] Replayed Boffa.InternalTreeFiniteAgreement
+warning: Boffa/InternalTreeFiniteAgreement.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2836/2852] Replayed Boffa.BoffaForward
+warning: Boffa/BoffaForward.lean:12:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [2850/2852] Built Solution (1.2s)
+Build completed successfully (2852 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, frozenForward, frozenConverse, frozenShift, frozenDiagonal, frozenDiagonalProvable, frozenGraphUndefinability, frozenUnrepresentedRestriction, frozenStrictOrbit, frozenCountableOrbit, frozenIntegerOrbit, frozenCountableIntegerOrbit, frozenBoffaToNF, frozenZFToNF, frozenShiftToNFModel, frozenZFToNFModel, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 13035 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 13034 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 13034 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,1243 @@
+diff --git a/Audit.lean b/Audit.lean
+index 0d69c29..67f546e 100644
+--- a/Audit.lean
++++ b/Audit.lean
+@@ -15,10 +15,10 @@ open Lean Elab Command
+ run_cmd do
+   let env ← getEnv
+   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+-  let mut theoremCount := 0
+-  let mut declarationCount := 0
+-  let mut safeCount := 0
+-  let mut compilerCount := 0
++  let mut theoremCount : Nat := 0
++  let mut declarationCount : Nat := 0
++  let mut safeCount : Nat := 0
++  let mut compilerCount : Nat := 0
+   let mut used : Array Name := #[]
+   for (name, info) in env.constants.toList do
+     if (`Boffa).isPrefixOf name then
+diff --git a/Boffa/ConcreteHierarchy.lean b/Boffa/ConcreteHierarchy.lean
+index 15645cf..9417653 100644
+--- a/Boffa/ConcreteHierarchy.lean
++++ b/Boffa/ConcreteHierarchy.lean
+@@ -17,6 +17,7 @@ namespace Boffa.ConcreteHierarchy
+ 
+ open SetDefinability
+ open Ordinal Order
++open scoped ZFSet
+ 
+ universe u
+ 
+@@ -146,7 +147,7 @@ theorem level_succ {seed : ZFSet.{u}} (hseed : seed.IsTransitive)
+   · intro hx
+     exact Def_subset_level seed (lt_succ a) hx
+ 
+-theorem level_limit (seed : ZFSet.{u}) {a : Ordinal.{u}} (ha : a.IsLimit) :
++theorem level_limit (seed : ZFSet.{u}) {a : Ordinal.{u}} (ha : IsSuccLimit a) :
+     level seed a = ⋃₀ ZFSet.range (fun b : Set.Iio a => level seed b.val) := by
+   apply ZFSet.ext
+   intro x
+@@ -174,7 +175,7 @@ noncomputable def LLevel (A : ZFSet.{u}) (a : Ordinal.{u}) : ZFSet.{u} :=
+ theorem LLevel_succ (A : ZFSet.{u}) (a : Ordinal.{u}) :
+     LLevel A (succ a) = Def (LLevel A a) := level_succ (transitive_tc A) a
+ 
+-theorem LLevel_limit (A : ZFSet.{u}) {a : Ordinal.{u}} (ha : a.IsLimit) :
++theorem LLevel_limit (A : ZFSet.{u}) {a : Ordinal.{u}} (ha : IsSuccLimit a) :
+     LLevel A a = ⋃₀ ZFSet.range (fun b : Set.Iio a => LLevel A b.val) :=
+   level_limit (tc A) ha
+ 
+diff --git a/Boffa/CopySeed.lean b/Boffa/CopySeed.lean
+index 67ba336..55c6606 100644
+--- a/Boffa/CopySeed.lean
++++ b/Boffa/CopySeed.lean
+@@ -210,7 +210,7 @@ theorem cover_mem (C : ZFSet.{u}) (hC : C.IsTransitive)
+   | colors =>
+       obtain ⟨x, rfl⟩ := ZFSet.mem_range.mp hy
+       exact .orderedPair (.vertex x) (.old _ (hcolor x))
+-  | empty => exact (ZFSet.not_mem_empty y hy).elim
++  | empty => exact (ZFSet.notMem_empty y hy).elim
+   | singleton hx =>
+       have heq := ZFSet.mem_singleton.mp hy
+       exact heq ▸ hx
+diff --git a/Boffa/ForcingDistributivity.lean b/Boffa/ForcingDistributivity.lean
+index 5665d37..6b4dbfc 100644
+--- a/Boffa/ForcingDistributivity.lean
++++ b/Boffa/ForcingDistributivity.lean
+@@ -61,7 +61,7 @@ variable [LinearOrder Index] [WellFoundedLT Index]
+ omit [WellFoundedLT Index] in
+ theorem predecessor_small (hκ : κ.IsRegular) (hIndex : Cardinal.mk Index < κ)
+     (i : Index) : Cardinal.mk (Option {j : Index // j < i}) < κ :=
+-  option_small hκ ((Cardinal.mk_set_le _).trans_lt hIndex)
++  option_small hκ ((Cardinal.mk_subtype_le (fun j : Index => j < i)).trans_lt hIndex)
+ 
+ /-- The recursive lower bound is defined even before compatibility has been
+ proved. Regularity alone bounds its domain. Induction subsequently proves
+@@ -154,7 +154,7 @@ theorem meets_dense_family (hκ : κ.IsRegular)
+     (D : Index → SmallBits κ Coord → Prop)
+     (hdense : ∀ i, Dense (D i)) (hopen : ∀ i, Open (D i)) :
+     ∃ q : SmallBits κ Coord, Extends q.bits p.bits ∧ ∀ i, D i q := by
+-  obtain ⟨order, wf⟩ := exists_wellOrder Index
++  obtain ⟨order, wf⟩ := exists_wellFoundedLT Index
+   letI := order
+   letI := wf
+   exact meets_dense_family_wellOrdered hκ hIndex p D hdense hopen
+diff --git a/Boffa/ForcingSymmetry.lean b/Boffa/ForcingSymmetry.lean
+index 8a10a18..c950c43 100644
+--- a/Boffa/ForcingSymmetry.lean
++++ b/Boffa/ForcingSymmetry.lean
+@@ -152,6 +152,7 @@ def quotientInverse (s : Symmetry F) (G : Set P) (hG : OrderFilter G) :
+   Quotient.map s.names.symm (by
+     intro a b hab
+     apply (eqG_transport_iff s G (s.names.symm a) (s.names.symm b)).mp
++    change EqG F (transport s G) a b at hab
+     simpa only [Equiv.apply_symm_apply] using hab)
+ 
+ theorem quotient_left_inverse (s : Symmetry F) (G : Set P) (hG : OrderFilter G) :
+diff --git a/Boffa/ForcingTranslation.lean b/Boffa/ForcingTranslation.lean
+index ca22d4e..66fe879 100644
+--- a/Boffa/ForcingTranslation.lean
++++ b/Boffa/ForcingTranslation.lean
+@@ -161,10 +161,10 @@ theorem realize_translate {L : Language k} {E : M → M → Prop}
+   induction a generalizing p with
+   | falsum => exact Iff.rfl
+   | equal i j =>
+-      simpa only [Language.translate, realize_rename, valuation_atomicVars] using
++      simpa only [Language.translate, Forces, realize_rename, valuation_atomicVars] using
+         R.eqv_iff p (env i) (env j)
+   | member i j =>
+-      simpa only [Language.translate, realize_rename, valuation_atomicVars] using
++      simpa only [Language.translate, Forces, realize_rename, valuation_atomicVars] using
+         R.member_iff p (env i) (env j)
+   | implies a b iha ihb =>
+       simp only [Language.translate, Realize, realize_and, realize_rename,
+diff --git a/Boffa/FormulaOperations.lean b/Boffa/FormulaOperations.lean
+index 8570bba..3405944 100644
+--- a/Boffa/FormulaOperations.lean
++++ b/Boffa/FormulaOperations.lean
+@@ -82,7 +82,7 @@ theorem realize_and {E : M → M → Prop} {n : ℕ}
+     Realize E (a.and b) env ↔ Realize E a env ∧ Realize E b env := by
+   classical
+   change (¬ (Realize E a env → ¬ Realize E b env)) ↔ _
+-  simp only [_root_.not_imp, not_not]
++  simp only [Classical.not_imp, not_not]
+ 
+ @[simp]
+ theorem realize_or {E : M → M → Prop} {n : ℕ}
+diff --git a/Boffa/FreshBits.lean b/Boffa/FreshBits.lean
+index 813315a..89e9272 100644
+--- a/Boffa/FreshBits.lean
++++ b/Boffa/FreshBits.lean
+@@ -31,7 +31,7 @@ noncomputable def assign (hκ : Cardinal.aleph0 ≤ κ) (p : SmallBits κ Coord)
+     rw [bitDomain_update]
+     apply (Cardinal.mk_union_le _ _).trans_lt
+     apply Cardinal.add_lt_of_lt hκ p.small
+-    simpa using (Cardinal.nat_lt_aleph0 1).trans_le hκ⟩
++    simpa using (Cardinal.natCast_lt_aleph0 (n := 1)).trans_le hκ⟩
+ 
+ theorem assign_at (hκ : Cardinal.aleph0 ≤ κ) (p : SmallBits κ Coord)
+     (c : Coord) (b : Bool) : (assign hκ p c b).bits c = some b := by
+diff --git a/Boffa/IndexedGraph.lean b/Boffa/IndexedGraph.lean
+index 507b034..b988ab3 100644
+--- a/Boffa/IndexedGraph.lean
++++ b/Boffa/IndexedGraph.lean
+@@ -170,7 +170,7 @@ noncomputable def rankBound (v : Index) : Ordinal.{u} :=
+   Ordinal.omega0 * ((v.val 0 + 2 : ℕ) : Ordinal.{u})
+ 
+ theorem rankBound_pos (v : Index) : (0 : Ordinal.{u}) < rankBound v := by
+-  apply Ordinal.mul_pos Ordinal.omega0_pos
++  apply mul_pos Ordinal.omega0_pos
+   exact_mod_cast (show 0 < v.val 0 + 2 by omega)
+ 
+ /-- Ambient labels of precisely the rank prescribed in the graph definition. -/
+diff --git a/Boffa/InternalBitRepresentation.lean b/Boffa/InternalBitRepresentation.lean
+index bdd2469..4a9b33f 100644
+--- a/Boffa/InternalBitRepresentation.lean
++++ b/Boffa/InternalBitRepresentation.lean
+@@ -70,7 +70,7 @@ theorem representation (hZF : ZFModel E) (A κ : M)
+     change Realize E (InternalBitNames.nameFormula.rename nameVariables)
+       (extend x (parameters hZF A κ)) ↔ _
+     rw [realize_rename, InternalBitNames.realize_nameFormula_raw]
+-    simpa only [InternalBitNames.realize_nameFormula_raw] using
++    simpa only [InternalBitNames.realize_nameFormula_raw] using!
+       InternalBitNames.realize_nameFormula hZF A x
+   below_iff := by
+     intro q p
+@@ -90,7 +90,7 @@ theorem representation (hZF : ZFModel E) (A κ : M)
+         (extend (InternalBitNames.code hZF A b) (parameters hZF A κ)))) ↔
+       InternalBitNames.Member hZF p.val a b
+     rw [realize_rename, InternalBitNames.realize_memberFormula_raw]
+-    simpa only [InternalBitNames.realize_memberFormula_raw] using
++    simpa only [InternalBitNames.realize_memberFormula_raw] using!
+       InternalBitNames.realize_memberFormula hZF A p.val a b
+ 
+ /-- Every standard formula has its concrete pure-membership forcing
+diff --git a/Boffa/InternalBoundedAbsoluteness.lean b/Boffa/InternalBoundedAbsoluteness.lean
+index 1f9ed33..3d511fa 100644
+--- a/Boffa/InternalBoundedAbsoluteness.lean
++++ b/Boffa/InternalBoundedAbsoluteness.lean
+@@ -93,7 +93,7 @@ end BoundedFormula
+       ∃ x : M, E x (env i) ∧ Realize E p.toFormula (extend x env) := by
+   classical
+   change (¬ ∀ x : M, E x (env i) → ¬ Realize E p.toFormula (extend x env)) ↔ _
+-  simp only [not_forall, _root_.not_imp, not_not]
++  simp only [not_forall, Classical.not_imp, not_not]
+   constructor <;> rintro ⟨x, hx, hp⟩ <;> exact ⟨x, hx, hp⟩
+ 
+ /-- Bounded formulas agree with ambient satisfaction in any transitive set
+diff --git a/Boffa/InternalCantorBernstein.lean b/Boffa/InternalCantorBernstein.lean
+index 12f1af4..4900447 100644
+--- a/Boffa/InternalCantorBernstein.lean
++++ b/Boffa/InternalCantorBernstein.lean
+@@ -98,7 +98,7 @@ theorem exists_split (hZF : ZFModel E) {A B f g : M}
+   obtain ⟨C, hCraw⟩ := hZF.separation 3 coreMemberFormula params A
+   have hC : ∀ x : M, E x C ↔ E x A ∧ ∀ D : M, Closed E D A f g → E x D := by
+     intro x
+-    simpa only [realize_coreMemberFormula] using hCraw x
++    rw [hCraw, realize_coreMemberFormula] <;> rfl
+   have hCA : Subset E C A := fun x hx => ((hC x).mp hx).1
+   have hclosed : Closed E C A f g := by
+     refine ⟨hCA, ?_, ?_⟩
+@@ -114,7 +114,7 @@ theorem exists_split (hZF : ZFModel E) {A B f g : M}
+   have hD : ∀ x : M, E x D ↔ E x A ∧
+       (Seed E x A g ∨ ∃ u y : M, E u C ∧ Rel E f u y ∧ Rel E g y x) := by
+     intro x
+-    simpa only [realize_splitStepFormula] using hDraw x
++    rw [hDraw, realize_splitStepFormula] <;> rfl
+   have hDC : Subset E D C := by
+     intro x hx
+     rcases ((hD x).mp hx).2 with hs | ⟨u, y, hu, huy, hyx⟩
+diff --git a/Boffa/InternalCardinals.lean b/Boffa/InternalCardinals.lean
+index ac3d17d..40df074 100644
+--- a/Boffa/InternalCardinals.lean
++++ b/Boffa/InternalCardinals.lean
+@@ -178,12 +178,12 @@ theorem exists_hartogs_of_bound (hZF : ZFModel E) {A H : M}
+       (realize_neg injectsFormula _).mpr ((realize_injectsFormula E _).not.mpr hnot)⟩
+   have hκord := isOrdinal_of_mem (isOrdinal_succ hZF hH) hκ.1
+   have hκnot : ¬ Injects E κ A := by
+-    simpa only [realize_neg, realize_injectsFormula] using hκ.2.1
++    exact ((realize_injectsFormula E _).not.mp ((realize_neg _ _).mp hκ.2.1))
+   refine ⟨κ, ⟨hκord, hκnot, ?_⟩, ?_⟩
+   · intro β hβ
+     by_contra hn
+     apply hκ.2.2 β ((isOrdinal_succ hZF hH).1 κ hκ.1 β hβ) _ hβ
+-    simpa only [realize_neg, realize_injectsFormula] using hn
++    exact (realize_neg _ _).mpr ((realize_injectsFormula E _).not.mpr hn)
+   · rcases (mem_succ hZF κ H).mp hκ.1 with hκH | heq
+     · exact hH.1 κ hκH
+     · subst κ
+diff --git a/Boffa/InternalGraphAutomorphisms.lean b/Boffa/InternalGraphAutomorphisms.lean
+index a0b8e35..d6cada8 100644
+--- a/Boffa/InternalGraphAutomorphisms.lean
++++ b/Boffa/InternalGraphAutomorphisms.lean
+@@ -222,7 +222,7 @@ theorem exists_automorphism_of_bounded_match (K : GraphContext hz I C H f) (hc :
+     obtain ⟨hx,ha⟩ := rel_typed hz typed hxa
+     obtain ⟨hy,hd⟩ := rel_typed hz typed hyd
+     rw [rel_edgeGraph,rel_edgeGraph]
+-    simpa only [hx,hy,ha,hd,true_and] using (hq.edges x a y d ha' hd').symm
++    simpa only [hx,hy,ha,hd,true_and] using! (hq.edges x a y d ha' hd').symm
+   · intro x y b hxy
+     obtain ⟨q,hq,hxy'⟩ := (rel_union hz S x y).mp hxy
+     obtain ⟨i,hi⟩ := (hS q).mp hq
+diff --git a/Boffa/InternalGroundFunctionPreservation.lean b/Boffa/InternalGroundFunctionPreservation.lean
+index c366464..580c0b1 100644
+--- a/Boffa/InternalGroundFunctionPreservation.lean
++++ b/Boffa/InternalGroundFunctionPreservation.lean
+@@ -74,11 +74,11 @@ theorem realize_checkedForcingFormula (hZF : ZFModel E) (hAC : Choice E) (I : M)
+     subst τ
+     apply (realize_translate (representation hZF hAC I) p a
+       (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mp
+-    simpa only [map_tripleEnv] using hφ
++    simpa only [map_tripleEnv] using! hφ
+   · intro hφ
+     refine ⟨check hZF (empty hZF) x, check hZF (empty hZF) y,
+       ⟨isCheck_check hZF _ _, isCheck_check hZF _ _⟩, ?_⟩
+-    simpa only [map_tripleEnv] using
++    simpa only [map_tripleEnv] using!
+       (realize_translate (representation hZF hAC I) p a
+         (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mpr hφ
+ 
+@@ -145,7 +145,7 @@ theorem simultaneous_old_values_of_witnesses (hZF : ZFModel E) (hAC : Choice E)
+     have ha' : Realize (relation (atomic hZF hAC I) G hG.filter) a
+         (fun i => nameClass (atomic hZF hAC I) G hG.filter
+           (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b i)) := by
+-      simpa only [map_tripleEnv] using ha
++      simpa only [map_tripleEnv] using! ha
+     obtain ⟨p, hpG, hp⟩ := (truth hZF hAC I G hG a
+       (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mp ha'
+     exact ⟨p, hpG, (realize_selectedFormula hZF hAC I p a b x T).mpr ⟨y, hy, hp⟩⟩
+@@ -181,7 +181,7 @@ theorem checked_forcing_sound (hZF : ZFModel E) (hAC : Choice E) (I : M)
+         (nameClass (atomic hZF hAC I) G hG.filter b)) := by
+   have h := (truth hZF hAC I G hG a
+     (tripleEnv (checkName hZF hAC I x) (checkName hZF hAC I y) b)).mpr ⟨p, hpG, ha⟩
+-  simpa only [map_tripleEnv] using h
++  simpa only [map_tripleEnv] using! h
+ 
+ noncomputable def groundEmbedding (hZF : ZFModel E) (hAC : Choice E) (I : M)
+     (G : Set (Condition hZF hAC I))
+diff --git a/Boffa/InternalReflectionBounds.lean b/Boffa/InternalReflectionBounds.lean
+index 8baadd0..af3319b 100644
+--- a/Boffa/InternalReflectionBounds.lean
++++ b/Boffa/InternalReflectionBounds.lean
+@@ -66,7 +66,7 @@ theorem realize_bound {n} (p : Formula (n+1)) (A V W : M) :
+   constructor
+   · intro h b hb hex
+     obtain ⟨y,hy⟩ := not_forall.mp (h b ⟨hb,hex⟩)
+-    exact ⟨y,(_root_.not_imp.mp hy).1,not_not.mp (_root_.not_imp.mp hy).2⟩
++    exact ⟨y,(Classical.not_imp.mp hy).1,not_not.mp (Classical.not_imp.mp hy).2⟩
+   · rintro h b ⟨hb,hex⟩ hn
+     obtain ⟨y,hy,hy'⟩ := h b hb hex
+     exact hn y hy hy'
+@@ -155,7 +155,7 @@ theorem reflect_of_closed {n} (φ : Formula n) {A V : M} (sub : ∀ x, E x V →
+       by_contra hn
+       obtain ⟨y,hy,hy'⟩ := h.1 b hb (by
+         obtain ⟨y,hy⟩ := not_forall.mp hn
+-        exact ⟨y,(_root_.not_imp.mp hy).1,(_root_.not_imp.mp hy).2⟩)
++        exact ⟨y,(Classical.not_imp.mp hy).1,(Classical.not_imp.mp hy).2⟩)
+       exact hy'.2 ((step y hy).mp (hp y hy))
+     · exact fun hp x hx => (step x hx).mpr (hp x (sub x hx))
+ 
+diff --git a/Boffa/InternalRowEnumeration.lean b/Boffa/InternalRowEnumeration.lean
+index b567e18..f7fdf83 100644
+--- a/Boffa/InternalRowEnumeration.lean
++++ b/Boffa/InternalRowEnumeration.lean
+@@ -91,12 +91,12 @@ theorem rel_rowFunction (a b : Q) :
+     obtain ⟨x, hx, i, hi, rfl⟩ := (mem_product hZF k I (kappa hZF hAC)).mp hk
+     refine ⟨x, i, hx, hi, ha, ?_⟩
+     simpa only [rowKeyName, project_orderedPair, Bool.false_eq_true, if_false, if_true,
+-      row] using hb
++      row] using! hb
+   · rintro ⟨x, i, hx, hi, ha, hb⟩
+     refine ⟨⟨orderedPair hZF x i,
+       (mem_product hZF _ I (kappa hZF hAC)).mpr ⟨x, hx, i, hi, rfl⟩⟩, ha, ?_⟩
+     simpa only [rowKeyName, project_orderedPair, Bool.false_eq_true, if_false, if_true,
+-      row] using hb
++      row] using! hb
+ 
+ theorem row_rel {x i : M} (hx : E x I) (hi : E i (kappa hZF hAC)) :
+     Rel EQ (rowFunction hZF hAC I G hG) (j (orderedPair hZF x i))
+diff --git a/Boffa/InternalSatisfactionLaws.lean b/Boffa/InternalSatisfactionLaws.lean
+index d59ea4f..bbf59db 100644
+--- a/Boffa/InternalSatisfactionLaws.lean
++++ b/Boffa/InternalSatisfactionLaws.lean
+@@ -31,29 +31,29 @@ def IsTruthEvaluation (hZF : ZFModel E) (A p n f : M) : Prop :=
+ theorem holdsStep_falsum (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 0) a b) h A s ↔ False := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ theorem holdsStep_equal (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 1) a b) h A s ↔ EqualAt E s a b := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ theorem holdsStep_member (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 2) a b) h A s ↔ MemberAt E s a b := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ theorem holdsStep_implies (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 3) a b) h A s ↔
+       (Lookup E h a s → Lookup E h b s) := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ theorem holdsStep_all (hZF : ZFModel E) (a b h A s : M) :
+     HoldsStep E (instruction hZF (numeral hZF 4) a b) h A s ↔
+       UniversalAt E A h a s := by
+   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
+-    (numeral_injective hZF).eq_iff]
++    (numeral_injective hZF).eq_iff, and_assoc]
+ 
+ /-- A functional actual history gives an exact truth-set lookup. -/
+ theorem lookup_iff_mem {h a V : M} (hh : IsFunctional E h) (haV : Rel E h a V) (s : M) :
+diff --git a/Boffa/InternalTreeBranchInterpretation.lean b/Boffa/InternalTreeBranchInterpretation.lean
+index 22574d0..997f7a6 100644
+--- a/Boffa/InternalTreeBranchInterpretation.lean
++++ b/Boffa/InternalTreeBranchInterpretation.lean
+@@ -70,7 +70,7 @@ theorem generic_branch_increasing {b : Name E (P).carrier}
+     (hb : ∀ a p, Rel E b.val a p ↔ E p (P).carrier ∧
+       ∃ x, E x (product hz w w) ∧ a = check hz (topP).val x ∧ StemPair E p x) :
+     IsFunction (M := Q) EQ (cl b) (omega hQ) (omega hQ) ∧ Increasing (M := Q) EQ (cl b) := by
+-  rw [← (j).map_omega hz hQ]
++  rw (transparency := .default) [← (j).map_omega hz hQ]
+   have read (p : Condition P) {s T : M} (h : IsOrderedPair E p.val s T) : IsTree E w U (nodes hz w) s T := by
+     obtain ⟨s',T',hp,ht⟩ := (condition_spec hz U p.val).mp p.property
+     obtain ⟨rfl,rfl⟩ := (orderedPair_eq_iff hz s T s' T').mp
+diff --git a/Boffa/InternalTreeBranchTail.lean b/Boffa/InternalTreeBranchTail.lean
+index e0f4a78..2099602 100644
+--- a/Boffa/InternalTreeBranchTail.lean
++++ b/Boffa/InternalTreeBranchTail.lean
+@@ -174,9 +174,9 @@ theorem mapped_branch_tail {C D f R a : M} {p₀ : Condition P}
+         ⟨pc,q,k,x,s,T,hq,hpq,hk,hx,rfl,rfl,hp,(rel_cons_succ hz hko hc x).mp hrel⟩
+   have shift (i : Q) (hi : EQ i (omega hQ)) (y : Q) :
+       Rel EQ (cl (mapName hz R b)) i y ↔ Rel EQ (cl b) (succ hQ i) y := by
+-    rw [← (j).map_omega hz hQ] at hi
++    rw (transparency := .default) [← (j).map_omega hz hQ] at hi
+     obtain ⟨k,hk,rfl⟩ := (j).members w i hi
+-    rw [← (j).map_succ hz hQ]
++    rw (transparency := .default) [← (j).map_succ hz hQ]
+     exact tail k hk y
+   have rfunc := (generic_branch_increasing hz hU G hG hb).1
+   refine ⟨⟨⟨?_,?_⟩,?_⟩,shift⟩
+@@ -185,13 +185,13 @@ theorem mapped_branch_tail {C D f R a : M} {p₀ : Condition P}
+     -- Every member of the transported branch is a checked ordered pair of naturals.
+     obtain ⟨p,q,hq,hpq,x,hx,e⟩ := (mapped_branch_member hz hU G hG hp₀ hDcone hC hiso hR hb _).mp hz'
+     obtain ⟨k,hk,y,hy,rfl⟩ := (mem_product hz x w w).mp (stem_pair_bounds hz p hx)
+-    rw [← (j).map_omega hz hQ]
++    rw (transparency := .default) [← (j).map_omega hz hQ]
+     exact ⟨j k,((j).mem_iff k w).mpr hk,j y,((j).mem_iff y w).mpr hy,
+       (isOrderedPair_iff hQ _ _ _).mpr (e.trans ((j).map_orderedPair hz hQ k y))⟩
+   · intro i y z hy hz'
+     have hi : EQ i (omega hQ) := by
+       obtain ⟨p,q,k,x,s,T,hq,hpq,hk,hx,rfl,_,hp,hs⟩ := (readout i y).mp hy
+-      rw [← (j).map_omega hz hQ]
++      rw (transparency := .default) [← (j).map_omega hz hQ]
+       exact ((j).mem_iff k w).mpr hk
+     exact rfunc.1.2 _ _ _ ((shift i hi y).mp hy) ((shift i hi z).mp hz')
+   · intro i hi
+diff --git a/Boffa/InternalTripleForcing.lean b/Boffa/InternalTripleForcing.lean
+index 9a88982..3b9aade 100644
+--- a/Boffa/InternalTripleForcing.lean
++++ b/Boffa/InternalTripleForcing.lean
+@@ -43,7 +43,7 @@ theorem mem_coordinates (hZF : ZFModel E) (x I κ : M) :
+   constructor
+   · rintro ⟨i, hi, y, hy, hxy⟩
+     obtain ⟨α, hα, β, hβ, hy⟩ := (mem_product hZF y κ κ).mp hy
+-    exact ⟨i, hi, α, hα, β, hβ, by simpa only [hy] using hxy⟩
++    exact ⟨i, hi, α, hα, β, hβ, by simpa only [hy, triple] using hxy⟩
+   · rintro ⟨i, hi, α, hα, β, hβ, h⟩
+     exact ⟨i, hi, orderedPair hZF α β,
+       (mem_product hZF _ κ κ).mpr ⟨α, hα, β, hβ, rfl⟩, h⟩
+diff --git a/Boffa/InternalWellOrders.lean b/Boffa/InternalWellOrders.lean
+index 46ccb0d..d1e34e4 100644
+--- a/Boffa/InternalWellOrders.lean
++++ b/Boffa/InternalWellOrders.lean
+@@ -38,7 +38,7 @@ theorem exists_segment (hZF : ZFModel E) (r A x : M) :
+   obtain ⟨D, hD⟩ := hZF.separation 2 segmentMemberFormula (params2 r x) A
+   refine ⟨D, ?_⟩
+   intro y
+-  simpa only [segmentMemberFormula, realize_relAt] using hD y
++  exact (hD y).trans (and_congr_right fun _ => realize_relAt E 1 0 2 _)
+ 
+ noncomputable def segment (hZF : ZFModel E) (r A x : M) : M :=
+   Classical.choose (exists_segment hZF r A x)
+diff --git a/Boffa/MembershipLanguage.lean b/Boffa/MembershipLanguage.lean
+index a6cec3a..d850124 100644
+--- a/Boffa/MembershipLanguage.lean
++++ b/Boffa/MembershipLanguage.lean
+@@ -1,4 +1,5 @@
+ import Mathlib.Logic.Equiv.Defs
++import Mathlib.Data.Nat.Notation
+ 
+ /-!
+ # Pure first-order membership language and the full ZF schemes
+diff --git a/Boffa/MembershipUltraproduct.lean b/Boffa/MembershipUltraproduct.lean
+index dceb1cb..4806f74 100644
+--- a/Boffa/MembershipUltraproduct.lean
++++ b/Boffa/MembershipUltraproduct.lean
+@@ -15,7 +15,7 @@ variable {A : ℕ → Type u}
+ noncomputable abbrev U := hyperfilter ℕ
+ abbrev Space (A : ℕ → Type u) := Quotient (productSetoid U.toFilter A)
+ 
+-def point (a : ∀ i, A i) : Space A := Quotient.mk _ a
++noncomputable def point (a : ∀ i, A i) : Space A := Quotient.mk _ a
+ 
+ def mem (E : ∀ i, A i → A i → Prop) (a b : Space A) : Prop :=
+   Quotient.liftOn₂ a b (fun x y => ∀ᶠ i in U, E i (x i) (y i)) (by
+diff --git a/Boffa/NewFoundations.lean b/Boffa/NewFoundations.lean
+index a1b6fa0..4fa9118 100644
+--- a/Boffa/NewFoundations.lean
++++ b/Boffa/NewFoundations.lean
+@@ -148,7 +148,8 @@ private theorem graphMembership_iso (i : MembershipIso E E) (f a b : M) :
+       graphMembership E f a b := by
+   let v := extend f (extend a (extend b Fin.elim0))
+   have h := realize_iso i (graphMembershipAt 0 1 2) v
+-  simpa only [realize_graphMembershipAt] using h
++  simp only [realize_graphMembershipAt] at h
++  exact h
+ 
+ private abbrev Elements (E : M → M → Prop) (X : M) := {a : M // E a X}
+ 
+diff --git a/Boffa/OrdinalCoding.lean b/Boffa/OrdinalCoding.lean
+index daee04e..b620617 100644
+--- a/Boffa/OrdinalCoding.lean
++++ b/Boffa/OrdinalCoding.lean
+@@ -53,14 +53,14 @@ theorem ordinalValue_injective : Function.Injective ordinalValue.{u} := by
+   simpa only [rank_ordinalValue] using congrArg ZFSet.rank hab
+ 
+ /-- A concrete injective code for every element of an ordinal index type. -/
+-noncomputable def indexCode (a : Ordinal.{u}) (x : a.toType) : ZFSet.{u} :=
+-  ordinalValue (Ordinal.typein (α := a.toType) (· < ·) x)
++noncomputable def indexCode (a : Ordinal.{u}) (x : a.ToType) : ZFSet.{u} :=
++  ordinalValue (Ordinal.typein (α := a.ToType) (· < ·) x)
+ 
+ theorem indexCode_injective (a : Ordinal.{u}) : Function.Injective (indexCode a) := by
+   intro x y h
+-  exact Ordinal.typein_injective (α := a.toType) (· < ·) (ordinalValue_injective h)
++  exact Ordinal.typein_injective (α := a.ToType) (· < ·) (ordinalValue_injective h)
+ 
+-theorem rank_indexCode_lt (a : Ordinal.{u}) (x : a.toType) :
++theorem rank_indexCode_lt (a : Ordinal.{u}) (x : a.ToType) :
+     ZFSet.rank (indexCode a x) < a := by
+   rw [indexCode, rank_ordinalValue]
+   exact Ordinal.typein_lt_self x
+diff --git a/Boffa/RecordRanks.lean b/Boffa/RecordRanks.lean
+index 79b6fd5..5d18e58 100644
+--- a/Boffa/RecordRanks.lean
++++ b/Boffa/RecordRanks.lean
+@@ -15,6 +15,7 @@ not interpret these codes or their ranks inside an arbitrary nonstandard `W`.
+ namespace Boffa.RecordRanks
+ 
+ open Ordinal Order
++open scoped ZFSet
+ 
+ universe u
+ 
+@@ -56,7 +57,7 @@ instance small_rank_lt (a : Ordinal.{u}) :
+     exact (mem_hierarchy a x).symm
+   change Small.{u} ({x : ZFSet.{u} | ZFSet.rank x < a} : Set ZFSet.{u})
+   rw [heq]
+-  infer_instance
++  exact ZFSet.small_coe (hierarchy a)
+ 
+ /-- The concrete von Neumann code of a natural number. -/
+ def natCode : ℕ → ZFSet.{u}
+@@ -83,7 +84,7 @@ theorem boolCode_injective : Function.Injective (boolCode.{u}) := by
+   cases a <;> cases b <;> simp_all [boolCode]
+ 
+ /-- Finite pairing preserves strict bounds by a nonzero limit ordinal. -/
+-theorem rank_pair_lt {a : Ordinal.{u}} (ha : IsLimit a) {x y : ZFSet.{u}}
++theorem rank_pair_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) {x y : ZFSet.{u}}
+     (hx : ZFSet.rank x < a) (hy : ZFSet.rank y < a) :
+     ZFSet.rank (ZFSet.pair x y) < a := by
+   simp only [ZFSet.pair, ZFSet.rank_pair, ZFSet.rank_singleton]
+@@ -116,7 +117,7 @@ theorem listCode_injective : Function.Injective (listCode.{u}) := by
+           obtain ⟨hxy, htail⟩ := ZFSet.pair_inj.mp h
+           exact congrArg₂ List.cons hxy (ih htail)
+ 
+-theorem rank_listCode_lt {a : Ordinal.{u}} (ha : IsLimit a)
++theorem rank_listCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a)
+     (xs : List ZFSet.{u}) (hxs : ∀ x ∈ xs, ZFSet.rank x < a) :
+     ZFSet.rank (listCode xs) < a := by
+   induction xs with
+@@ -131,7 +132,7 @@ theorem fnCode_injective {n : ℕ} : Function.Injective (@fnCode.{u} n) := by
+   intro f g h
+   exact List.ofFn_injective (listCode_injective h)
+ 
+-theorem rank_fnCode_lt {a : Ordinal.{u}} (ha : IsLimit a) {n : ℕ}
++theorem rank_fnCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) {n : ℕ}
+     (f : Fin n → ZFSet.{u}) (hf : ∀ i, ZFSet.rank (f i) < a) :
+     ZFSet.rank (fnCode f) < a := by
+   apply rank_listCode_lt ha
+@@ -160,30 +161,32 @@ theorem rank_sequenceCode_le_omega0 (f : ℕ → ℕ) :
+   apply ZFSet.rank_le_iff.mpr
+   intro z hz
+   obtain ⟨n, rfl⟩ := ZFSet.mem_range.mp hz
+-  apply rank_pair_lt isLimit_omega0 <;> simp only [rank_natCode]
+-  · exact nat_lt_omega0 n
+-  · exact nat_lt_omega0 (f n)
++  apply rank_pair_lt isSuccLimit_omega0 <;> simp only [rank_natCode]
++  · exact natCast_lt_omega0 n
++  · exact natCast_lt_omega0 (f n)
+ 
+ /-- The displayed manuscript bounds are nonzero limit ordinals. -/
+-theorem rankBound_isLimit (v : IndexedGraph.Index) : IsLimit (IndexedGraph.rankBound.{u} v) := by
+-  apply isLimit_mul_left isLimit_omega0
++theorem rankBound_isLimit (v : IndexedGraph.Index) : IsSuccLimit (IndexedGraph.rankBound.{u} v) := by
++  apply isSuccLimit_mul_left isSuccLimit_omega0
+   exact_mod_cast (show 0 < v.val 0 + 2 by omega)
+ 
+ theorem omega0_lt_rankBound (v : IndexedGraph.Index) :
+     omega0 < IndexedGraph.rankBound.{u} v := by
+   have h : (1 : Ordinal.{u}) < ((v.val 0 + 2 : ℕ) : Ordinal.{u}) := by
+     exact_mod_cast (show 1 < v.val 0 + 2 by omega)
+-  simpa only [mul_one] using mul_lt_mul_of_pos_left h omega0_pos
++  simpa only [mul_one] using! mul_lt_mul_of_pos_left h omega0_pos
+ 
+ theorem rankBound_mono {v w : IndexedGraph.Index} (h : v.val 0 ≤ w.val 0) :
+     IndexedGraph.rankBound.{u} v ≤ IndexedGraph.rankBound.{u} w := by
+-  apply (mul_le_mul_iff_left omega0_pos).mpr
++  unfold IndexedGraph.rankBound
++  apply mul_le_mul_of_nonneg_left _ omega0_pos.le
+   exact_mod_cast (Nat.add_le_add_right h 2)
+ 
+ /-- Passing to the tail gives a strictly larger bound for the collected set. -/
+ theorem rankBound_lt_tail (v : IndexedGraph.Index) :
+     IndexedGraph.rankBound.{u} v < IndexedGraph.rankBound.{u} (IndexedGraph.tailIndex v) := by
+-  apply (mul_lt_mul_iff_left omega0_pos).mpr
++  unfold IndexedGraph.rankBound
++  apply mul_lt_mul_of_pos_left _ omega0_pos
+   have hv : v.val 0 < (IndexedGraph.tailIndex v).val 0 := v.property (by omega)
+   exact_mod_cast (Nat.add_lt_add_right hv 2)
+ 
+@@ -213,11 +216,11 @@ theorem rank_colorCode_lt (v : IndexedGraph.Index)
+   · exact (rank_sequenceCode_le_omega0 c.1.val).trans_lt (omega0_lt_rankBound v)
+   · exact c.2.property.trans_le (rankBound_mono (hc 0))
+ 
+-theorem rank_boolCode_lt {a : Ordinal.{u}} (ha : IsLimit a) (b : Bool) :
++theorem rank_boolCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) (b : Bool) :
+     ZFSet.rank (boolCode b) < a := by
+   unfold boolCode
+   rw [rank_natCode]
+-  exact ha.nat_lt _
++  exact natCast_lt_of_isSuccLimit ha _
+ 
+ /-- An actual rectangular table of Boolean bits. -/
+ def bitsCode {n k : ℕ} (f : Fin n → Fin k → Bool) : ZFSet.{u} :=
+@@ -229,7 +232,7 @@ theorem bitsCode_injective {n k : ℕ} : Function.Injective (@bitsCode.{u} n k)
+   funext i j
+   exact boolCode_injective (congrFun (fnCode_injective (congrFun hrows i)) j)
+ 
+-theorem rank_bitsCode_lt {a : Ordinal.{u}} (ha : IsLimit a) {n k : ℕ}
++theorem rank_bitsCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) {n k : ℕ}
+     (f : Fin n → Fin k → Bool) : ZFSet.rank (bitsCode f) < a :=
+   rank_fnCode_lt ha _ fun i => rank_fnCode_lt ha _ fun j => rank_boolCode_lt ha (f i j)
+ 
+@@ -294,10 +297,10 @@ theorem rank_recordCode_of_inputs (v : IndexedGraph.Index)
+       IndexedGraph.rankBound v := by
+   apply rank_pair_lt (rankBound_isLimit v)
+   · rw [rank_natCode]
+-    exact (rankBound_isLimit v).nat_lt _
++    exact natCast_lt_of_isSuccLimit (rankBound_isLimit v) _
+   · apply rank_pair_lt (rankBound_isLimit v)
+     · rw [rank_natCode]
+-      exact (rankBound_isLimit v).nat_lt _
++      exact natCast_lt_of_isSuccLimit (rankBound_isLimit v) _
+     · apply rank_tablesCode_lt v
+       intro i
+       exact hx (x.get i) (List.get_mem ..)
+diff --git a/Boffa/SetDefinability.lean b/Boffa/SetDefinability.lean
+index 7344175..4aba3bd 100644
+--- a/Boffa/SetDefinability.lean
++++ b/Boffa/SetDefinability.lean
+@@ -86,7 +86,7 @@ theorem definableSubset_falsum (M : ZFSet.{u}) {n : ℕ}
+     definableSubset M (Formula.falsum : Formula (n + 1)) params = ∅ := by
+   apply ZFSet.ext
+   intro x
+-  simp only [mem_definableSubset, realize, and_false, ZFSet.not_mem_empty]
++  simp only [mem_definableSubset, realize, and_false, ZFSet.notMem_empty]
+ 
+ /-- All definable subsets with parameters in `M`, collected by separation
+ inside its actual powerset. This has no additional universe-smallness premise. -/
+diff --git a/Boffa/StagedGraph.lean b/Boffa/StagedGraph.lean
+index 6b113f5..071fb53 100644
+--- a/Boffa/StagedGraph.lean
++++ b/Boffa/StagedGraph.lean
+@@ -76,16 +76,17 @@ def makeRaw {Color : Type u} (n : ℕ) (c : Color) (F : Finset (Earlier Color n)
+ 
+ @[simp] theorem rawColor_makeRaw {Color : Type u} (n : ℕ) (c : Color)
+     (F : Finset (Earlier Color n)) (k : ℕ) : rawColor (makeRaw n c F k) = c := by
+-  simp [rawColor, makeRaw]
++  exact congrArg Prod.fst ((stageView (Color := Color) n).apply_symm_apply (c, F, k))
+ 
+ @[simp] theorem rawTag_makeRaw {Color : Type u} (n : ℕ) (c : Color)
+     (F : Finset (Earlier Color n)) (k : ℕ) : rawTag (makeRaw n c F k) = k := by
+-  simp [rawTag, makeRaw]
++  exact congrArg (fun t => t.2.2) ((stageView (Color := Color) n).apply_symm_apply (c, F, k))
+ 
+ @[simp] theorem earlierNeighbors_makeRaw {Color : Type u} (n : ℕ) (c : Color)
+     (F : Finset (Earlier Color n)) (k : ℕ) :
+     earlierNeighbors (makeRaw n c F k) = F.map (earlierEmbedding n) := by
+-  simp [earlierNeighbors, rawParents, makeRaw]
++  exact congrArg (fun t => t.2.1.map (earlierEmbedding n))
++    ((stageView (Color := Color) n).apply_symm_apply (c, F, k))
+ 
+ theorem makeRaw_tag_injective {Color : Type u} (n : ℕ) (c : Color)
+     (F : Finset (Earlier Color n)) : Function.Injective (makeRaw n c F) := by
+diff --git a/lake-manifest.json b/lake-manifest.json
+index 986a72c..6a85cd2 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -1,116 +1,96 @@
+-{
+-  "version": "1.1.0",
+-  "packagesDir": ".lake/packages",
+-  "packages": [
+-    {
+-      "url": "https://github.com/leanprover-community/plausible",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "77e08eddc486491d7b9e470926b3dbe50319451a",
+-      "name": "plausible",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/LeanSearchClient",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+-      "name": "LeanSearchClient",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/import-graph",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+-      "name": "importGraph",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/ProofWidgets4",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "c4919189477c3221e6a204008998b0d724f49904",
+-      "name": "proofwidgets",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "v0.0.57",
+-      "inherited": true,
+-      "configFile": "lakefile.lean"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/aesop",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+-      "name": "aesop",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "master",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/quote4",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+-      "name": "Qq",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "master",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/batteries",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "f5d04a9c4973d401c8c92500711518f7c656f034",
+-      "name": "batteries",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover/lean4-cli",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover",
+-      "rev": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+-      "name": "Cli",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "main",
+-      "inherited": true,
+-      "configFile": "lakefile.toml"
+-    },
+-    {
+-      "url": "https://github.com/leanprover-community/mathlib4.git",
+-      "type": "git",
+-      "subDir": null,
+-      "scope": "leanprover-community",
+-      "rev": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+-      "name": "mathlib",
+-      "manifestFile": "lake-manifest.json",
+-      "inputRev": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+-      "inherited": false,
+-      "configFile": "lakefile.lean"
+-    }
+-  ],
+-  "name": "BoffaLean",
+-  "lakeDir": ".lake"
+-}
++{"version": "1.3.0",
++ "packagesDir": ".lake/packages",
++ "packages":
++ [{"url": "https://github.com/leanprover-community/mathlib4.git",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
++   "name": "mathlib",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
++   "inherited": false,
++   "configFile": "lakefile.lean"},
++  {"url": "https://github.com/leanprover-community/plausible",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
++   "name": "plausible",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/LeanSearchClient",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
++   "name": "LeanSearchClient",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/import-graph",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
++   "name": "importGraph",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/ProofWidgets4",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
++   "name": "proofwidgets",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.lean"},
++  {"url": "https://github.com/leanprover-community/aesop",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
++   "name": "aesop",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "master",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/quote4",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
++   "name": "Qq",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "master",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/batteries",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover-community",
++   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
++   "name": "batteries",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "main",
++   "inherited": true,
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover/lean4-cli",
++   "type": "git",
++   "subDir": null,
++   "scope": "leanprover",
++   "rev": "50810f72af7618bee62fe9800dc26e806c188703",
++   "name": "Cli",
++   "manifestFile": "lake-manifest.json",
++   "inputRev": "v4.36.0",
++   "inherited": true,
++   "configFile": "lakefile.toml"}],
++ "name": "BoffaLean",
++ "lakeDir": ".lake",
++ "fixedToolchain": false}
+diff --git a/lakefile.toml b/lakefile.toml
+index de519c6..38a62f1 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -6,8 +6,20 @@ defaultTargets = ["Boffa"]
+ name = "mathlib"
+ scope = "leanprover-community"
+ git = "https://github.com/leanprover-community/mathlib4.git"
+-rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
++rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+ 
+ [[lean_lib]]
+ name = "Boffa"
+ moreLeanArgs = ["--trust=0"]
++
++[[lean_lib]]
++name = "ReferenceNF"
++moreLeanArgs = ["--trust=0"]
++
++[[lean_lib]]
++name = "Challenge"
++moreLeanArgs = ["--trust=0"]
++
++[[lean_lib]]
++name = "Solution"
++moreLeanArgs = ["--trust=0"]
+diff --git a/lean-toolchain b/lean-toolchain
+index 7aca1d8..00f8483 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.19.0
++leanprover/lean4:v4.36.0
+diff --git a/Challenge.lean b/Challenge.lean
+new file mode 100644
+index 0000000..9e9b94b
+--- /dev/null
++++ b/Challenge.lean
+@@ -0,0 +1,115 @@
++import ReferenceNF
++
++open Boffa
++
++
++theorem frozenForward : BoffaTheory.ConZF → BoffaTheory.ConBoffa :=
++  BoffaTheory.conBoffa_of_conZF
++
++theorem frozenConverse : BoffaTheory.ConBoffa → BoffaTheory.ConZF :=
++  BoffaTheory.conZF_of_conBoffa
++
++theorem frozenShift : BoffaTheory.CountableZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
++      (j : MembershipLanguage.MembershipIso E E),
++      MembershipLanguage.ZFModel E ∧
++        ∃ x c p, ScottCardinals.Scott E x c ∧ MembershipLanguage.IsPowerset E x p ∧
++          ScottCardinals.Scott E p (j.toEquiv c) :=
++  BoffaTheory.countableShift_of_countableZF
++
++universe u
++/-- The mixed Separation instance forbidden by the manuscript. -/
++theorem frozenDiagonal {M : Type u} (D : Bool → M → M → Prop) (c : ℕ → M)
++    (h : ∀ p ∈ BoffaTheory.theory, RelationalLogic.Holds D c p) :
++    ∃ x f : M, ¬ ∃ d : M, ∀ a,
++      D false a d ↔ D false a x ∧ RelationalLogic.Realize D c BoffaTheory.diagonalFormula
++        (InternalFunctions.params2 a f) :=
++  BoffaTheory.model_diagonal_separation_fails D c h
++
++/-- The original theory proves the negation of the mixed Separation axiom. -/
++theorem frozenDiagonalProvable :
++    RelationalLogic.Provable BoffaTheory.theory BoffaTheory.diagonalSeparation.neg :=
++  BoffaTheory.provable_not_diagonalSeparation
++
++theorem frozenGraphUndefinability {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x : M, ∀ (n : ℕ) (graph : MembershipLanguage.Formula ((n + 1) + 1)) (env : Fin n → M),
++      ¬ (∀ a : M, E a x → ∀ b : M, MembershipLanguage.Realize E graph
++        (MembershipLanguage.extend a (MembershipLanguage.extend b env)) ↔ j.toEquiv a = b) :=
++  BoffaTheory.exists_graph_undefinability_domain hz j h
++
++theorem frozenUnrepresentedRestriction {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x : M, ¬ ∃ g : M, ∀ a : M, E a x → ∀ b : M,
++      InternalFunctionFormulas.Rel E g a b ↔ j.toEquiv a = b :=
++  BoffaTheory.exists_unrepresented_graph_restriction hz j h
++
++theorem frozenStrictOrbit {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x c : ℕ → M,
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  ScottCardinals.exists_strict_scott_orbit hz j h
++
++theorem frozenCountableOrbit : BoffaTheory.ConZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
++      (j : MembershipLanguage.MembershipIso E E) (hz : MembershipLanguage.ZFModel E) (x c : ℕ → M),
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  BoffaTheory.countable_scott_orbit_of_conZF
++
++theorem frozenIntegerOrbit {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x c : ℤ → M,
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  ScottCardinals.exists_bi_infinite_scott_orbit hz j h
++
++theorem frozenCountableIntegerOrbit : BoffaTheory.ConZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
++      (j : MembershipLanguage.MembershipIso E E) (hz : MembershipLanguage.ZFModel E) (x c : ℤ → M),
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF
++
++
++theorem frozenBoffaToNF :
++    RelationalLogic.Consistent BoffaTheory.theory → RelationalLogic.Consistent ReferenceNF.theory := by
++  rw [ReferenceNF.theory_eq]
++  exact NewFoundations.conNF_of_conBoffa
++
++theorem frozenZFToNF :
++    RelationalLogic.Consistent (BoffaTheory.zf ()) → RelationalLogic.Consistent ReferenceNF.theory := by
++  rw [ReferenceNF.theory_eq]
++  exact NewFoundations.conNF_of_conBoffa ∘ BoffaTheory.conBoffa_of_conZF
++
++theorem frozenShiftToNFModel : BoffaTheory.CountableShift →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop), ReferenceNF.Models E := by
++  intro h
++  obtain ⟨M, hM, E, c, hNF⟩ := NewFoundations.countable_model_of_shift h
++  exact ⟨M, hM, E, (ReferenceNF.models_iff c).mp (ReferenceNF.theory_eq.symm ▸ hNF)⟩
++
++theorem frozenZFToNFModel : BoffaTheory.ConZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop), ReferenceNF.Models E := by
++  intro h
++  exact frozenShiftToNFModel (BoffaTheory.conBoffa_iff.mp (BoffaTheory.conBoffa_of_conZF h))
+diff --git a/Solution.lean b/Solution.lean
+new file mode 100644
+index 0000000..1ef7ab5
+--- /dev/null
++++ b/Solution.lean
+@@ -0,0 +1,117 @@
++import ReferenceNF
++
++open Boffa
++
++
++theorem frozenForward : BoffaTheory.ConZF → BoffaTheory.ConBoffa :=
++  BoffaTheory.conBoffa_of_conZF
++
++theorem frozenConverse : BoffaTheory.ConBoffa → BoffaTheory.ConZF :=
++  BoffaTheory.conZF_of_conBoffa
++
++theorem frozenShift : BoffaTheory.CountableZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
++      (j : MembershipLanguage.MembershipIso E E),
++      MembershipLanguage.ZFModel E ∧
++        ∃ x c p, ScottCardinals.Scott E x c ∧ MembershipLanguage.IsPowerset E x p ∧
++          ScottCardinals.Scott E p (j.toEquiv c) :=
++  show BoffaTheory.CountableZF → BoffaTheory.CountableShift from
++    BoffaTheory.countableShift_of_countableZF
++
++universe u
++/-- The mixed Separation instance forbidden by the manuscript. -/
++theorem frozenDiagonal {M : Type u} (D : Bool → M → M → Prop) (c : ℕ → M)
++    (h : ∀ p ∈ BoffaTheory.theory, RelationalLogic.Holds D c p) :
++    ∃ x f : M, ¬ ∃ d : M, ∀ a,
++      D false a d ↔ D false a x ∧ RelationalLogic.Realize D c BoffaTheory.diagonalFormula
++        (InternalFunctions.params2 a f) :=
++  BoffaTheory.model_diagonal_separation_fails D c h
++
++/-- The original theory proves the negation of the mixed Separation axiom. -/
++theorem frozenDiagonalProvable :
++    RelationalLogic.Provable BoffaTheory.theory BoffaTheory.diagonalSeparation.neg :=
++  BoffaTheory.provable_not_diagonalSeparation
++
++theorem frozenGraphUndefinability {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x : M, ∀ (n : ℕ) (graph : MembershipLanguage.Formula ((n + 1) + 1)) (env : Fin n → M),
++      ¬ (∀ a : M, E a x → ∀ b : M, MembershipLanguage.Realize E graph
++        (MembershipLanguage.extend a (MembershipLanguage.extend b env)) ↔ j.toEquiv a = b) := by
++  exact BoffaTheory.exists_graph_undefinability_domain hz j h
++
++theorem frozenUnrepresentedRestriction {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x : M, ¬ ∃ g : M, ∀ a : M, E a x → ∀ b : M,
++      InternalFunctionFormulas.Rel E g a b ↔ j.toEquiv a = b := by
++  exact BoffaTheory.exists_unrepresented_graph_restriction hz j h
++
++theorem frozenStrictOrbit {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x c : ℕ → M,
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  ScottCardinals.exists_strict_scott_orbit hz j h
++
++theorem frozenCountableOrbit : BoffaTheory.ConZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
++      (j : MembershipLanguage.MembershipIso E E) (hz : MembershipLanguage.ZFModel E) (x c : ℕ → M),
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  BoffaTheory.countable_scott_orbit_of_conZF
++
++theorem frozenIntegerOrbit {M : Type u} {E : M → M → Prop}
++    (hz : MembershipLanguage.ZFModel E) (j : MembershipLanguage.MembershipIso E E)
++    (h : ScottCardinals.ShiftModel E j) :
++    ∃ x c : ℤ → M,
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  ScottCardinals.exists_bi_infinite_scott_orbit hz j h
++
++theorem frozenCountableIntegerOrbit : BoffaTheory.ConZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop)
++      (j : MembershipLanguage.MembershipIso E E) (hz : MembershipLanguage.ZFModel E) (x c : ℤ → M),
++      (∀ n, ScottCardinals.Scott E (x n) (c n) ∧
++        ScottCardinals.Scott E (InternalSets.power hz (x n)) (c (n + 1)) ∧
++        j.toEquiv (x n) = x (n + 1) ∧ j.toEquiv (c n) = c (n + 1)) ∧
++      (∀ m n, m < n →
++        (InternalCardinals.Injects E (x m) (x n) ∧ ¬ InternalCardinals.Injects E (x n) (x m)) ∧
++        c m ≠ c n) :=
++  BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF
++
++
++theorem frozenBoffaToNF :
++    RelationalLogic.Consistent BoffaTheory.theory → RelationalLogic.Consistent ReferenceNF.theory := by
++  rw [ReferenceNF.theory_eq]
++  exact NewFoundations.conNF_of_conBoffa
++
++theorem frozenZFToNF :
++    RelationalLogic.Consistent (BoffaTheory.zf ()) → RelationalLogic.Consistent ReferenceNF.theory := by
++  rw [ReferenceNF.theory_eq]
++  exact NewFoundations.conNF_of_conZF
++
++theorem frozenShiftToNFModel : BoffaTheory.CountableShift →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop), ReferenceNF.Models E := by
++  intro h
++  obtain ⟨M, hM, E, c, hNF⟩ := NewFoundations.countable_model_of_shift h
++  exact ⟨M, hM, E, (ReferenceNF.models_iff c).mp (ReferenceNF.theory_eq.symm ▸ hNF)⟩
++
++theorem frozenZFToNFModel : BoffaTheory.ConZF →
++    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop), ReferenceNF.Models E := by
++  intro h
++  obtain ⟨M, hM, E, c, hNF⟩ := NewFoundations.countable_model_of_conZF h
++  exact ⟨M, hM, E, (ReferenceNF.models_iff c).mp (ReferenceNF.theory_eq.symm ▸ hNF)⟩
+diff --git a/ReferenceNF.lean b/ReferenceNF.lean
+new file mode 100644
+index 0000000..b91fa8d
+--- /dev/null
++++ b/ReferenceNF.lean
+@@ -0,0 +1,60 @@
++import Boffa
++
++/-! Reference schema written directly in the existing pure membership syntax. -/
++namespace ReferenceNF
++
++open Boffa Boffa.MembershipLanguage
++
++def respects : {n : ℕ} → Formula n → (Fin n → ℕ) → Prop
++  | _, .falsum, _ => True
++  | _, .equal i j, a => a i = a j
++  | _, .member i j, a => Nat.succ (a i) = a j
++  | _, .implies p q, a => respects p a ∧ respects q a
++  | _, .all p, a => ∃ k : ℕ, respects p (Fin.cases k a)
++
++def stratified {n : ℕ} (p : Formula n) : Prop :=
++  ∃ a : Fin n → ℕ, respects p a
++
++theorem respects_iff {n : ℕ} (p : Formula n) (a : Fin n → ℕ) :
++    respects p a ↔ NewFoundations.Stratifies id p a := by
++  induction p with
++  | falsum | equal | member => rfl
++  | implies p q ihp ihq => exact and_congr (ihp a) (ihq a)
++  | all p ih => exact exists_congr fun k => ih (Fin.cases k a)
++
++theorem stratified_iff {n : ℕ} (p : Formula n) :
++    stratified p ↔ NewFoundations.Stratified p :=
++  exists_congr (respects_iff p)
++
++def ext : Formula 0 := .all (.all
++  ((Formula.all ((Formula.member 0 2).iff (.member 0 1))).implies (.equal 1 0)))
++
++def comp {n : ℕ} (p : Formula (n + 1)) : Formula n :=
++  (Formula.all ((Formula.member 0 1).iff (p.rename (Fin.cases 0 fun i => i.succ.succ)))).exists_
++
++def theory : RelationalLogic.Theory Unit :=
++  {q | q = RelationalLogic.pure () ext ∨
++    ∃ (n : ℕ) (p : Formula (n + 1)), stratified p ∧
++      q = RelationalLogic.pure () (ZFSentences.close (comp p))}
++
++theorem theory_eq : theory = NewFoundations.theory := by
++  have he : ext = NewFoundations.extensionality := rfl
++  have hc {n : ℕ} (p : Formula (n + 1)) : comp p = NewFoundations.comprehension p := rfl
++  ext q
++  change (_ ∨ ∃ n p, stratified p ∧ q = RelationalLogic.pure () (ZFSentences.close (comp (n := n) p))) ↔
++    (q = RelationalLogic.pure () NewFoundations.extensionality ∨
++      ∃ n p, NewFoundations.Stratified p ∧
++        q = RelationalLogic.pure () (ZFSentences.close (NewFoundations.comprehension (n := n) p)))
++  simp only [he, hc, stratified_iff]
++
++def Models {M : Type u} (E : M → M → Prop) : Prop :=
++  (∀ a b : M, (∀ x, E x a ↔ E x b) → a = b) ∧
++  ∀ (n : ℕ) (p : Formula (n + 1)), stratified p → ∀ a : Fin n → M,
++    ∃ y : M, ∀ x : M, E x y ↔ Realize E p (extend x a)
++
++theorem models_iff {M : Type u} {E : M → M → Prop} (c : ℕ → M) :
++    (∀ p ∈ theory, RelationalLogic.Holds (fun _ : Unit => E) c p) ↔ Models E := by
++  rw [theory_eq, NewFoundations.models]
++  simp only [Models, stratified_iff]
++
++end ReferenceNF
+diff --git a/comparator.json b/comparator.json
+new file mode 100644
+index 0000000..9538f7d
+--- /dev/null
++++ b/comparator.json
+@@ -0,0 +1,26 @@
++{
++  "challenge_module": "Challenge",
++  "solution_module": "Solution",
++  "theorem_names": [
++    "frozenForward",
++    "frozenConverse",
++    "frozenShift",
++    "frozenDiagonal",
++    "frozenDiagonalProvable",
++    "frozenGraphUndefinability",
++    "frozenUnrepresentedRestriction",
++    "frozenStrictOrbit",
++    "frozenCountableOrbit",
++    "frozenIntegerOrbit",
++    "frozenCountableIntegerOrbit",
++    "frozenBoffaToNF",
++    "frozenZFToNF",
++    "frozenShiftToNFModel",
++    "frozenZFToNFModel"
++  ],
++  "permitted_axioms": [
++    "propext",
++    "Classical.choice",
++    "Quot.sound"
++  ]
++}

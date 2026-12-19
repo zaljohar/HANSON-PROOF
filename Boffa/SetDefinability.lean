@@ -86,7 +86,7 @@ theorem definableSubset_falsum (M : ZFSet.{u}) {n : ℕ}
     definableSubset M (Formula.falsum : Formula (n + 1)) params = ∅ := by
   apply ZFSet.ext
   intro x
-  simp only [mem_definableSubset, realize, and_false, ZFSet.not_mem_empty]
+  simp only [mem_definableSubset, realize, and_false, ZFSet.notMem_empty]
 
 /-- All definable subsets with parameters in `M`, collected by separation
 inside its actual powerset. This has no additional universe-smallness premise. -/

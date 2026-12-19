@@ -148,7 +148,8 @@ private theorem graphMembership_iso (i : MembershipIso E E) (f a b : M) :
       graphMembership E f a b := by
   let v := extend f (extend a (extend b Fin.elim0))
   have h := realize_iso i (graphMembershipAt 0 1 2) v
-  simpa only [realize_graphMembershipAt] using h
+  simp only [realize_graphMembershipAt] at h
+  exact h
 
 private abbrev Elements (E : M → M → Prop) (X : M) := {a : M // E a X}
 

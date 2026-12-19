@@ -66,7 +66,7 @@ theorem realize_bound {n} (p : Formula (n+1)) (A V W : M) :
   constructor
   · intro h b hb hex
     obtain ⟨y,hy⟩ := not_forall.mp (h b ⟨hb,hex⟩)
-    exact ⟨y,(_root_.not_imp.mp hy).1,not_not.mp (_root_.not_imp.mp hy).2⟩
+    exact ⟨y,(Classical.not_imp.mp hy).1,not_not.mp (Classical.not_imp.mp hy).2⟩
   · rintro h b ⟨hb,hex⟩ hn
     obtain ⟨y,hy,hy'⟩ := h b hb hex
     exact hn y hy hy'
@@ -155,7 +155,7 @@ theorem reflect_of_closed {n} (φ : Formula n) {A V : M} (sub : ∀ x, E x V →
       by_contra hn
       obtain ⟨y,hy,hy'⟩ := h.1 b hb (by
         obtain ⟨y,hy⟩ := not_forall.mp hn
-        exact ⟨y,(_root_.not_imp.mp hy).1,(_root_.not_imp.mp hy).2⟩)
+        exact ⟨y,(Classical.not_imp.mp hy).1,(Classical.not_imp.mp hy).2⟩)
       exact hy'.2 ((step y hy).mp (hp y hy))
     · exact fun hp x hx => (step x hx).mpr (hp x (sub x hx))
 

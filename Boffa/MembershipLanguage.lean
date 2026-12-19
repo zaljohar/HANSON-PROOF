@@ -1,4 +1,5 @@
 import Mathlib.Logic.Equiv.Defs
+import Mathlib.Data.Nat.Notation
 
 /-!
 # Pure first-order membership language and the full ZF schemes

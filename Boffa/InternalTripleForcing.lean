@@ -43,7 +43,7 @@ theorem mem_coordinates (hZF : ZFModel E) (x I κ : M) :
   constructor
   · rintro ⟨i, hi, y, hy, hxy⟩
     obtain ⟨α, hα, β, hβ, hy⟩ := (mem_product hZF y κ κ).mp hy
-    exact ⟨i, hi, α, hα, β, hβ, by simpa only [hy] using hxy⟩
+    exact ⟨i, hi, α, hα, β, hβ, by simpa only [hy, triple] using hxy⟩
   · rintro ⟨i, hi, α, hα, β, hβ, h⟩
     exact ⟨i, hi, orderedPair hZF α β,
       (mem_product hZF _ κ κ).mpr ⟨α, hα, β, hβ, rfl⟩, h⟩

@@ -38,7 +38,7 @@ theorem exists_segment (hZF : ZFModel E) (r A x : M) :
   obtain ⟨D, hD⟩ := hZF.separation 2 segmentMemberFormula (params2 r x) A
   refine ⟨D, ?_⟩
   intro y
-  simpa only [segmentMemberFormula, realize_relAt] using hD y
+  exact (hD y).trans (and_congr_right fun _ => realize_relAt E 1 0 2 _)
 
 noncomputable def segment (hZF : ZFModel E) (r A x : M) : M :=
   Classical.choose (exists_segment hZF r A x)

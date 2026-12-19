@@ -161,10 +161,10 @@ theorem realize_translate {L : Language k} {E : M → M → Prop}
   induction a generalizing p with
   | falsum => exact Iff.rfl
   | equal i j =>
-      simpa only [Language.translate, realize_rename, valuation_atomicVars] using
+      simpa only [Language.translate, Forces, realize_rename, valuation_atomicVars] using
         R.eqv_iff p (env i) (env j)
   | member i j =>
-      simpa only [Language.translate, realize_rename, valuation_atomicVars] using
+      simpa only [Language.translate, Forces, realize_rename, valuation_atomicVars] using
         R.member_iff p (env i) (env j)
   | implies a b iha ihb =>
       simp only [Language.translate, Realize, realize_and, realize_rename,

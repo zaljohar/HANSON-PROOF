@@ -93,7 +93,7 @@ end BoundedFormula
       ∃ x : M, E x (env i) ∧ Realize E p.toFormula (extend x env) := by
   classical
   change (¬ ∀ x : M, E x (env i) → ¬ Realize E p.toFormula (extend x env)) ↔ _
-  simp only [not_forall, _root_.not_imp, not_not]
+  simp only [not_forall, Classical.not_imp, not_not]
   constructor <;> rintro ⟨x, hx, hp⟩ <;> exact ⟨x, hx, hp⟩
 
 /-- Bounded formulas agree with ambient satisfaction in any transitive set

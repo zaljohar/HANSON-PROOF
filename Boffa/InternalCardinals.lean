@@ -178,12 +178,12 @@ theorem exists_hartogs_of_bound (hZF : ZFModel E) {A H : M}
       (realize_neg injectsFormula _).mpr ((realize_injectsFormula E _).not.mpr hnot)⟩
   have hκord := isOrdinal_of_mem (isOrdinal_succ hZF hH) hκ.1
   have hκnot : ¬ Injects E κ A := by
-    simpa only [realize_neg, realize_injectsFormula] using hκ.2.1
+    exact ((realize_injectsFormula E _).not.mp ((realize_neg _ _).mp hκ.2.1))
   refine ⟨κ, ⟨hκord, hκnot, ?_⟩, ?_⟩
   · intro β hβ
     by_contra hn
     apply hκ.2.2 β ((isOrdinal_succ hZF hH).1 κ hκ.1 β hβ) _ hβ
-    simpa only [realize_neg, realize_injectsFormula] using hn
+    exact (realize_neg _ _).mpr ((realize_injectsFormula E _).not.mpr hn)
   · rcases (mem_succ hZF κ H).mp hκ.1 with hκH | heq
     · exact hH.1 κ hκH
     · subst κ

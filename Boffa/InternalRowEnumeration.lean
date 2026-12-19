@@ -91,12 +91,12 @@ theorem rel_rowFunction (a b : Q) :
     obtain ⟨x, hx, i, hi, rfl⟩ := (mem_product hZF k I (kappa hZF hAC)).mp hk
     refine ⟨x, i, hx, hi, ha, ?_⟩
     simpa only [rowKeyName, project_orderedPair, Bool.false_eq_true, if_false, if_true,
-      row] using hb
+      row] using! hb
   · rintro ⟨x, i, hx, hi, ha, hb⟩
     refine ⟨⟨orderedPair hZF x i,
       (mem_product hZF _ I (kappa hZF hAC)).mpr ⟨x, hx, i, hi, rfl⟩⟩, ha, ?_⟩
     simpa only [rowKeyName, project_orderedPair, Bool.false_eq_true, if_false, if_true,
-      row] using hb
+      row] using! hb
 
 theorem row_rel {x i : M} (hx : E x I) (hi : E i (kappa hZF hAC)) :
     Rel EQ (rowFunction hZF hAC I G hG) (j (orderedPair hZF x i))

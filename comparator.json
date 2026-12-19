@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "frozenForward",
+    "frozenConverse",
+    "frozenShift",
+    "frozenDiagonal",
+    "frozenDiagonalProvable",
+    "frozenGraphUndefinability",
+    "frozenUnrepresentedRestriction",
+    "frozenStrictOrbit",
+    "frozenCountableOrbit",
+    "frozenIntegerOrbit",
+    "frozenCountableIntegerOrbit",
+    "frozenBoffaToNF",
+    "frozenZFToNF",
+    "frozenShiftToNFModel",
+    "frozenZFToNFModel"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

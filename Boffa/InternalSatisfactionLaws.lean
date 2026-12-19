@@ -31,29 +31,29 @@ def IsTruthEvaluation (hZF : ZFModel E) (A p n f : M) : Prop :=
 theorem holdsStep_falsum (hZF : ZFModel E) (a b h A s : M) :
     HoldsStep E (instruction hZF (numeral hZF 0) a b) h A s ↔ False := by
   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
-    (numeral_injective hZF).eq_iff]
+    (numeral_injective hZF).eq_iff, and_assoc]
 
 theorem holdsStep_equal (hZF : ZFModel E) (a b h A s : M) :
     HoldsStep E (instruction hZF (numeral hZF 1) a b) h A s ↔ EqualAt E s a b := by
   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
-    (numeral_injective hZF).eq_iff]
+    (numeral_injective hZF).eq_iff, and_assoc]
 
 theorem holdsStep_member (hZF : ZFModel E) (a b h A s : M) :
     HoldsStep E (instruction hZF (numeral hZF 2) a b) h A s ↔ MemberAt E s a b := by
   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
-    (numeral_injective hZF).eq_iff]
+    (numeral_injective hZF).eq_iff, and_assoc]
 
 theorem holdsStep_implies (hZF : ZFModel E) (a b h A s : M) :
     HoldsStep E (instruction hZF (numeral hZF 3) a b) h A s ↔
       (Lookup E h a s → Lookup E h b s) := by
   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
-    (numeral_injective hZF).eq_iff]
+    (numeral_injective hZF).eq_iff, and_assoc]
 
 theorem holdsStep_all (hZF : ZFModel E) (a b h A s : M) :
     HoldsStep E (instruction hZF (numeral hZF 4) a b) h A s ↔
       UniversalAt E A h a s := by
   simp [HoldsStep, opcode_iff_eq hZF, instruction_eq_iff hZF,
-    (numeral_injective hZF).eq_iff]
+    (numeral_injective hZF).eq_iff, and_assoc]
 
 /-- A functional actual history gives an exact truth-set lookup. -/
 theorem lookup_iff_mem {h a V : M} (hh : IsFunctional E h) (haV : Rel E h a V) (s : M) :

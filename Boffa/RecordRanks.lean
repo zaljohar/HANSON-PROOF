@@ -15,6 +15,7 @@ not interpret these codes or their ranks inside an arbitrary nonstandard `W`.
 namespace Boffa.RecordRanks
 
 open Ordinal Order
+open scoped ZFSet
 
 universe u
 
@@ -56,7 +57,7 @@ instance small_rank_lt (a : Ordinal.{u}) :
     exact (mem_hierarchy a x).symm
   change Small.{u} ({x : ZFSet.{u} | ZFSet.rank x < a} : Set ZFSet.{u})
   rw [heq]
-  infer_instance
+  exact ZFSet.small_coe (hierarchy a)
 
 /-- The concrete von Neumann code of a natural number. -/
 def natCode : ℕ → ZFSet.{u}
@@ -83,7 +84,7 @@ theorem boolCode_injective : Function.Injective (boolCode.{u}) := by
   cases a <;> cases b <;> simp_all [boolCode]
 
 /-- Finite pairing preserves strict bounds by a nonzero limit ordinal. -/
-theorem rank_pair_lt {a : Ordinal.{u}} (ha : IsLimit a) {x y : ZFSet.{u}}
+theorem rank_pair_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) {x y : ZFSet.{u}}
     (hx : ZFSet.rank x < a) (hy : ZFSet.rank y < a) :
     ZFSet.rank (ZFSet.pair x y) < a := by
   simp only [ZFSet.pair, ZFSet.rank_pair, ZFSet.rank_singleton]
@@ -116,7 +117,7 @@ theorem listCode_injective : Function.Injective (listCode.{u}) := by
           obtain ⟨hxy, htail⟩ := ZFSet.pair_inj.mp h
           exact congrArg₂ List.cons hxy (ih htail)
 
-theorem rank_listCode_lt {a : Ordinal.{u}} (ha : IsLimit a)
+theorem rank_listCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a)
     (xs : List ZFSet.{u}) (hxs : ∀ x ∈ xs, ZFSet.rank x < a) :
     ZFSet.rank (listCode xs) < a := by
   induction xs with
@@ -131,7 +132,7 @@ theorem fnCode_injective {n : ℕ} : Function.Injective (@fnCode.{u} n) := by
   intro f g h
   exact List.ofFn_injective (listCode_injective h)
 
-theorem rank_fnCode_lt {a : Ordinal.{u}} (ha : IsLimit a) {n : ℕ}
+theorem rank_fnCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) {n : ℕ}
     (f : Fin n → ZFSet.{u}) (hf : ∀ i, ZFSet.rank (f i) < a) :
     ZFSet.rank (fnCode f) < a := by
   apply rank_listCode_lt ha
@@ -160,30 +161,32 @@ theorem rank_sequenceCode_le_omega0 (f : ℕ → ℕ) :
   apply ZFSet.rank_le_iff.mpr
   intro z hz
   obtain ⟨n, rfl⟩ := ZFSet.mem_range.mp hz
-  apply rank_pair_lt isLimit_omega0 <;> simp only [rank_natCode]
-  · exact nat_lt_omega0 n
-  · exact nat_lt_omega0 (f n)
+  apply rank_pair_lt isSuccLimit_omega0 <;> simp only [rank_natCode]
+  · exact natCast_lt_omega0 n
+  · exact natCast_lt_omega0 (f n)
 
 /-- The displayed manuscript bounds are nonzero limit ordinals. -/
-theorem rankBound_isLimit (v : IndexedGraph.Index) : IsLimit (IndexedGraph.rankBound.{u} v) := by
-  apply isLimit_mul_left isLimit_omega0
+theorem rankBound_isLimit (v : IndexedGraph.Index) : IsSuccLimit (IndexedGraph.rankBound.{u} v) := by
+  apply isSuccLimit_mul_left isSuccLimit_omega0
   exact_mod_cast (show 0 < v.val 0 + 2 by omega)
 
 theorem omega0_lt_rankBound (v : IndexedGraph.Index) :
     omega0 < IndexedGraph.rankBound.{u} v := by
   have h : (1 : Ordinal.{u}) < ((v.val 0 + 2 : ℕ) : Ordinal.{u}) := by
     exact_mod_cast (show 1 < v.val 0 + 2 by omega)
-  simpa only [mul_one] using mul_lt_mul_of_pos_left h omega0_pos
+  simpa only [mul_one] using! mul_lt_mul_of_pos_left h omega0_pos
 
 theorem rankBound_mono {v w : IndexedGraph.Index} (h : v.val 0 ≤ w.val 0) :
     IndexedGraph.rankBound.{u} v ≤ IndexedGraph.rankBound.{u} w := by
-  apply (mul_le_mul_iff_left omega0_pos).mpr
+  unfold IndexedGraph.rankBound
+  apply mul_le_mul_of_nonneg_left _ omega0_pos.le
   exact_mod_cast (Nat.add_le_add_right h 2)
 
 /-- Passing to the tail gives a strictly larger bound for the collected set. -/
 theorem rankBound_lt_tail (v : IndexedGraph.Index) :
     IndexedGraph.rankBound.{u} v < IndexedGraph.rankBound.{u} (IndexedGraph.tailIndex v) := by
-  apply (mul_lt_mul_iff_left omega0_pos).mpr
+  unfold IndexedGraph.rankBound
+  apply mul_lt_mul_of_pos_left _ omega0_pos
   have hv : v.val 0 < (IndexedGraph.tailIndex v).val 0 := v.property (by omega)
   exact_mod_cast (Nat.add_lt_add_right hv 2)
 
@@ -213,11 +216,11 @@ theorem rank_colorCode_lt (v : IndexedGraph.Index)
   · exact (rank_sequenceCode_le_omega0 c.1.val).trans_lt (omega0_lt_rankBound v)
   · exact c.2.property.trans_le (rankBound_mono (hc 0))
 
-theorem rank_boolCode_lt {a : Ordinal.{u}} (ha : IsLimit a) (b : Bool) :
+theorem rank_boolCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) (b : Bool) :
     ZFSet.rank (boolCode b) < a := by
   unfold boolCode
   rw [rank_natCode]
-  exact ha.nat_lt _
+  exact natCast_lt_of_isSuccLimit ha _
 
 /-- An actual rectangular table of Boolean bits. -/
 def bitsCode {n k : ℕ} (f : Fin n → Fin k → Bool) : ZFSet.{u} :=
@@ -229,7 +232,7 @@ theorem bitsCode_injective {n k : ℕ} : Function.Injective (@bitsCode.{u} n k) 
   funext i j
   exact boolCode_injective (congrFun (fnCode_injective (congrFun hrows i)) j)
 
-theorem rank_bitsCode_lt {a : Ordinal.{u}} (ha : IsLimit a) {n k : ℕ}
+theorem rank_bitsCode_lt {a : Ordinal.{u}} (ha : IsSuccLimit a) {n k : ℕ}
     (f : Fin n → Fin k → Bool) : ZFSet.rank (bitsCode f) < a :=
   rank_fnCode_lt ha _ fun i => rank_fnCode_lt ha _ fun j => rank_boolCode_lt ha (f i j)
 
@@ -294,10 +297,10 @@ theorem rank_recordCode_of_inputs (v : IndexedGraph.Index)
       IndexedGraph.rankBound v := by
   apply rank_pair_lt (rankBound_isLimit v)
   · rw [rank_natCode]
-    exact (rankBound_isLimit v).nat_lt _
+    exact natCast_lt_of_isSuccLimit (rankBound_isLimit v) _
   · apply rank_pair_lt (rankBound_isLimit v)
     · rw [rank_natCode]
-      exact (rankBound_isLimit v).nat_lt _
+      exact natCast_lt_of_isSuccLimit (rankBound_isLimit v) _
     · apply rank_tablesCode_lt v
       intro i
       exact hx (x.get i) (List.get_mem ..)

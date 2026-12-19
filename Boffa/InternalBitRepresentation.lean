@@ -70,7 +70,7 @@ theorem representation (hZF : ZFModel E) (A κ : M)
     change Realize E (InternalBitNames.nameFormula.rename nameVariables)
       (extend x (parameters hZF A κ)) ↔ _
     rw [realize_rename, InternalBitNames.realize_nameFormula_raw]
-    simpa only [InternalBitNames.realize_nameFormula_raw] using
+    simpa only [InternalBitNames.realize_nameFormula_raw] using!
       InternalBitNames.realize_nameFormula hZF A x
   below_iff := by
     intro q p
@@ -90,7 +90,7 @@ theorem representation (hZF : ZFModel E) (A κ : M)
         (extend (InternalBitNames.code hZF A b) (parameters hZF A κ)))) ↔
       InternalBitNames.Member hZF p.val a b
     rw [realize_rename, InternalBitNames.realize_memberFormula_raw]
-    simpa only [InternalBitNames.realize_memberFormula_raw] using
+    simpa only [InternalBitNames.realize_memberFormula_raw] using!
       InternalBitNames.realize_memberFormula hZF A p.val a b
 
 /-- Every standard formula has its concrete pure-membership forcing

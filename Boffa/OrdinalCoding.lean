@@ -53,14 +53,14 @@ theorem ordinalValue_injective : Function.Injective ordinalValue.{u} := by
   simpa only [rank_ordinalValue] using congrArg ZFSet.rank hab
 
 /-- A concrete injective code for every element of an ordinal index type. -/
-noncomputable def indexCode (a : Ordinal.{u}) (x : a.toType) : ZFSet.{u} :=
-  ordinalValue (Ordinal.typein (α := a.toType) (· < ·) x)
+noncomputable def indexCode (a : Ordinal.{u}) (x : a.ToType) : ZFSet.{u} :=
+  ordinalValue (Ordinal.typein (α := a.ToType) (· < ·) x)
 
 theorem indexCode_injective (a : Ordinal.{u}) : Function.Injective (indexCode a) := by
   intro x y h
-  exact Ordinal.typein_injective (α := a.toType) (· < ·) (ordinalValue_injective h)
+  exact Ordinal.typein_injective (α := a.ToType) (· < ·) (ordinalValue_injective h)
 
-theorem rank_indexCode_lt (a : Ordinal.{u}) (x : a.toType) :
+theorem rank_indexCode_lt (a : Ordinal.{u}) (x : a.ToType) :
     ZFSet.rank (indexCode a x) < a := by
   rw [indexCode, rank_ordinalValue]
   exact Ordinal.typein_lt_self x

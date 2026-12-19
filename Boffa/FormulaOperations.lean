@@ -82,7 +82,7 @@ theorem realize_and {E : M → M → Prop} {n : ℕ}
     Realize E (a.and b) env ↔ Realize E a env ∧ Realize E b env := by
   classical
   change (¬ (Realize E a env → ¬ Realize E b env)) ↔ _
-  simp only [_root_.not_imp, not_not]
+  simp only [Classical.not_imp, not_not]
 
 @[simp]
 theorem realize_or {E : M → M → Prop} {n : ℕ}

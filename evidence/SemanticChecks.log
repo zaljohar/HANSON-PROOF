@@ -1,0 +1,13 @@
+'Boffa.BoffaTheory.conBoffa_of_conZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.conZF_of_conBoffa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.countableShift_of_countableZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.model_diagonal_separation_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.provable_not_diagonalSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.exists_graph_undefinability_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.exists_unrepresented_graph_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.ScottCardinals.exists_strict_scott_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.countable_scott_orbit_of_conZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.ScottCardinals.exists_bi_infinite_scott_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boffa.BoffaTheory.countable_bi_infinite_scott_orbit_of_conZF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
