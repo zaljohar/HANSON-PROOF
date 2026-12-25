@@ -194,15 +194,15 @@ The crucial property is the ability to extend tuples having the same complete fi
 Whenever
 
 $$
-\operatorname{tp}(\bar a)=\operatorname{tp}(\bar b),
+\mathrm{tp}(\bar a)=\mathrm{tp}(\bar b),
 $$
 
 for any additional element there exists a corresponding element satisfying
 
 $$
-\operatorname{tp}(x,\bar a)
+\mathrm{tp}(x,\bar a)
 =
-\operatorname{tp}(y,\bar b).
+\mathrm{tp}(y,\bar b).
 $$
 
 Lean proves this property directly through a diagonal argument in the ultrapower.
@@ -347,9 +347,9 @@ The resulting Scott-cardinal conclusion is unchanged.
 
 $$
 \boxed{
-j\bigl(\operatorname{Sc}^{M}(x)\bigr)
+j\bigl(\mathrm{Sc}^{M}(x)\bigr)
 =
-\operatorname{Sc}^{M}\bigl(\mathcal P^M(x)\bigr).
+\mathrm{Sc}^{M}\bigl(\mathcal P^M(x)\bigr).
 }
 $$
 
@@ -390,7 +390,7 @@ Page 26 identifies the implication from the shift to NF consistency as Boffa’s
 The automorphism preserves the pure definition of Scott cardinal. Thus the shift gives
 
 $$
-\operatorname{Sc}^M(j(x))=\operatorname{Sc}^M(\mathcal P^M(x)).
+\mathrm{Sc}^M(j(x))=\mathrm{Sc}^M(\mathcal P^M(x)).
 $$
 
 A common least-rank representative is internally equipotent to each set. Composing the corresponding bijections in $M$ gives
@@ -413,9 +413,9 @@ With $T_{\mathrm B}$ denoting the expanded shift theory, page 28 gives
 
 $$
 \boxed{
-\operatorname{Con}(\mathrm{ZF})
-\Longrightarrow \operatorname{Con}(T_{\mathrm B}) \Longrightarrow
-\operatorname{Con}(\mathrm{NF}).
+\mathrm{Con}(\mathrm{ZF})
+\Longrightarrow \mathrm{Con}(T_{\mathrm B}) \Longrightarrow
+\mathrm{Con}(\mathrm{NF}).
 }
 $$
 
