@@ -17,7 +17,7 @@ Let W be the countable model of ZFC used in the manuscript. Its graph has vertex
 \[
 D=V_{\omega^2}^{W},\qquad
 \kappa=(|D|^+)^{W},\qquad
-\mathbb P=\operatorname{Fn}_{<\kappa}(I\times\kappa\times\kappa,2)^W.
+\mathbb P=\mathrm{Fn}_{<\kappa}(I\times\kappa\times\kappa,2)^W.
 \]
 
 The order is reverse inclusion. Let K be W-generic and let Q=W[K]. For a possibly ill-founded W, Q denotes the quotient structure of names using equality forced by a condition in K. We identify W with its canonical check-name copy in Q. All subsequent set notation is interpreted in the relevant models.
@@ -35,8 +35,8 @@ Let A code the copied vertex set, edge relation, and coloring, with the original
 Use exactly the hierarchy in the manuscript:
 
 \[
-L_0(A)=\operatorname{TC}(\{A\}),\quad
-L_{\alpha+1}(A)=\operatorname{Def}(L_\alpha(A)),\quad
+L_0(A)=\mathrm{TC}(\{A\}),\quad
+L_{\alpha+1}(A)=\mathrm{Def}(L_\alpha(A)),\quad
 L_\lambda(A)=\bigcup_{\alpha<\lambda}L_\alpha(A),
 \qquad N=L^Q(A).
 \]
@@ -53,7 +53,7 @@ is a ground set, and there is c in (I^{<omega})^W such that
 
 \[
 W\models\forall g\in G\;
-\bigl[(\forall j\in\operatorname{dom}(c))\ g(c(j))=c(j)
+\bigl[(\forall j\in\mathrm{dom}(c))\ g(c(j))=c(j)
 \ \Longrightarrow\ g[Y]=Y\bigr].
 \]
 
@@ -99,7 +99,7 @@ b=((x_0,i_0),\ldots,(x_{m-1},i_{m-1}))
 such that z is the unique value specified by
 
 \[
-\operatorname{Eval}
+\mathrm{Eval}
 \bigl(A,t,(r_{x_0,i_0},\ldots,r_{x_{m-1},i_{m-1}}),z\bigr).
 \tag{3}
 \]
@@ -121,7 +121,7 @@ Thus C and R are actual set parameters in Q. The definition of a term never refe
 Allow leaves for A, for members of C, and for members of R. Allow the fixed operations used for finite set and ordered-tuple coding and their projections. Also allow the operation
 
 \[
-\operatorname{vertex}_A(r)
+\mathrm{vertex}_A(r)
 =\text{the unique }v\in V_A\text{ with }r\in v
 \]
 
@@ -138,7 +138,7 @@ For an ordinal alpha and an internal formula code e define the total operation
 \[
 F^A_{\alpha,e}(p_0,\ldots,p_{k-1})
 =\{x\in L_\alpha(A):
-\operatorname{Sat}(L_\alpha(A),e,(x,p_0,\ldots,p_{k-1}))\}.
+\mathrm{Sat}(L_\alpha(A),e,(x,p_0,\ldots,p_{k-1}))\}.
 \tag{4}
 \]
 
@@ -185,7 +185,7 @@ This proves (3). The stronger preservation fact used here follows from the alrea
 Fix Z and choose t,b as in (3). Let
 
 \[
-B=\operatorname{ran}(b)\subseteq I\times\kappa,
+B=\mathrm{ran}(b)\subseteq I\times\kappa,
 \qquad
 C_B=\{x\in I:(\exists i<\kappa)\ (x,i)\in B\}.
 \]
@@ -221,7 +221,7 @@ The canonical name of the copying map is included in this assertion. We do not s
 Define the set of coordinate pairs occurring in p by
 
 \[
-J_p=\{(x,i):\exists\xi\ (x,i,\xi)\in\operatorname{dom}(p)\}.
+J_p=\{(x,i):\exists\xi\ (x,i,\xi)\in\mathrm{dom}(p)\}.
 \]
 
 Internally |J_p|<kappa. Write
@@ -301,7 +301,7 @@ The element g was arbitrary among the ground members of G fixing C_B. Enumerate 
 \boxed{
 Y\in W\quad\text{and}\quad
 \forall g\in G^W\,
-\bigl(g\restriction\operatorname{ran}(c)=\mathrm{id}
+\bigl(g\restriction\mathrm{ran}(c)=\mathrm{id}
 \ \Longrightarrow\ g[Y]=Y\bigr).
 }
 \]
