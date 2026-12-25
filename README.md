@@ -1,7 +1,7 @@
 # Boffa Lean 4 • checkpoint 46
 
 The forward theorem `Boffa.BoffaTheory.conBoffa_of_conZF` proves `Boffa.BoffaTheory.ConZF → Boffa.BoffaTheory.ConBoffa`. The checked consequences include the countable-model automorphism, the syntactic converse, and the failure of Separation with the automorphism graph. On a particular internal set, the graph is undefinable by pure membership formulas with parameters and has no representation by a set in the model. The same automorphism advances a strictly increasing orbit of internal Scott cardinals indexed by all external integers. The proof report and semantic probes give the exact statements. [Proof status](PROOF_STATUS.md) · [Semantic audit](SEMANTIC_AUDIT.md)
-
+> **New to the proof?** Start with the [pedagogical walkthrough](paper/pedagogical.pdf), a step-by-step dialogue explaining the main ideas. It is an AI-assisted explanation, not part of the verified proof.
 ## [Explore the ZF proof graph](https://zaljohar.github.io/HANSON-PROOF/main/)
 
 **Con(ZF) → Con(Boffa)** starts with the consistency of ZF as the only explicit hypothesis. The proof derives Con(ZFC) along the way. [Follow the proof](https://zaljohar.github.io/HANSON-PROOF/main/#overview), [trace its foundations](https://zaljohar.github.io/HANSON-PROOF/main/#foundation) or [inspect the separate converse](https://zaljohar.github.io/HANSON-PROOF/main/#deps/Boffa.BoffaTheory.conZF_of_conBoffa). The [graph generator](tools/proofgraph/) checks the dependencies against a second Lean export on every build. The [Berkeley graph](https://zaljohar.github.io/HANSON-PROOF/) remains at the original address.
