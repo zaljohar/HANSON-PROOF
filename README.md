@@ -4,7 +4,7 @@ The forward theorem `Boffa.BoffaTheory.conBoffa_of_conZF` proves `Boffa.BoffaThe
 > **New to the proof?** Start with the [pedagogical walkthrough](paper/pedagogical.pdf), a step-by-step dialogue explaining the main ideas, up to the consistency of NF. It is an AI-assisted explanation, not part of the verified proof.
 ## NF consistency
 
-The NF extension proves $\operatorname{Con}(\mathrm{ZF}) \to \operatorname{Con}(\mathrm{NF})$ in `Boffa.NewFoundations.conNF_of_conZF`. `countable_model_of_conZF` constructs a countable model with full extensionality and every stratified comprehension instance. The proof transports an internal bijection along the Boffa automorphism and translates each stratified formula into a pure membership formula. Ordinary Separation in the ZF model supplies the comprehension witnesses. [Lean source](Boffa/NewFoundations.lean)
+The NF extension proves **Con(ZF) → Con(NF)** in `Boffa.NewFoundations.conNF_of_conZF`. `countable_model_of_conZF` constructs a countable model with full extensionality and every stratified comprehension instance. The proof transports an internal bijection along the Boffa automorphism and translates each stratified formula into a pure membership formula. Ordinary Separation in the ZF model supplies the comprehension witnesses. [Lean source](Boffa/NewFoundations.lean)
 
 ## Build and check
 
