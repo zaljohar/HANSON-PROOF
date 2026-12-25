@@ -447,10 +447,10 @@ All three versions establish the same relative consistency implication:
 
 \[
 \boxed{
-\operatorname{Con}(\mathrm{ZF}+
+\mathrm{Con}(\mathrm{ZF}+
 \text{two Berkeley cardinals})
 \Longrightarrow
-\operatorname{Con}(\mathrm{Boffa})
+\mathrm{Con}(\mathrm{Boffa})
 }
 \]
 
