@@ -1,0 +1,1798 @@
+% Standalone article. Compile twice with pdfLaTeX.
+% Sources: paper/boffaauto.tex and paper/FINAL-DRAFTS-AUDITED/boffa-zf-concise.tex
+% in zaljohar/HANSON-PROOF at 66574413304b72020787e3d181f0e94730d3b143.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A Power-Set Shift on Scott Cardinals},pdfauthor={Zuhair Al-Johar},pdfsubject={Boffa's question and a Lean 4 relative-consistency proof}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\BZ}{\mathsf{Boffa\text{-}ZF}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\tp}{\operatorname{tp}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\Eval}{\operatorname{Eval}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\concat}{\mathbin{{}^{\smallfrown}}}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\xa}{\bar a}
+\newcommand{\xb}{\bar b}
+\newcommand{\xc}{\bar c}
+\newcommand{\ha}{\widehat{\bar a}}
+\newcommand{\hb}{\widehat{\bar b}}
+\newcommand{\om}{\omega}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\squig}{\simeq}
+\newcommand{\repo}{https://github.com/zaljohar/HANSON-PROOF}
+\newcommand{\mainsha}{66574413304b72020787e3d181f0e94730d3b143}
+\newcommand{\fullsha}{28f32b23c8e019c58b208d554185cccde26781b9}
+\newcommand{\newsha}{91d95cda31b20aa1745a2baf9c4f30b2162fd4b6}
+
+\newcommand{\decl}[3]{\href{\repo/blob/\mainsha/Boffa/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\remarkbox}[2]{\par\smallskip\noindent\emph{#1.} #2\par}
+\newtheorem{corollary}{Corollary}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{lemma}{Lemma}
+\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Sc}{\operatorname{Sc}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Fn}{\operatorname{Fn}}
+\newcommand{\code}[1]{\texttt{#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\title{A Power-Set Shift on Scott Cardinals\\[.35em]
+  \large Boffa's Question and a Lean 4 Relative-Consistency Proof}
+\author{Zuhair Al-Johar\thanks{University of Baghdad.}}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the consistency of $\ZF$, there is a countable model of $\ZF$ with an
+external membership automorphism sending one of its Scott cardinals to the
+Scott cardinal of the internal power set of a representative. The first-order
+theory expressing this condition is therefore equiconsistent with $\ZF$.
+The construction uses a sequence with the same
+parameter-free type as its tail, a uniformly defined colored graph, and a
+finite-support argument in the constructible hierarchy over a generic copy
+of that graph. We give a model-theoretic proof, including the internal
+recursions needed when the starting model is ill founded. We also obtain
+a strictly increasing orbit indexed by the external integers and a
+restriction of the automorphism graph undefinable in the pure membership
+language even with parameters. A separate section documents the Lean
+formalization.
+\end{abstract}
+
+\section{The consistency statement}
+
+For a set $x$ in a model $M$ of $\ZF$, write $\Sc^M(x)$ for the set of all
+sets of least internal rank that $M$ regards as equipotent to $x$. It is
+uniquely specified by a formula of pure set theory. The use of least-rank
+representatives is Scott's method \cite{scott}. Internal equinumerosity
+preserves the Scott cardinal, so $2^{\Sc^M(x)}$ denotes
+$\Sc^M(\Pow^M(x))$.
+
+\begin{theorem}\label{thm:main}
+If $\Con(\ZF)$, there are a countable $M\models\ZF$, an external
+membership automorphism $j\colon M\to M$, and an $x\in M$ such that
+\[
+j\bigl(\Sc^M(x)\bigr)=\Sc^M\bigl(\Pow^M(x)\bigr).
+\]
+The theory $T_{\mathrm B}$ consisting of the pure membership axioms of $\ZF$
+and a sentence asserting the existence of this shift in the expanded
+structure is equiconsistent with $\ZF$.
+\end{theorem}
+
+Al-Johar posed the Scott-cardinal question on MathOverflow
+\cite{mo}, where Holmes attributed it to Maurice Boffa
+\cite{holmescomment}. Tupailo records the existence of a
+cardinal-shifting automorphism as Boffa's conjecture and discusses
+external forcing as an approach \cite[p.~3119]{tupailo}.
+Boffa's earlier work on the consistency problem
+and external automorphisms provides historical context
+\cite{boffa1977,boffa1988}. The colored-graph argument follows the
+four-page manuscript \cite{original} discussed by Hanson
+\cite{hansoncomment}.
+
+We also write $\BZ$ for $T_{\mathrm B}$. The expansion has a binary predicate for the graph of $j$. Its additional
+sentence says that the predicate is a total bijection, that it preserves and
+reflects membership, and that it witnesses the displayed shift. Separation
+and Replacement range over formulas in the pure membership language. The
+predicate for $j$ occurs only in the expansion. The model may be ill-founded
+and may have nonstandard natural numbers. The finite sequences used to
+code graph data, the ranks, and the set recursions are internal to the
+relevant model.
+
+
+We use $x\squig y$ for equipotence in the model under discussion.
+Minimizing rank among the candidates in $V_{\operatorname{rank}(x)+1}$
+suffices because $x$ itself is a candidate. Hence $\Sc(x)=\Sc(y)$ if
+and only if $x\squig y$. A bijection induces a bijection on power sets,
+so the operation on Scott cardinals is well defined.
+
+\topic{Why the language matters}
+By definability, $j(\Sc^M(x))=\Sc^M(j(x))$. The shift therefore says
+$\Sc^M(j(x))=\Sc^M(\Pow^M(x))$, so there is a bijection
+$b:j(x)\to\Pow^M(x)$ coded in $M$. Externally $a\mapsto b(j(a))$ maps
+the elements of $x$ onto the elements of $\Pow^M(x)$. Separation with $j$
+would form $\{a\in x:a\notin b(j(a))\}$, contradicting surjectivity.
+There is no such instance in the theory.
+
+
+\section{Outline of the construction}
+As in the original four-page manuscript communicated by \mbox{James E.~Hanson}~\cite{original},
+for strictly increasing $u:\om\to\om$ put $u^-(n)=u(n+1)$.
+First find $s$ with the same parameter-free type as $s^-$. We then construct,
+over one graph $A$, sets $X_u$ definable uniformly from $(u,A)$ such that
+\[
+                 \Pow(X_{u^-})\squig\Pow\bigl(\Pow(X_u)\bigr).
+\]
+In the inner model we will have $\tp(s,A)=\tp(s^-,A)$. An automorphism of an elementary
+extension then takes $s$ to $s^-$ and fixes $A$. We take $x$ to be the image
+of $\Pow(X_s)$. The extra power set allows us to use inverse images under a surjection
+without choosing any preimages.
+
+
+There are two uses of forcing. The first produces finite agreement between
+a branch and its tail. The second replaces a graph by a copy whose vertices
+are pure sets. The key to the second construction is Lemma~\ref{support}.
+It reduces an arbitrary subset in the inner model to ground data invariant
+under all graph automorphisms fixing a finite tuple. This is what allows
+a single vertex, together with finitely many parameters, to code that subset.
+
+\section{Constructible Choice and the starting model}
+We work in $\ZFC$ externally. For a first-order theory $T$,
+$\Con(T)$ means that there is no finite formal derivation of falsity
+from $T$ in classical first-order logic. If $\Con(\ZF)$, the countable
+completeness theorem~\cite{henkin} gives a countable model of $\ZF$.
+By G\"odel's constructibility theorem~\cite{godel,jech} its constructible
+universe, with the inherited membership relation, is a countable model
+of $\ZFC$. Indeed, each standard axiom of $\ZFC$ relativized to the
+constructible class is a theorem of $\ZF$. Satisfaction of that
+relativization in the given structure is equivalent to satisfaction of
+the axiom in the induced substructure, by induction on the standard
+formula. This argument requires no transitive model.
+
+For completeness, Sections~7 and~8 give the corresponding argument with
+a specific system of formula codes. Section~7 proves the inner-model
+axioms in any ambient model of $\ZF$. Section~8 applies the program
+construction with empty seed and proves absoluteness and Choice.
+Those parts of the proof use neither of the generic constructions,
+so they can also be used to obtain the starting model directly.
+
+\topic{Internal and external quantification}
+In a model $W$ we write $a\in b$ for its membership relation.
+An internally finite tuple is a function in $W$ with domain
+$n\in\om^W$. Its length need not be standard. Induction on such lengths
+will always be induction in the model on a definable assertion.
+By contrast, a type lists the \emph{standard} formulas satisfied by
+a tuple. No predicate for the truth of arbitrary formulas in the
+ambient universe is assumed. In particular the type of an element
+over the empty set tests only parameter-free formulas with one free
+variable.
+
+\section{Forcing over countable models}
+\subsection{Names and generic filters}
+Throughout this section all sets, ranks, families of names and recursions
+described as ground objects are interpreted in the ground model. A generic
+filter and the resulting quotient are constructed externally.
+For both forcings let $W_0\models\ZFC$ be countable, possibly ill founded,
+and $\PP\in W_0$ a poset with top $\one$, with $q\le p$ meaning stronger.
+Descending through an external enumeration of the ground dense sets
+and closing upwards gives a generic filter $K$ through any prescribed
+condition. It meets every ground set dense below a member $p$ of $K$,
+by adjoining the conditions incompatible with $p$.
+
+In $W_0$ a name is an element of a closed family $D$, meaning
+$\tau\subseteq D\times\PP$ for each $\tau\in D$. Any ground set of names
+has a common such family. For each name intersect all closed families
+containing it by Separation inside one of them, then unite these least
+families by Replacement and Union. Any subset of $D\times\PP$ can itself
+be adjoined to $D$ as a name. Recursion on children is internal since
+$(\rho,t)\in\tau$ implies $\operatorname{rank}(\rho)<\operatorname{rank}(\tau)$.
+
+\remarkbox{Model convention}{The ground model need not be externally well founded.
+The quotient uses ground sets, and the truth lemma uses external induction
+on standard formulas \cite{jech,cohen,hs}.}
+
+\subsection{The generic quotient and truth}
+Work inside $W_0$ with a closed family $D$. For $E\subseteq\PP\times D^2$ let $M_E(p,\sigma,\tau)$ mean
+\[
+ \forall q\le p\ \exists r\le q\ \exists(\eta,t)\in\tau\
+              \bigl(r\le t\ \land\ E(r,\sigma,\eta)\bigr).
+\]
+Let $\Phi(E)(p,\sigma,\tau)$ require $M_E(q,\rho,\tau)$ for every
+$(\rho,t)\in\sigma$ and $q\le p,t$, and conversely with $\sigma,\tau$ exchanged.
+The union $E_*=\bigcup\{E:E\subseteq\Phi(E)\}$ satisfies
+$E_*\subseteq\Phi(E_*)$ by monotonicity, so $\Phi(E_*)$ itself qualifies
+and equality holds. Enlarging $D$ preserves this answer. Each witness
+relation still qualifies and a larger witness restricts to one on $D$,
+since children stay in $D$. Use $E_*$ for forced equality and $M_{E_*}$
+for forced membership.
+
+\topic{The quotient}
+Call $\rho$ active in $\tau$ at $q$ when $(\rho,t)\in\tau$ for some $t\ge q$.
+The definition of $M_E$ persists under strengthening for any $E$,
+and so does $\Phi(E)$. Thus $E_*=\Phi(E_*)$ persists and is symmetric.
+The diagonal qualifies by matching each active child to itself.
+For transitivity put
+\[
+ F(p,\sigma,\tau)\iff
+ \exists\nu\in D\ (E_*(p,\sigma,\nu)\land E_*(p,\nu,\tau)).
+\]
+Take a child $\rho$ of $\sigma$ active at $q\le p$. Below any $v\le q$
+the first equality gives a refinement $r$ activating a child $\eta$
+of $\nu$ with $E_*(r,\rho,\eta)$. The second gives $s\le r$
+activating a child $\xi$ of $\tau$ with $E_*(s,\eta,\xi)$.
+Persistence gives $F(s,\rho,\xi)$. This proves one inclusion test,
+and symmetry gives the other. Hence $F\subseteq\Phi(F)$ and
+$F\subseteq E_*$.
+Transitivity permits substitution on the left of membership, and a further
+child match permits it on the right. Form $W_0[K]$ by identifying names
+when some $p\in K$ forces their equality. Put $\sigma_K\in\tau_K$ if a
+member of $K$ forces $\sigma\in\tau$. Directedness and the two substitutions
+make this independent of representatives. The \emph{occurrence rule} is
+\[
+ z\in\tau_K\quad\Longleftrightarrow\quad
+ \exists(\rho,t)\in\tau\ (t\in K\ \land\ z=\rho_K).
+\]
+Indeed the witnessing refinements in the membership test are dense below
+a forcing condition. Conversely refine the occurrence and equality conditions
+together. For $\check x=\{(\check y,\one):y\in x\}$, forced equality of checks
+implies equality by ground induction on $x$, uniformly in $y$.
+If $p\Vdash\check x=\check y$, each $c\in x$ matches a $d\in y$
+with $\check c,\check d$ forced equal at a refinement. Induction gives
+$c=d$. Match each $d\in y$ back into $x$, using symmetry to place
+$\check c$ first in the same induction hypothesis. Thus checked sets have exactly their checked members. Identify them
+with the originals. In particular bounded formulas are absolute for
+checked parameters, by induction on the formula, since every element tested
+by a bounded quantifier is again checked. This observation does not
+extend to arbitrary unbounded quantifiers.
+
+\topic{Truth}
+We use falsity, implication and universal quantification as primitives.
+Nothing forces falsity. An implication tests its consequent at every refinement
+forcing its antecedent. A universal tests all names. In the universal clause the quantifier ranges over all
+ground names, with no restriction to one closed family. For each
+standard formula this gives a ground formula. In particular the atomic
+test can quantify over a closed family containing the two names and
+a postfixed relation on it. Independence of the family makes the
+choice immaterial.
+
+For each formula, if the conditions forcing it are dense below $p$,
+then $p$ forces it. For membership, first refine into that dense
+set and then take a witnessing occurrence. For equality, fix an active
+child at $q\le p$. Below every $v\le q$ choose a refinement forcing
+equality. The child remains active there, so that refinement forces
+membership in the other name. The membership case now gives this
+at $q$ itself. Exchange the names for the reverse inclusion.
+The assertion for falsity is vacuous.
+For implication apply this property to the consequent below any refinement forcing
+the antecedent, and for a universal apply it separately to each instance.
+Thus failure to force gives a refinement forcing the negation. A failed universal
+even gives a refuted name instance after strengthening. Meeting these dense
+decisions proves by induction
+\[
+ W_0[K]\models\varphi(\bar\tau_K)\quad\Longleftrightarrow\quad
+ (\exists p\in K)\ p\Vdash\varphi(\bar\tau).
+\]
+The atomic cases are the quotient definitions. Suppose an implication holds
+in the quotient. If the antecedent holds there, apply induction to the consequent.
+Otherwise meet the dense set deciding the antecedent. Induction rules out a
+positive decision, so a member of $K$ forces its negation and hence the
+implication. Conversely, take a common refinement in $K$ of conditions
+forcing the implication and its antecedent. This forces the consequent.
+For $\forall v\,\psi$, meet the dense set forcing the universal or the
+negation of some $\psi(\rho)$. If the universal holds, a negative decision in $K$
+would conflict with a condition in $K$ forcing its instance, obtained
+by induction. Directedness rules this out. The converse follows since each class has a name.
+
+\remarkbox{Why the dense sets exist}{All tests for a fixed standard formula
+are ground formulas, so Separation on $\PP$ suffices. Moreover a statement
+true in every generic through $p$ is forced by $p$. Otherwise some refinement
+forces its negation and has a generic through it.}
+
+\subsection{The axioms in the quotient}
+Fix a name $a$ and a ground closed family $D$ containing it. The quotient is
+countable externally, since its names are elements of $W_0$. All references to
+children and to conditions below an occurrence use the rule in the preceding subsection.
+
+\topic{Basic axioms}
+If two classes have the same members, take $p\in K$ forcing this. At any
+refinement activating a child on one side, the child is forced into that side
+by reflexivity, hence into the other. These are the two tests for equality.
+Use the empty name for $\varnothing$ and $\{b,c\}\times\PP$ for the pair
+of values of $b,c$. For Union attach each grandchild to all common
+refinements of the two successive occurrence conditions. Directedness gives
+the required union. The checked $\om$ is inductive, since the empty set and successor
+operation on checked inputs agree by the occurrence rule. For Separation replace each
+$(c,t)\in a$ by all $(c,q)$ with $q\le t$ forcing the required formula of $c$.
+The truth lemma and directedness give the desired subset, with any fixed
+tuple of name parameters.
+
+\topic{Power Set}
+If $\sigma_K\subseteq a_K$, then
+\[
+ b=\{(c,p)\in D\times\PP:p\Vdash c\in\sigma\}
+ \qquad\text{satisfies}\qquad b_K=\sigma_K .
+\]
+Indeed each member of $\sigma_K$ has a child representative from $a$, hence
+from $D$, and truth supplies the tag. The reverse inclusion is immediate.
+Thus in the ground we can range over the single set $\Pow(D\times\PP)$,
+attaching each candidate $b$ at exactly the conditions forcing $b\subseteq a$.
+Truth in both directions gives the full internal power set.
+
+\topic{Collection and Replacement}
+For $(c,p)\in D\times\PP$ call $d$ a possible witness if some $q\le p$
+forces $\varphi(c,d)$. Ground Collection gives a set $B$ of names containing
+a witness for every pair admitting one. For each $c$ it is dense either to
+force $\varphi(c,d)$ for some $d\in B$ or to have no possible witness.
+Indeed the bound applies again at \emph{each} refinement. If a witness for
+$c_K$ exists, truth and directedness exclude the latter alternative in $K$.
+Since members of $a_K$ have representatives in $D$, the name $B\times\PP$
+collects witnesses. For functional formulas, Separation gives the exact image.
+
+\topic{Foundation}
+For a condition $p$ form the ground set
+\[
+ S_p=\{c\in D:\exists q\le p\ (q\Vdash c\in a)\}.
+\]
+If $S_p$ is empty, retain $p$. Otherwise choose $c\in S_p$ of
+least ground rank and take $q\le p$ forcing $c\in a$. The set of
+all conditions so obtained is ground-definable and dense. Meet it
+with $K$. If $a_K$ is nonempty, the occurrence rule and directedness
+exclude the empty case. In the second case $q\in K$ gives $c_K\in a_K$.
+A member of $c_K\cap a_K$ would have a child representative of $c$
+in $D$ of lower rank. Truth and directedness with $q$ would put
+that representative in $S_p$, contrary to minimality.
+
+\topic{Choice and ordinals}
+Enumerate $D$ in the ground by an ordinal. Using Kuratowski pair names
+with all tags, form the graph taking each checked index to the corresponding
+name's value. Explicitly, for $P(b,c)=\{b,c\}\times\PP$ set
+$\langle b,c\rangle^\bullet=P(P(b,b),P(b,c))$. If the enumeration
+is $(c_i)_{i<\delta}$, the graph name is
+\[
+   \{\langle\check i,c_i\rangle^\bullet:i<\delta\}\times\PP .
+\]
+The occurrence rule gives exactly one value per checked index,
+and these are all the indices of the checked ordinal. The latter
+is an ordinal by bounded absoluteness and Foundation, since it and
+all its elements are transitive. This graph covers all members of
+$a_K$ even if different names have the same value.
+Assigning each member its least index well-orders $a_K$. Apply this to the
+union of a family of nonempty sets and choose the least element of each.
+Thus $W_0[K]\models\ZFC$.
+
+The same graph construction gives $(\check c)_K\mapsto c_K$ on the checked
+$D$. Together with the checked rank function, this lets the \emph{quotient}
+choose a least checked rank at which an ordinal value exceeds its name's
+rank, if any. Every member of that ordinal has a child representative of
+smaller rank, so by minimality lies below the chosen rank, a contradiction.
+Thus an ordinal value is at most its checked rank bound. It either
+equals that bound or is one of its members, hence is checked.
+In particular $\om$ is unchanged, since every ordinal below the inductive
+checked $\om$ is zero or a successor.
+
+\subsection{Moving names and comparing quotients}
+We collect the forcing facts and prove the transport property needed
+for the two constructions. In Lemma~\ref{tail} the order isomorphism
+is defined only below a condition, so a name may have tags outside its
+domain. In Lemma~\ref{support} a permutation acts on the entire poset.
+
+\begin{lemma}[Forcing and transport]\label{forcing}
+For each standard formula $\varphi$, forcing in the countable ground
+model is ground-definable from the ordered poset and the names.
+It persists under strengthening, respects forced equality, and
+decisions are dense. For a generic $K$ and condition $p$ we have
+\begin{align*}
+ W_0[K]\models\varphi(\bar\tau_K)
+ &\iff \exists q\in K\ (q\Vdash\varphi(\bar\tau)),\\
+ p\Vdash\varphi(\bar\tau)
+ &\iff \text{every generic $K$ through $p$ satisfies }
+             W_0[K]\models\varphi(\bar\tau_K).
+\end{align*}
+A ground order isomorphism between two cones transports forcing of
+every such formula in both directions, fixing checked parameters up to
+forced equality. A ground automorphism of the poset induces an
+isomorphism between the corresponding generic quotients.
+\end{lemma}
+\begin{proof}
+Section~4.2 establishes the atomic tests, density and both displayed
+equivalences. To spell out the uniformity, form the forcing formula
+by external recursion on the given standard syntax. At an atomic
+step the family, relation and refinements are set variables. At an
+implication quantify over stronger conditions, and at a universal
+quantify over sets satisfying the closed-family test for names.
+Thus only the poset data and the displayed arguments remain free.
+Persistence follows at implication by restriction to a smaller cone
+and at a universal by persistence for every instance. If $p$ forces
+the corresponding entries of two tuples equal, their interpretations
+coincide in every generic through $p$ by the quotient definition.
+The second equivalence now gives substitution in either direction
+for every standard formula.
+
+\topic{Between cones}
+In $W_0$ let $h$ be an order isomorphism from the cone $C$ below $p$
+onto the cone $C'$ below $p'$. By ground recursion on children define
+\[
+ h_*\tau=\{(h_*\rho,h(v)):(\rho,t)\in\tau,\ v\in C,\ v\le t\}.
+\]
+The extra refinements account for tags outside $C$. For $q\in C$, the
+children active in $h_*\tau$ at $h(q)$ are exactly the images of children
+active in $\tau$ at $q$.
+Indeed, given $q\le t$, use $v=q$. Conversely $h(q)\le h(v)$ implies
+$q\le v\le t$. All refinements of $q$ remain in $C$, and all refinements
+of $h(q)$ arise in this way.
+
+We first claim that for $q\in C$
+\[
+ q\Vdash\sigma=\tau\quad\Longleftrightarrow\quad
+ h(q)\Vdash h_*\sigma=h_*\tau .
+\]
+Induct internally on $\sigma$, uniformly in $\tau$ and $q$. Expand the
+first inclusion test of \S4.2. At every refinement activating a child $\rho$
+of $\sigma$, the test asks, below each further refinement, for a condition
+activating a child $\eta$ of $\tau$ and forcing $\rho=\eta$.
+The isomorphism matches all these refinements and the preceding observation
+matches the active children. The induction hypothesis compares the two
+equalities at the last condition. In the other inclusion test, use symmetry
+to place $\rho$ first, apply the same hypothesis and reverse equality again.
+The membership clause now gives transport of forced membership.
+
+\topic{Inverting the map}
+Applying the description of active children twice shows that each original
+child corresponds to its own round trip. Inducting internally on $\tau$
+gives $q\Vdash(h^{-1})_*(h_*\tau)=\tau$. Indeed, in each inclusion test the
+corresponding child is already active at the same refinement and is forced
+equal there by induction. The same proof works on the target side. A similar
+induction on $x$ gives $h(q)\Vdash h_*\check x=\check x$.
+
+Hence for every standard formula
+\begin{equation}\label{eq:cone}
+ q\Vdash\varphi(\bar\tau)\quad\Longleftrightarrow\quad
+ h(q)\Vdash\varphi(h_*\bar\tau).
+\end{equation}
+Induct externally on the formula. The atomic cases were proved above,
+and falsity is forced nowhere. In the implication clause the refinements
+correspond bijectively, and the induction hypotheses identify the
+antecedent and consequent tests at each pair of refinements.
+
+Suppose $q\Vdash\forall v\,\psi(v,\bar\tau)$ and take any target name
+$\sigma$, whose tags may lie outside $C'$. Put $\rho=(h^{-1})_*\sigma$.
+The source condition forces $\psi(\rho,\bar\tau)$. The induction
+hypothesis and the target round trip give
+\[
+ h(q)\Vdash\psi(h_*\rho,h_*\bar\tau),\qquad
+ h(q)\Vdash h_*\rho=\sigma .
+\]
+Substitution gives the required instance with $\sigma$. Since $\sigma$
+was arbitrary, $h(q)$ forces the universal. Conversely, if $h(q)$
+forces the universal, instantiate it with $h_*\rho$ for each source
+name $\rho$ and apply the reverse induction hypothesis. This proves
+\eqref{eq:cone} without requiring literal surjectivity on names.
+
+\topic{On the whole poset}
+For a ground order automorphism $\pi$ of $\PP$ use the exact action
+$\widetilde\pi\tau=\{(\widetilde\pi\rho,\pi t):(\rho,t)\in\tau\}$.
+Recursion gives inverse $\widetilde{\pi^{-1}}$ and fixes checks.
+The active-child proof applies verbatim since $\pi q\le\pi t$ iff $q\le t$.
+If $H_2=\pi[H_1]$, genericity passes both ways by taking inverse images
+of ground dense sets. The map
+\[
+ \pi_*:W_0[H_1]\longrightarrow W_0[H_2],\qquad
+              \tau_{H_1}\longmapsto(\widetilde\pi\tau)_{H_2}
+\]
+is well defined and preserves and reflects membership by the two atomic
+equivalences. The inverse action proves surjectivity and injectivity.
+This comparison is between two quotients, with their checked copies identified.
+\end{proof}
+
+
+\section{A sequence with the type of its tail}
+\begin{lemma}[Sequence and tail]\label{tail}
+Assuming $\Con(\ZFC)$, there is a countable $W\models\ZFC$ with a strictly
+increasing $s:\om^W\to\om^W$ in $W$ for which
+\[
+               \tp^W(s/\varnothing)=\tp^W(s^-/ \varnothing).
+\]
+\end{lemma}
+\begin{proof}
+First fix a standard finite list of unary membership formulas. In the
+starting model of $\ZFC$ take a free ultrafilter $\UU$ on $\om$. Force
+with trees of finite strictly increasing sequences. A tree has a stem
+comparable with every node. At each node extending the stem, including
+the stem, the successor set belongs to $\UU$. Subtrees are stronger.
+Their stems extend the old stem, since each proper prefix of it has only
+one successor and $\UU$ contains no singleton. By internal induction,
+stems longer than any given $n\in\om$ are dense. Here and in the pruning argument below, an induction or a set of
+nodes is internal to the starting model. By \S4.3 the quotient has
+the same $\om$. Thus the union of the generic stems is a strictly
+increasing function $r$ on the whole $\om$. Its name $\dot r$ consists of
+all $(\check b,p)$ for which the ordered pair $b$ belongs to the stem of $p$.
+Directedness makes these pairs consistent.
+
+\topic{Pure decision}
+Any sentence with name parameters can be decided without lengthening
+the stem \cite{blass,tree}. In a given tree mark a node $v$ at or above the stem
+if some subtree with stem $v$ decides the sentence. If a large set of its
+successors are marked, a large subset makes the same decision. Choose a
+witnessing tree for each of these successors. Their union makes that
+decision, since refinements entering one of the chosen trees are dense
+below the union. Thus an unmarked node has a large set of unmarked
+successors. From an unmarked stem, keeping just the paths unmarked from
+the stem onward would give a condition with no deciding subtree. This
+contradicts density. The marking test is ground definable by \S4.2, so the
+pruning really is a ground tree.
+
+\topic{Deleting one entry}
+Starting with the full tree, obtain an empty-stem tree $T$ deciding every
+listed $\psi(\dot r)$. Choose $\seq a\in T$ and put
+\[
+ T_a=\{v:\seq a\concat v\in T\},\qquad
+ R=T\cap T_a,\qquad R_a=\{\varnothing\}\cup\{\seq a\concat v:v\in R\}.
+\]
+Intersections of two large sets are large. Thus $R$ and $R_a$ are
+conditions below $T$, with stems $\varnothing$ and $\seq a$ respectively.
+For each subtree below $R$, prefix $a$ to the stem and every node and
+adjoin the empty node. Deletion on nonempty nodes reverses this operation,
+giving an order isomorphism $h$ onto the cone below $R_a$.
+
+Apply \eqref{eq:cone} to $h$. In a generic through $R_a$,
+conditions below $R_a$ suffice by directedness. Each such condition is
+$h(q)$ with stem $\seq a\concat v$ when $q$ has stem $v$. Consequently
+\[
+ (i,j)\in v\quad\Longleftrightarrow\quad(i+1,j)\in\seq a\concat v .
+\]
+An entry of $(h_*\dot r)_K$ comes from a source occurrence active at
+some $q$ with $h(q)\in K$, because checked entries are preserved. Its
+shifted entry therefore belongs to $\dot r_K$. Conversely, refine any
+condition witnessing a shifted entry together with $R_a$ in $K$, then
+delete the prefix. The resulting source stem witnesses the unshifted
+entry of $(h_*\dot r)_K$. This uses all internal indices. Hence
+$(h_*\dot r)_K=(\dot r_K)^-$.
+
+Every decision at $T$ holds at $R_a$ for $\dot r$ by strengthening.
+It holds there also for $h_*\dot r$ by transfer from $R$. The truth
+lemma gives agreement on the entire list in one countable $\ZFC$ model.
+
+\topic{Compactness}
+Enumerate the standard tests. Take the ultraproduct of the resulting
+models for the first $n$ tests by a free ultrafilter $\DD$ on the
+\emph{external} $\NN$. Each agreement holds cofinitely, hence in the
+product by the theorem of \L o\'s \cite{los}. The class of the tails
+is the tail of the class of the branches, since that relation is first-order.
+Close a countable set containing both under existential witnesses. Its
+induced structure is elementary by Tarski--Vaught \cite{ck}. This is $W$.\end{proof}
+
+\remarkbox{Change of presentation}{The original four-page manuscript communicated by \mbox{James E.~Hanson}~\cite[p.~1]{original} uses countable compactness directly.
+Our ultraproduct construction realizes the same finite requirements. The map $h$ above, which prefixes $a$,
+is the inverse of the deletion map in that manuscript.}
+
+
+\section{A uniformly definable colored graph}
+Work in $W$. All finite patterns, tuples, partial isomorphisms and
+automorphisms in this section are coded in $W$. We seek a cardinal assignment along $u\mapsto u^-$
+in the sense of Holmes \cite[\S5]{holmes}. Build one graph for the set $S$
+of all strictly increasing $u:\om\to\om$, ordered pointwise. Set
+\[
+ \gamma_n=\om\cdot(n+2),\qquad
+ C=\{(v,d):v\in S,\ d\in V_{\gamma_{v(0)}}\}.
+\]
+Colors with indices $v,w$ are compatible when $v\le w^-$ and $w\le v^-$.
+At stage $n<\om$ add every vertex $(n,b,F,k)$ with $b\in C$, $k<\om$,
+and $F$ a finite set of earlier vertices whose colors are compatible
+with $b$. Give it color $b$ and earlier neighbors exactly $F$. Put no
+edges within a stage. Write $I$ for the vertices, $\sim$ for adjacency,
+$B$ for the coloring and $G$ for the color-preserving automorphism group.
+Every allowed finite pattern occurs at a later stage. The recursion takes
+\emph{all} allowed vertices, so $I,\sim,B,C$ are uniquely definable
+without parameters.
+
+\topic{Homogeneity}
+Every finite color-preserving partial isomorphism extends to a member of
+$G$. Alternate covering whole stages in order on the domain and range sides.
+Keep the stages used bounded and, on each side, require each matched vertex
+outside the original finite list to have all its earlier neighbors matched.
+
+Suppose stage $n$ is next on the domain side and the current map is $f$.
+An unmatched $x=(n,b,F,k)$ has only finitely many matched neighbors $L_x$.
+All stages below $n$ have already been covered on this side.
+The earlier ones are therefore exactly $F$, and a later one outside the original list
+would already require $x$ to be matched. At a single fresh stage $m$ above
+both bounds send every such $x$ to
+\[
+                         (m,b,f[L_x],k).
+\]
+The proposed earlier neighbors have compatible colors because $f$
+preserves colors. These targets are distinct since $F$ is recovered from $L_x$ by restriction
+to stages below $n$. There are no new edges within either stage. The old
+matches have precisely the prescribed adjacencies to the new ones, and the
+invariant persists. Repeat with the inverse. This recursion and its union
+are internal to $W$ and give the required automorphism.
+
+\topic{Visible vertices}
+Let $U_u$ consist of the vertices with index $v\le u$, put $X_u^0=U_u^{<\om}$
+and fix $t=u^-$. We have $U_u\subseteq U_t$. A vertex can have a neighbor
+in $U_u$ exactly when it belongs to $U_t$. Necessity follows from
+compatibility. For $v\le t$ take $w=\min(u,v)$ pointwise. It is strictly
+increasing, $w\le u$, $w\le v^-$ and
+$v\le\min(t,v^-)=w^-$. A later vertex of color $(w,\varnothing)$ can be
+joined to the given vertex while avoiding any other specified vertex.
+
+\topic{Records}
+For $\xa\in X_u^0$ and $\xb\in X_t^0$ of lengths $n,m$,
+the five relations in the record, using indices in the respective domains, are
+\[
+\begin{aligned}
+ D_a&=\{(i,B(a_i)):i<n\},\\
+ J&=\{(i,j):a_i=a_j\},  &K&=\{(i,j):a_i\sim a_j\},\\
+ L&=\{(i,j):a_i=b_j\},  &P&=\{(i,j):a_i\sim b_j\}.
+\end{aligned}
+\]
+Combine these data into the single ordered-pair code
+\[
+ R(\xa,\xb)=\bigl((n,m),\bigl(D_a,((J,K),(L,P))\bigr)\bigr).
+\]
+This record belongs to $V_{\gamma_{u(0)}}$. Indeed every input color has rank below that limit,
+and finitely many ranks there stay below it after finite coding. The
+colors of $\xb$ are deliberately omitted. They need not satisfy this bound.
+
+\topic{A common rank bound}
+Put $D=V_{\om^2}$. All colors belong to $D$. By induction on the stages
+so does every vertex, since each step uses only finite sets of earlier
+vertices and finite coding. For the same reason $I^{<\om}\subseteq D$.
+
+\section{The generic copy and the inner hierarchy}
+In $W$ let $\kappa=|D|^+$ and force with partial functions of domain
+size $<\kappa$, ordered by extension,
+\[
+       \PP=\Fn_{<\kappa}(I\times\kappa\times\kappa,2),
+       \qquad q\le p\ \Longleftrightarrow\ q\supseteq p .
+\]
+Let $Q=W[K]$ with $K$ generic. No subset of $D$ is new, nor is any function
+from a ground set of size $<\kappa$ to a ground set. Below a condition
+forcing either type, decisions at each input are dense. For a function,
+take a generic through any refinement. The value at that input lies in
+the checked codomain, hence is checked. Truth and directedness give a
+further refinement forcing that value.
+
+These tests are ground-definable. For a short ground domain choose in $W$ a bijection
+from an ordinal $\alpha<\kappa$ onto it. Its check is still a bijection
+by the occurrence rule. This reduces the function claim to the ordinal
+domains $\alpha<\kappa$, by composing with the bijection and its inverse.
+Recurse \emph{inside $W$} along an
+enumeration of the inputs of length $<\kappa$. Decide each in turn,
+using a ground well-order of the poset to select a refinement.
+At a limit and at the end take the union. Its domain still has size
+$<\kappa$ by regularity in $W$, and the bits agree by extension.
+The initial condition can be replaced by any refinement, so the set
+of complete decisions is dense below it and is ground-definable.
+Take such a decision $q$ in $K$. In the subset case use Separation
+in $W$ to form the set of $x\in D$ for which $q$ forces membership
+of $\check x$ in the given name. In the function case separate the
+pairs $(i,y)$ for which $q$ forces value $\check y$ at $\check i$.
+Truth and the occurrence rule identify the check of the resulting
+ground object with the given object in $Q$. This works even for
+tuples of nonstandard finite length. The recursion producing $q$
+took place in $W$, so it required no closure of the poset under
+external sequences.
+
+\topic{Rows and vertices}
+For $(x,i)\in I\times\kappa$ define in $Q$
+\[
+ r_{x,i}=\{\xi<\kappa:(\bigcup K)(x,i,\xi)=1\},\qquad
+ A_x=\{r_{x,i}:i<\kappa\},\qquad \iota(x)=A_x .
+\]
+The row name is $\{(\check\xi,p):p(x,i,\xi)=1\}$. Density decides every bit.
+Any two distinct keys can be given opposite bits at a common fresh position.
+Thus rows are distinct and the $A_x$ are nonempty and pairwise disjoint.
+Transport the graph by $\iota$, retaining the actual colors. Put
+\[
+       A=\seq{V,\seq{E_A,B_A}},\qquad V=\{A_x:x\in I\},
+       \qquad N=L^Q(A),
+\]
+where $E_A,B_A$ are the copied edge and color relations. The names for $\iota$ and the row enumeration pair checked
+keys with value names as in \S4.3. Neither map is a component of $A$.
+
+\subsection{The inner hierarchy and reflection}
+For this subsection $Q$ may be \emph{any} model of $\ZF$ and $A$ any
+of its sets. In $Q$ start with $L_0(A)=\TC(\{A\})$, where the closure
+is the least transitive set containing $A$ as an element. Put
+$L_{\alpha+1}(A)=\Def(L_\alpha(A))$ and take unions at nonzero limits.
+Write $N=L^Q(A)$ for the class of elements of these levels, with
+membership inherited from $Q$.
+
+\topic{Satisfaction on sets}
+Here is a fixed coding of $\Def$ inside $Q$. A formula program is a
+nonempty finite list of triples $(t,i,j)$ of naturals. The tags
+$0,1,2,3,4$ denote falsity, equality, membership, implication and
+universal quantification respectively. At a line numbered $k$ from zero,
+tag 3 requires $i,j<k$ and tag 4 requires $i<k$. Ignore unused fields.
+Let $\mathcal F$ denote the set of valid programs. For a set $B$ put
+$S_B=B^{<\om}$. A table for a program $e$ of length $\ell$ is a
+function on $\ell$ whose value $T_k$ at each line is specified by
+\[
+\begin{array}{c|l}
+ t&T_k\\ \hline
+ 0&\varnothing\\
+ 1&\{s\in S_B:i,j\in\dom(s),\ s(i)=s(j)\}\\
+ 2&\{s\in S_B:i,j\in\dom(s),\ s(i)\in s(j)\}\\
+ 3&(S_B\setminus T_i)\cup T_j\\
+ 4&\{s\in S_B:\forall x\in B\ (\seq x\concat s\in T_i)\}.
+\end{array}
+\]
+Finite recursion gives such a table. Two tables cannot first differ
+at a line, since the clause there depends only on earlier entries.
+Write $\operatorname{Sat}(B,e,s)$ when the unique last entry contains
+$s$. A single first-order formula can quantify over a table and
+check its clauses at all indices. Put
+\[
+ \operatorname{Ext}(B,e,s)=\{z\in B:\operatorname{Sat}(B,e,\seq z\concat s)\},
+ \qquad
+ \Def(B)=\{\operatorname{Ext}(B,e,s):e\in\mathcal F,\ s\in S_B\}.
+\]
+
+For a standard formula, number the free slots in the order of its
+assignment. A quantifier gives its variable slot zero and shifts the
+old slots by one. Listing subformulas before their parent gives a
+valid code. Induction on the standard formula using the five clauses
+proves agreement with ordinary satisfaction on assignments of the
+required length. This suffices to put every standard definable subset
+with parameters into $\Def(B)$. We need no converse claim about the
+external meaning of nonstandard codes.
+
+By Replacement the displayed operation produces a set and is uniformly
+definable. The assertion $B=L_\alpha(A)$ can be expressed by existence
+of a sequence through $\alpha$ satisfying the three hierarchy clauses.
+Transfinite recursion in $Q$ gives existence and uniqueness. Thus
+membership in $N$ has one definition with parameter $A$. Each transitive
+level is contained in its successor, since for $b$ in that level the
+formula $z\in b$ defines $b$ there. As every new element is a subset
+of the old level, transitivity persists. Unions preserve both properties.
+
+\begin{lemma}[Reflection for the internal hierarchy]\label{reflection}
+For each standard formula $\varphi$ and each ordinal $\eta$ of $Q$,
+there is an ordinal $\delta>\eta$ of $Q$ such that $L_\delta(A)$ and
+$N$ agree on $\varphi$ and all its subformulas for assignments from
+$L_\delta(A)$.
+\end{lemma}
+\begin{proof}
+Write $B_\alpha=L_\alpha(A)$. For any fixed standard $\psi$ let
+$\psi^N$ denote its syntactic relativization to the definition of $N$.
+Structural induction gives agreement with satisfaction in $N$ on
+assignments from $N$. This uses a separate formula for each $\psi$.
+
+In $Q$ let $R(\alpha,\beta)$ say $\alpha<\beta$ and, for each
+universal subformula $\forall v\,\psi(v,\bar w)$ of $\varphi$, impose
+the clause
+\[
+ \forall\bar a\in B_\alpha^{|\bar w|}
+ \left[
+  \exists x\,(x\in N\land\neg\psi^N(x,\bar a))
+  \ \longrightarrow\
+  \exists x\in B_\beta\,\neg\psi^N(x,\bar a)
+ \right].
+\]
+This is a standard finite conjunction. For each clause separate the
+tuples satisfying its antecedent. For each such tuple there is a least
+ordinal stage containing a counterexample. Indeed one witness gives
+a stage bound, below or at which Separation finds the least such stage.
+Replacement collects the least stages. Bound the union of these sets
+of ordinals and $\{\alpha\}$ strictly by taking the successor of its
+supremum. This proves existence of $\beta$ in $Q$ without choosing
+counterexamples simultaneously.
+
+The least such $\beta$ defines a class function $F$. In $Q$ recurse
+on its own $\om$ from $\alpha_0=\eta$, taking
+$\alpha_{n+1}=F(\alpha_n)$. Let $\delta=\sup_{n<\om}\alpha_n$.
+Strict increase makes $\delta$ a limit greater than $\eta$.
+Every assignment of the required finite arity in $B_\delta$ belongs
+coordinatewise to some $B_{\alpha_n}$, by taking a common bound on
+the finitely many indices. Consequently any failure in $N$ of a listed
+universal at that assignment has a counterexample in
+$B_{\alpha_{n+1}}\subseteq B_\delta$.
+
+Finally induct externally on the subformulas. Atomic truth is inherited,
+and falsity and implication are immediate. For a universal true in $N$,
+restrict its instances to $B_\delta$ and apply induction. For one false
+in $N$, the counterexample just found remains a counterexample by
+induction. This proves agreement. The sequence of stages is a set
+of $Q$ throughout, even when its index order is externally ill founded.
+\end{proof}
+
+\topic{The axioms of $\ZF$ in the hierarchy}
+Let $X\in Q$ have all its members in $N$, and suppose
+that for all $z\in N$ we have $z\in X$ iff $N\models\psi(z,\bar a)$,
+where $\bar a$ is in $N$. Collection in $Q$ bounds the stages for
+the elements of $X$. Reflect $\psi$ at a level above that bound containing
+$\bar a$ by Lemma~\ref{reflection}. The subset it defines there is exactly $X$, so $X$ belongs
+to the next level. This proves Separation by relativizing the defining
+formula to $N$ in $Q$. For Replacement, relativize the functional
+relation, form its image in $Q$ and apply the same argument to the
+image. For Power Set take $X=\Pow^Q(x)\cap N$, formed by Separation
+in $Q$. Transitivity makes the subset test absolute.
+
+Ambient pairs and unions give Pairing and Union in the same way. Transitivity
+gives Extensionality and Foundation and makes ordinalhood absolute.
+If any ordinal were missing, Separation on the successor of a given counterexample would give a least missing ordinal in $Q$.
+By transitivity it would bound the class of ordinals in $N$ and
+equal that class, hence belong to $N$. The empty set belongs to $N$ by the empty definable subset of the
+initial level. Also $\om^Q\in N$, giving Infinity. It is the least
+nonzero limit ordinal in both structures, so $\om^N=\om^Q$.
+We have proved $N\models\ZF$.
+
+\subsection{Tuple domains}
+Return to the generic quotient $Q$ and its copied graph $A$.
+For later use, if $B\in N$ then
+\[
+             (B^{<\om})^N=(B^{<\om})^Q.
+\]
+Indeed the tuple test is absolute for a given tuple by transitivity
+and agreement on $\om$. In $Q$, induct on $n$ on the assertion that
+every tuple of length $n$ from $B$ belongs to $N$. This assertion
+is first-order since $N$ is definable. The empty tuple belongs to $N$.
+Restrict a tuple of length $n+1$ to $n$ and append its last entry
+using Pairing and Union in $N$. These operations on the given inputs
+agree by transitivity. This proves the equality, including at
+nonstandard lengths.
+
+Every $u\in S$ occurs in a color, hence belongs to $N$. Define
+$\widehat U_u$ there by the color-index test $v\le u$ on $V$, and put
+$X_u=(\widehat U_u)^{<\om}$. The preceding equality applies to $\widehat U_u$.
+The test on the indices is absolute because it quantifies over
+the same $\om$ and the same functions. Applying $\iota^{-1}$ coordinatewise gives a short function
+into a ground set, hence an old tuple. Thus $\xa\mapsto\ha$ identifies
+$X_u^0$ with $X_u$ in $Q$.
+
+
+\section{Finite support}\label{supportsec}
+\subsection{Programs over a seed}
+There are two kinds of finite list in the proof. A formula program
+from Section~7 defines a subset of one given level. A construction
+program uses such definitions at possibly different levels, passing
+values from one line to another. The second kind gives us a way to
+isolate the parameters needed for an element of the hierarchy.
+
+Work first in an arbitrary ambient model of $\ZF$ with seed $A$ and
+a set $B$ of permitted leaf values. A construction program $p$ is a
+function on some $m\in\om$. Its line at $i<m$ is either a tagged leaf
+with value $y\in B$, or a tagged application $(\alpha,e,r)$, where
+$\alpha$ is an ordinal, $e\in\mathcal F$ and $r$ is a finite list of
+indices less than $i$. Use distinct tags and fixed ordered-pair coding.
+A value table $v$ has domain $m$. At a leaf put $v(i)=y$. At an
+application put $U=L_\alpha(A)$ and $s=v\circ r$, and require
+\[
+ v(i)=
+ \begin{cases}
+ \operatorname{Ext}(U,e,s)&\text{if }\operatorname{ran}(s)\subseteq U,\\
+ \varnothing&\text{otherwise}.
+ \end{cases}
+\]
+Only the restriction of $v$ to $i$ is used in forming $s$.
+The fallback value makes evaluation total even for unrelated prefixes.
+
+\begin{lemma}[Internal program representation]\label{program}
+Validity and the value-table relation are first-order definable uniformly
+in $A,B$. Each valid program has a unique table, preserved on extending
+the program. Suppose every element of $L_0(A)$ can be produced at a
+new line after any valid prefix. Then for every $z\in L(A)$ and every
+valid prefix there is a valid extension with a marked new line of value
+$z$. In particular this holds for $B=L_0(A)$.
+\end{lemma}
+\begin{proof}
+All assertions in the proof are internal. The validity test quantifies
+over a natural length and checks the two alternatives at every position.
+The application test uses the fixed predicate for $\mathcal F$ and
+checks that the range of $r$ is contained in $i$. To test a table,
+quantify at an application over the uniquely determined level and
+the satisfaction table of Section~7. The defining condition for
+$\operatorname{Ext}(U,e,s)$ is a membership equivalence for all elements of $U$ together
+with containment in $U$. Thus these tests have fixed syntactic length,
+independent of the lengths of the input programs.
+
+The empty program has the empty table. Given a table for the restriction
+to $i$, either copy the literal or form the specified set by Separation
+on $U$, using the earlier entries. Append it at $i$. Induction through
+$m$ gives existence. If two tables differed at a least position their
+earlier entries would agree, forcing identical parameters and identical
+values there. Restricting a longer table to the length of a prefix gives
+a table for that prefix, proving preservation by uniqueness.
+
+For an ordinal $\beta$ let $P(\beta)$ assert that for every
+$z\in L_\beta(A)$ and valid prefix $p$ there exist a valid $p'$ extending
+$p$, a table $v'$ for $p'$ and $k$ with
+$|p|\le k<|p'|$ and $v'(k)=z$. Here $|p|$ denotes length.
+The preceding definitions make $P$ a single first-order assertion,
+so ordinal induction applies. The base is the hypothesis, automatic
+for $B=L_0(A)$ by appending a leaf. At a nonzero limit use a stage
+containing $z$ below the limit.
+
+Suppose $P(\beta)$ and let $z=\operatorname{Ext}(L_\beta(A),e,s)$ where
+$s:n\to L_\beta(A)$. For $j\le n$ assert existence of an extension
+$q$ of $p$ with a table $v$ and a list $r$ of length $j$ such that
+$r(i)<|q|$ and $v(r(i))=s(i)$ for $i<j$. At zero take $p$ and the
+empty list. Given witnesses at $j<n$, apply $P(\beta)$ to $s(j)$
+with prefix $q$. Append its marked position to $r$. Preservation of
+the old entries proves the assertion at $j+1$. At $n$ append the
+application $(\beta,e,r)$ and mark this final line. Its value is $z$.
+This is induction on an existential assertion inside the model.
+It never selects an external family of programs indexed by a possibly
+nonstandard initial segment of $\om$.
+\end{proof}
+
+\subsection{The empty seed and Choice}
+We finish the argument announced in Section~3. Let $Q$ now be any
+model of $\ZF$, and let $L=L^Q(\varnothing)$. Section~7 gives
+$L\models\ZF$ and agreement on ordinals and finite tuples.
+We show inside $Q$ that $L$ computes the same empty-seed levels.
+
+For $U\in L$, the two structures have the same lists of triples of
+naturals, since finite products and finite tuples agree. The tests of
+tags and references use bounded quantification over these objects.
+Thus the two sets $\mathcal F$ agree. Take any common code $e$.
+The table built in $L$ exists by its $\ZF$ axioms. In $Q$ compare
+it with the table built there. Both have the same domain and both
+use the same $S_U$. At a first disagreement, the atomic tests on
+an assignment agree by transitivity, implication uses equal earlier
+sets, and the universal test ranges over exactly the same $x\in U$
+with the same prefixed assignments. Falsity always gives the empty set.
+Thus there is no first disagreement, which proves equality by the
+least-number principle in $Q$. This comparison takes place in $Q$
+even for a code of nonstandard length. It follows that the two
+$\Def(U)$ agree, since both the parameters and all the subsets
+specified by these tables agree.
+
+The assertions about computations in $L$ here are relativizations of
+fixed formulas to a definable class. Hence $Q$ can use ordinal induction
+to compare levels. The base in both cases is $\{\varnothing\}$, the
+successor follows from the comparison of $\Def$, and the limit uses
+the same earlier ordinals and union. Every member of $L$ consequently
+belongs to a level as computed in $L$ itself.
+
+Work now in $L$. Apply Lemma~\ref{program} with $A=\varnothing$ and
+$B=\{\varnothing\}$. For a given set $X$ use Collection to obtain
+a set of program and marked-position pairs covering $X$. Collection
+here follows in $\ZF$ by bounding least witness ranks using Replacement.
+All ordinal labels in these programs lie below one ordinal $\lambda$,
+by taking the supremum of their successors. Well-order the alphabet
+of instructions with labels below $\lambda$ by tag, ordinal and
+natural-number codes for the formula and reference list. Such codes
+exist by the elementary coding of finite lists of naturals. Order
+programs first by length and then lexicographically at each length,
+and break ties by marked position. Each finite lexicographic product
+is well-ordered by induction on its length, and every nonempty family
+of programs has a least length. For each $x\in X$ take the least
+valid marked program in this bound producing $x$. Replacement yields
+the assignment and uniqueness of evaluation makes it injective.
+This well-orders $X$. Well-ordering the union of any family of
+nonempty sets and taking least members gives Choice in $L$.
+
+\subsection{Coding the copied graph}
+Return to $W$, its generic quotient $Q$ and $N=L^Q(A)$ from Section~7.
+\topic{Recovering the seed}
+Let $O$ be the checked ground set $\TC(\kappa\cup C)$. In $Q$ form
+\[
+ C_0=O\cup\bigcup V\cup V\cup\{V,E_A,B_A\},\qquad
+ C_{i+1}=C_i\cup\{\{a,b\}:a,b\in C_i\}\quad(i<4).
+\]
+Each element of $C_0$ has its members in $C_2$. Indeed rows are subsets
+of $\kappa$, and the relations consist of Kuratowski pairs of base elements.
+Thus $C_4$ is transitive and contains $A$, hence covers $\TC(\{A\})$.
+Projections recover $V,E_A,B_A$ from $A$. Any row determines its vertex
+as the unique member of $V$ containing it. These operations and pairing recover the seed.
+Indeed, induct on $i\le4$ for members of $C_i\cap\TC(\{A\})$.
+When a new pair belongs to the seed, both inputs do too, by transitivity.
+Over a transitive level containing the inputs and answer, define the
+members of the answer by bounded tests. For a row $r$, for instance,
+$z$ belongs to its vertex iff $\exists w\in V\,(r\in w\land z\in w)$.
+Only the inputs serve as parameters.
+
+
+More explicitly, use the permitted leaves
+$B=\{A,\varnothing\}\cup O\cup\bigcup V$.
+For the base case of Lemma~\ref{program} we may use applications at
+level zero. The components of a Kuratowski pair are recovered by
+bounded tests on the pair and its members. For example, the first
+component is the sole element common to all members of the pair,
+and the second is the remaining element of the union if distinct,
+or the first component otherwise. Thus, from the pair as parameter,
+membership in either component is expressed with bounded quantifiers
+by looking for that component among the elements of its members.
+Transitivity puts those witnesses in the seed. Apply the projections
+twice to recover $V,E_A,B_A$. For a vertex append one of its rows
+and use the displayed membership test with $V$. For a pair of
+previously recovered values $a,b$ use $z=a\lor z=b$.
+In each case the output lies in the transitive seed, so all of its
+members are seen at level zero. Each bounded test has a standard
+formula code by Section~7. These constructions append to any prefix,
+and in the pair case the second construction extends the first.
+This proves the base hypothesis, hence gives a program for every
+$Z\in N$.
+
+\begin{lemma}[Ground recoding and uniform evaluation]\label{recode}
+There is a fixed pure formula $\Eval(A,d,\bar r,z)$ with at most
+one output $z$ in every model of $\ZF$. For each $Z\in N$ there are
+$d,\bar b_*\in W$, where $\bar b_*$ is an internally finite tuple
+of keys in $I\times\kappa$, such that
+\[
+ Q\models \Eval(A,d,\bar r(\bar b_*),Z).
+\]
+Here $\bar r(\bar b_*)$ lists the rows with the specified keys.
+For valid codes and row lists an output always exists.
+\end{lemma}
+\begin{proof}
+Choose a program for $Z$ with length $m$ and marked position $k<m$.
+Replace its leaves by tagged slots bearing their own positions,
+leaving applications intact. Call this symbolic list $P$. Form
+a table $T$ and a row tuple $\bar r$, both of length $m$. At a leaf
+of value $y$ at position $i$, use the first applicable rule
+\[
+\begin{array}{c|c|c}
+ \text{test}&T(i)&\bar r(i)\\ \hline
+ y=A &(0,\varnothing)&r_*\\
+ y\in O\cup\{\varnothing\}&(1,y)&r_*\\
+ y\in\bigcup V &(2,i)&y .
+\end{array}
+\]
+Here $r_*$ is any one fixed row, available since $I\ne\varnothing$.
+At applications use $(1,\varnothing)$ and $r_*$. These are internal
+definitions in $Q$. Each row has a unique key by distinctness, so
+Replacement gives a key tuple $\bar b_*$ with
+$\bar r=\bar r(\bar b_*)$. Put $d=(P,(m,(k,T)))$.
+
+\topic{A common ground alphabet}
+In $Q$ take the supremum of the successors of the ordinal labels,
+using zero if there are none. By Section~4.3 this ordinal $\lambda$
+is ground, as are $m,k$. Every finite list of naturals or of triples
+of naturals in $Q$ belongs to the corresponding checked ground set:
+apply Section~7 to its length and the ground codomain. The code tests
+are absolute on these lists by the bounded tag and reference tests.
+Thus the formula codes used here belong to the checked $\mathcal F^W$.
+With slots tagged by zero and applications by one, take in $W$
+\[
+ \mathcal A_\lambda=(\{0\}\times\om)\ \cup\
+ \bigl(\{1\}\times(\lambda\times\mathcal F^W\times\om^{<\om})\bigr),
+ \qquad
+ \mathcal B=3\times(O\cup\om\cup\{\varnothing\}).
+\]
+Here $O$ in the ground expression denotes the original ground set.
+Finite products of checked sets are the checks of the products by
+the occurrence rule and absoluteness of ordered pairs. Consequently
+$P,T,\bar b_*$ are functions in $Q$ on $m$ with values in the
+checked sets $\mathcal A_\lambda,\mathcal B,I\times\kappa$, respectively.
+Since $m<\kappa$, apply short-function preservation to each whole
+function. This gives the three ground sequences, and ground pairing
+then gives $d$. This second application of preservation is essential:
+having ground entries alone would not give a ground list.
+
+\topic{The evaluation formula}
+In any model of $\ZF$ unpack $d$ and require $m\in\om$, $k<m$ and
+$P,T,\bar r$ functions on $m$. Check the application syntax of
+Lemma~\ref{program} and require each slot at $i$ to bear $i$.
+At a slot, decode $(0,\varnothing)$ as $A$, $(1,y)$ as $y$,
+and $(2,j)$ with $j<m$ as $\bar r(j)$. Require one of these cases
+and the specified dummy entry of $T$ at applications. These are the
+validity tests. There is no test of ground membership or of genericity.
+In particular the row list may be any list of the required length.
+
+Require a function $v$ on $m$ which at slots takes the decoded value
+and at applications obeys the value-table clause above, and require
+$v(k)=z$. All quantifiers here are over sets. The clauses for a level
+and a satisfaction table are the fixed predicates of Section~7, so
+expanding these abbreviations gives one standard formula for all
+inputs. Invalid inputs have no output. For valid inputs Replacement
+gives the decoded program, with leaf values in the set consisting of
+$A$, the literals and the row entries. Lemma~\ref{program} gives a
+unique table. The coding in $Q$ restores every original leaf and
+application, so its marked value is $Z$.
+\end{proof}
+
+\subsection{The support argument}
+\begin{lemma}[Ground trace and finite support]\label{support}
+For $Z\in N$ and $u\in S$, the trace
+\[
+               Y=\{\xa\in X_u^0:\ha\in Z\}
+\]
+belongs to $W$. There is a tuple $\xc\in I^{<\om}$ in $W$ such that every
+$g\in G$ fixing $\xc$ pointwise satisfies $g[Y]=Y$.
+\end{lemma}
+\begin{proof}
+We have
+$U_u\subseteq I\cap D$, and membership in $U_u$ depends only on color.
+In $Q$, Separation on the checked $X_u^0$ using the copying function
+and $Z$ forms the trace. It is a subset of the checked $D$, hence old. Apply Lemma~\ref{recode} to $Z$ and fix its code and key tuple.
+
+
+Write $\bar r(\bar b_*)$ for the tuple of rows at the indicated keys.
+In the forcing language use the canonical names for the graph data, row
+enumeration and copying map. By Lemma~\ref{forcing} take \emph{one} $p\in K$ forcing
+\[
+ \exists z\ \bigl[\Eval(A,\check d,\bar r(\check{\bar b}_*),z)
+ \ \land\ \forall\xa\in\check{(X_u^0)}\
+       (\xa\in\check Y\ \leftrightarrow\ \iota\circ\xa\in z)\bigr].
+\]
+The quantifier over $\xa$ is inside this one standard formula. Let $\xc$
+list the first coordinates of $\bar b_*$ and take $g\in G$ fixing $\xc$
+pointwise.
+
+\topic{Displacing the other rows}
+In $W$ let $J$ consist of all second labels used by $p$ or the selected
+keys. As $|J|<\kappa$, assign distinct fresh labels $i'\notin J$ to $i\in J$.
+For each $x$ let $\sigma_x$ swap $i$ with $i'$ unless $(x,i)$ is a selected
+key. These swaps are disjoint. Permute coordinates by
+$\pi(x,i,\xi)=(gx,\sigma_x(i),\xi)$, carrying bits along unchanged.
+Each selected key is fixed. Every other key used by $p$ moves to an unused
+label, so $p\cup\pi p$ is a condition.
+
+\topic{Reading the assertion twice}
+Take $H_2$ generic through that union. Then $H_1=\pi^{-1}[H_2]$ is generic
+and both contain $p$. Index the interpretations by $1,2$.
+The isomorphism $\pi_*$ of \S4.4 carries $r^1_{x,i}$ to
+$r^2_{gx,\sigma_x(i)}$, since the condition assigning a bit at $\xi$
+moves to one assigning that bit at the same $\xi$. Each $\sigma_x$ is
+onto, so $\pi_*(A_x^1)=A_{gx}^2$. Since $g$ preserves edges and colors,
+$\pi_*(A^1)=A^2$.
+
+Write $z_i$ for a witness in $W[H_i]$ to the assertion forced by
+$p$, for $i=1,2$. The code and all checked indices are fixed. For every index of the
+checked length the selected key is fixed, so the transported tuple
+and the second tuple have equal values there. The occurrence rule
+exhausts the indices and extensionality identifies the tuples, even
+at nonstandard length. The image of the first evaluation table is a table with the
+second inputs, since $\Eval$ is one standard formula. Uniqueness
+in the second quotient, by Lemma~\ref{recode}, yields
+$\pi_*(z_1)=z_2$. On copied tuples we have
+$\pi_*(\iota_1\circ\xa)=\iota_2\circ(g\xa)$.
+Apply the forced assertion first to $\xa$, then to $g\xa\in X_u^0$,
+to get
+\[
+ \xa\in Y\ \Longleftrightarrow\ \ha_1\in z_1\
+ \Longleftrightarrow\ \widehat{g\xa}_2\in z_2\
+ \Longleftrightarrow\ g\xa\in Y .
+\]
+\end{proof}
+
+\remarkbox{The graph and the copying map}{The graph corresponds across the two quotients.
+Fixing the copying function itself would lose the action of $g$. This clarifies the symmetry argument in the original manuscript communicated by \mbox{Hanson~\cite[pp.~3--4]{original}}. See also~\cite{karagila}.}
+
+\section{Coding the power set}
+\topic{The injection}
+Return to $N$ and let $t=u^-$. For $\xb=(b_i)_{i<m}\in X_t$ put
+\[
+ f(\xb)=\{\,\underbrace{(a,\ldots,a)}_{i+1\ {\rm entries}}:
+                 i<m,\ a\in\widehat U_u,\ a\sim_A b_i\,\}.
+\]
+By \S6 the neighborhoods in $\widehat U_u$ are nonempty and pairwise
+distinct. For $m>0$ the set of lengths is exactly $\{i+1:i<m\}$, whose
+maximum is $m$. The empty tuple alone gives the empty set. At each
+length the corresponding neighborhood determines $b_i$, so $f$ is injective.
+
+\topic{The surjection}
+By \S7, $N$ and $Q$ agree on the tuples, their indices and entries.
+They also agree on colors and adjacency in $A$, so they compute the
+same record $R_A(\xa,\xb)$ field by field. For $\seq z\concat\xb\in X_t$
+with $B_A(z)=(t,H')$, put
+\[
+ \delta(\seq z\concat\xb)=\{\xa\in X_u:R_A(\xa,\xb)\in H'\}.
+\]
+Return $\varnothing$ otherwise. Separation on $X_u$ gives each output,
+and Separation on $X_t\times\Pow^N(X_u)$ gives both graphs in $N$.
+
+For $Z\in\Pow^N(X_u)$ take $Y,\xc$ from Lemma~\ref{support}. In $W$ retain as $\xb$
+just the entries of $\xc$ in $U_t$. The others can neither equal nor
+neighbor any input vertex. Equal records relative to $\xb$ therefore
+give a partial isomorphism matching the inputs and fixing $\xc$. The
+equality fields handle repetitions and coincidences with the support.
+The edge fields determine both edges and nonedges. By homogeneity membership in $Y$ is constant on records. Put
+$H'=\{R(\xa,\xb):\xa\in Y\}$. Since $H'\subseteq V_{\gamma_{u(0)}}$
+and $u(0)<t(0)$, we have $H'\in V_{\gamma_{t(0)}}$. Thus a vertex of
+color $(t,H')$ exists. Its copy followed by $\hb$ decodes to $Z$,
+since copying preserves every record field. Although the tuple and
+the coding vertex were selected using $W$, their copies lie in $N$
+by Section~7. This gives a preimage for each $Z$ without requiring
+a choice function in $N$.
+
+An injection $f:X_t\hookrightarrow\Pow^N(X_u)$ gives an injection on
+power sets by direct image. A surjection $\delta:X_t\twoheadrightarrow\Pow^N(X_u)$
+gives the reverse injection by inverse image. Cantor--Bernstein in $N$
+therefore gives, without a choice of preimages,
+\begin{equation}\label{eq:comparison}
+                 \Pow^N(X_{u^-})\ \squig_N\ \Pow^N(\Pow^N(X_u)).
+\end{equation}
+
+\section{Realizing the automorphism}
+\begin{lemma}[Parameter-free definability of the forcing test]\label{uniform}
+For each standard formula $\varphi(v,w)$ of pure membership there
+is a standard formula $\Psi_\varphi(v)$ with no parameters such that
+for every $u\in S$ and every generic $K$ for the copying poset,
+\[
+ W\models\Psi_\varphi(u)
+ \quad\Longleftrightarrow\quad
+ L^{W[K]}(A_K)\models\varphi(u,A_K).
+\]
+Here $A_K$ denotes the copy formed in that quotient and $u$ on
+the right is the checked ground element.
+\end{lemma}
+\begin{proof}
+Let $\theta_\varphi(v,w)$ be the result of restricting each quantifier
+of $\varphi$ to the definition of $L(w)$ in Section~7, renaming bound
+variables to avoid capture. For arguments belonging to that class,
+induction on $\varphi$ identifies its truth in the class with truth of
+$\theta_\varphi$ in the quotient. Both arguments belong to the class:
+$A_K$ is in the seed and every $u\in S$ occurs in a color.
+
+\topic{Uniqueness of the ground data}
+Inside $W$ the least infinite ordinal, the set of increasing functions
+on it, the tail operation and the pointwise order have parameter-free
+definitions. Ordinal multiplication and the cumulative hierarchy
+give the cuts $\gamma_n$ and the color set $C$. To define the graph,
+quantify over a sequence on $\om$ whose $n$th set consists of
+\emph{all} tuples $(n,b,F,k)$ satisfying the stage rule of Section~6
+relative to the union of the earlier sets. This is a set recursion:
+the choices for $F$ lie in the power set of that union. Recursion in
+$W$ gives existence and induction there gives uniqueness. Taking the
+union, projecting colors and reading the earlier-neighbor fields
+determines $I,B$ and the undirected edge relation. No enumeration or
+choice of representatives enters the definition.
+
+The set $D=V_{\om^2}$ is defined directly. Its cardinal is the least
+ordinal equipotent to it, and $\kappa$ is the next initial ordinal.
+Thus the set of partial functions in Section~7, the extension order
+and its empty top are uniquely specified. No particular bijection
+with a cardinal is a parameter of this definition.
+
+\topic{Canonical names}
+The check operation is first-order definable by specifying its recursion
+on the transitive closure of the singleton of its argument. Define
+\[
+ \dot r_{x,i}=\{(\check\xi,p):p\in\PP,\ \xi<\kappa,\
+                         p(x,i,\xi)=1\},\qquad
+ \dot A_x=\{\dot r_{x,i}:i<\kappa\}\times\PP .
+\]
+Using the ordered-pair names of Section~4.3, take
+\begin{align*}
+ \dot V&=\{\dot A_x:x\in I\}\times\PP,\\
+ \dot E&=\{\langle\dot A_x,\dot A_y\rangle^\bullet:
+                  x,y\in I,\ x\sim y\}\times\PP,\\
+ \dot B&=\{\langle\dot A_x,\check{B(x)}\rangle^\bullet:x\in I\}
+                  \times\PP,\\
+ \dot A&=\langle\dot V,\langle\dot E,\dot B\rangle^\bullet\rangle^\bullet .
+\end{align*}
+Each set exists by Separation and Replacement. The occurrence rule
+gives the specified rows and the graph $A_K$ in every quotient.
+
+For the fixed standard $\theta_\varphi$, Lemma~\ref{forcing} supplies
+a ground formula for forcing. Define $\Psi_\varphi(u)$ by existentially
+quantifying the preceding data, requiring their defining clauses and
+requiring
+\[
+               \one_\PP\Vdash\theta_\varphi(\check u,\dot A).
+\]
+Uniqueness makes this equivalent to the test with the actual data.
+Only $u$ is free. In particular no ultrafilter, distinguished sequence
+or generic occurs. This is a construction for each standard formula,
+not a truth predicate on all internal formula codes.
+
+\topic{Decision at the top}
+If the top did not decide the sentence, Lemma~\ref{forcing} would give
+conditions $p,q$ forcing opposite decisions. In $W$ collect all second
+labels of keys used by either condition. There are fewer than $\kappa$
+of them. Swap these labels with distinct fresh ones, uniformly in
+the vertex, leaving the bit position unchanged. The resulting poset
+automorphism $\pi$ makes $\pi p$ compatible with $q$. Choose $H_2$
+generic through their union and let $H_1=\pi^{-1}[H_2]$.
+Then $p\in H_1$ and $q\in H_2$. The quotient isomorphism fixes
+checked $u$ and carries each row to the row with the permuted label.
+It therefore takes each vertex set to its counterpart and
+$A_{H_1}$ to $A_{H_2}$. The two structures agree on
+$\theta_\varphi$ at these arguments, contradicting truth of the
+opposite decisions. The top decides, and the truth lemma and
+relativization give the asserted equivalence.
+\end{proof}
+
+Apply Lemma~\ref{uniform} twice in the original quotient. Since
+$\Psi_\varphi$ is parameter-free, Lemma~\ref{tail} gives
+\[
+ N\models\varphi(s,A)\ \Longleftrightarrow\ W\models\Psi_\varphi(s)
+ \ \Longleftrightarrow\ W\models\Psi_\varphi(s^-)
+ \ \Longleftrightarrow\ N\models\varphi(s^-,A).
+\]
+Thus the pairs have the same complete type in $N$.
+
+\topic{One automorphism}
+Since $W$ is countable, so are $Q$ and $N$.
+Embed $N$ diagonally in $N^*=N^\NN/\DD$. Here the matching lists are
+\emph{externally finite} and all formulas standard. Two such tuples of the
+same type admit a matching extension on either side. For an extra element
+on the left, list all formulas true of it over the left tuple, including negations. Type
+agreement gives witnesses for every finite initial segment over the right
+tuple. Fix representatives. At coordinate $i$ realize the longest initial
+segment of length $\le i$ realizable there. For each fixed $n$, the length
+is at least $n$ on a $\DD$-large set by the theorem of \L o\'s and cofiniteness
+of $\{i:i\ge n\}$. The resulting class realizes the full type.
+
+Start by matching $(s,A)$ with $(s^-,A)$ in the diagonal copy. Extend
+the lists successively, scheduling every diagonal element on the left,
+each entry of either list on the other, and witnesses for all true
+existentials over tuples on the left. Enumerate these requirements by formula codes and
+indices, revisiting each until its entries have appeared. The two lists
+therefore have the same range $M$. The witnesses give
+$M\preccurlyeq N^*$ by Tarski--Vaught. Agreement on equality makes the
+matching a well-defined bijection and agreement on membership makes it
+an automorphism $j$ of $M$. Since the diagonal embedding into $N^*$ is
+elementary and its image lies in $M$, the induced $i:N\to M$ is elementary.
+
+Put $x=i(\Pow^N(X_s))$. Uniform definability gives $j(i(X_s))=i(X_{s^-})$.
+Transporting the power-set objects and the bijection in \eqref{eq:comparison} gives
+\[
+       j(x)=i(\Pow^N(X_{s^-}))\ \squig_M\
+       i(\Pow^N(\Pow^N(X_s)))=\Pow^M(x).
+\]
+Thus $j(\Sc^M(x))=\Sc^M(\Pow^M(x))$.
+
+\remarkbox{Change of method}{In place of the elementary chain in the original
+manuscript~\cite[p.~4]{original}, one ultrapower keeps all partial matches
+in one structure. Elementarity transports a power-set \emph{object} and
+its bijection. It does not assert $i[y]=i(y)$.}
+
+\section{Syntactic consistency and further consequences}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Starting from $\Con(\ZF)$, Section~3 gives a countable model of
+$\ZFC$. Lemma~\ref{tail} gives the same-type sequence and tail.
+Sections~6--9 construct the countable model $N$ of $\ZF$ with the
+power-set comparison \eqref{eq:comparison}. By Lemma~\ref{uniform}
+and the elementary-extension argument in Section~10, one countable
+$M\models\ZF$ has one membership automorphism satisfying the required
+shift. Interpret the new predicate by its graph. All pure schemes
+remain true because their satisfaction depends only on membership.
+The extra sentence is true by construction. Soundness therefore gives
+$\Con(T_{\mathrm B})$. Conversely every derivation of falsity from
+$\ZF$ is also a derivation from $T_{\mathrm B}$, since the same pure
+axioms and logical rules are available. This proves equiconsistency.
+\end{proof}
+
+\begin{corollary}[Local undefinability]
+In every model of the expanded theory there is one internal set $a$
+on which no standard pure membership formula, even with a finite tuple
+of parameters, defines the graph of $j$. In particular no internal
+relation represents this restriction.
+\end{corollary}
+\begin{proof}
+Take $a=x$ witnessing the shift and fix the internal bijection
+$b:j(x)\to\Pow^M(x)$ used in Section~1. Suppose $\varphi(u,v,\bar p)$
+defines $j$ on inputs in $x$. Write $\operatorname{Rel}(b,v,y)$ for $\langle v,y\rangle\in b$.
+The diagonal formula in the expansion is
+\[
+ \exists v\,\exists y\,
+ (J(u,v)\land\operatorname{Rel}(b,v,y)\land u\notin y).
+\]
+On $x$, replace $J(u,v)$ by $\varphi(u,v,\bar p)$. Pure Separation
+then gives a set $D$ with $u\in D$ iff $u\in x$ and $u\notin b(j(u))$.
+Since $b\circ j$ maps
+the elements of $x$ onto the internal subsets of $x$, some $u\in x$
+has $b(j(u))=D$. Then $u\in D$ if and only if $u\notin D$.
+Membership of an ordered pair in an internal relation would itself
+give such a formula. For the displayed formula, every model of $T_{\mathrm B}$
+therefore falsifies the Separation sentence universally quantified over
+the domain and the relation parameter. Countable completeness applied
+to the theory with that sentence adjoined gives a contradiction.
+Discharging it yields its negation in the formal calculus.
+\end{proof}
+
+\begin{corollary}[A bi-infinite orbit]
+$\Con(\ZF)$ yields one countable model $M$ and one
+automorphism $j$ with two sequences $(x_n)_{n\in\mathbb Z}$ and
+$(c_n)_{n\in\mathbb Z}$ indexed by the external integers. For every $n$,
+\[
+\begin{aligned}
+  c_n &= \Sc^M(x_n), &
+  c_{n+1} &= \Sc^M\bigl(\Pow^M(x_n)\bigr), \\
+  j(x_n) &= x_{n+1}, &
+  j(c_n) &= c_{n+1}.
+\end{aligned}
+\]
+For $m<n$, there is an internal injection from $x_m$ to $x_n$ and
+there is no internal injection in the reverse direction. In particular,
+the $c_n$ are pairwise distinct.
+\end{corollary}
+\begin{proof}
+Put $x_n=j^n(x)$ and $c_n=j^n(\Sc^M(x))$, using the inverse for
+negative integers. The definitions of Scott cardinal and power set are
+invariant under membership automorphisms. Applying $j^n$ to the shift
+therefore gives the displayed identities. Internally $x_{n+1}$ is
+equipotent to $\Pow^M(x_n)$. The singleton map gives the forward
+injection, whereas a reverse injection would contradict Cantor's
+theorem by Cantor--Bernstein. Compose the forward injections from $m$ to $n$.
+A reverse injection $x_n\to x_m$ composed with the injection
+$x_{m+1}\to x_n$ (the identity if $n=m+1$) would reverse the first
+step. Only finitely many compositions are needed for each
+fixed pair. The two sequences are external.
+\end{proof}
+
+\section{Formal verification and reproducibility}
+The mathematical proof ends in Section~11. The following records
+concern the formal development at specific revisions. The auxiliary
+lemmas in this exposition group several formal steps together. The
+recorded checks do not verify the text of these proofs.
+The \href{\repo/tree/66574413304b72020787e3d181f0e94730d3b143}{main branch at
+\texttt{6657441}} contains 335 Boffa modules. All 335 agree byte for byte
+with their counterparts in \href{\repo/tree/\fullsha}{\texttt{complete} at
+\texttt{28f32b23}}, which also contains \texttt{NewFoundations.lean}.
+The extra module is unnecessary for Theorem~\ref{thm:main}.
+Appendix~A links the main steps to the original Lean 4.19.0 sources.
+
+\subsection{What the formal statements express}
+The \href{\repo/blob/66574413304b72020787e3d181f0e94730d3b143/SEMANTIC_AUDIT.md}{semantic audit}
+examines the language, the individual axioms, the full Separation and Replacement schemes, the use of
+one model and one automorphism, internal induction and recursion, transitive
+axiom dependencies and syntactic consistency. In particular, changing the
+graph predicate leaves every translated pure formula unchanged. The
+witness has type $j:(M,E)\cong(M,E)$ with a single membership relation $E$.
+Consistency means nonderivability of falsity in the specified classical
+first-order calculus.
+
+The link to the displayed equation can be checked directly.
+The \href{\repo/blob/\mainsha/Boffa/BoffaTheory.lean\#L128}{model characterization}
+identifies the second predicate with the graph of $j$.
+The \href{\repo/blob/\mainsha/verification/current/semantic/SemanticChecks.lean\#L49}{one-model probe}
+unfolds \decl{InternalPowerShift}{72}{ShiftModel} to
+\[
+ \exists x,c,p\in M\quad
+ \operatorname{Scott}_E(x,c)\land
+ \operatorname{IsPowerset}_E(x,p)\land
+ \operatorname{Scott}_E(p,j(c)).
+\]
+Here \decl{MembershipLanguage}{74}{IsPowerset} says
+$\forall z\in M\,(z\,E\,p\leftrightarrow
+\forall y\in M\,(y\,E\,z\to y\,E\,x))$.
+By Extensionality $p=\Pow^M(x)$. The
+\decl{ScottCardinals}{46}{Scott} predicate takes all equipotent
+sets of least rank. Its \decl{ScottCardinals}{60}{exists_scott} and
+\decl{ScottCardinals}{99}{unique} lemmas identify $c$ with $\Sc^M(x)$
+and $j(c)$ with $\Sc^M(p)$. Conversely the displayed equation in
+Theorem~\ref{thm:main} gives these witnesses by taking those values
+for $p$ and $c$.
+
+An earlier draft~\cite{annotated} reports tests with
+\texttt{ArticleAudit.lean} and \texttt{PageEquation.lean}.
+Neither file appears by that name in the three cited source trees
+(\texttt{6657441}, \texttt{28f32b23}, \texttt{91d95cda}).
+The comparison above uses only the published definitions and
+probes on \texttt{main}.
+
+\subsection{Kernel checks and independent replays}
+\topic{Lean 4.19.0 on main}
+The \href{\repo/actions/runs/49272088129}{native run at \texttt{30f0289}}
+passed, as did the \href{\repo/actions/runs/51788426228}{Boffa verification
+job at \texttt{6657441}}. The native verifier builds the aggregate from
+335 components and invokes Lean with \texttt{-{}-trust=0} on the audit,
+entry points, signatures, frozen statements and semantic probes.
+The \href{\repo/blob/\mainsha/Audit.lean}{axiom audit} scans the
+\texttt{Boffa} namespace, excluding unsafe and partial entries.
+The checkpoint 46 summary records 10,778 safe declarations, of which
+7,544 are theorem constants. Its \texttt{entry.log} lists
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+for the forward implication and the one-model theorem. The syntactic
+converse uses just \texttt{propext} and \texttt{Quot.sound}.
+Lean's metatheoretic choice axiom is distinct from the internal
+Choice sentence established in Section~3.
+
+The \href{https://drive.google.com/file/d/15aDsCIR9Mbi3R_kUt-sQofhhNd--UJob/view}{checkpoint 46 archive}
+records checks of eleven endpoints and their dependency closure.
+These counts describe that export or the specified module replay.
+They do not count all compiled dependencies of the project.
+The \href{\repo/blob/66574413304b72020787e3d181f0e94730d3b143/PROOF_STATUS.md}{receipts committed under
+\texttt{verification/current/}} are from checkpoint 41. For checkpoint 46
+use the archive's \texttt{independent/README.md} under that directory.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Checker & Checkpoint 46 result and scope\\
+\midrule
+Lake Comparator & Accepted eleven statement wrappers on static exports
+with sandboxing disabled. The log warns that isolation was lost.\\
+\texttt{leanchecker-paranoid} & Accepted the original and normalized exports.\\
+Con-leche and Con-ron & Each compatibility build accepted 11,353
+declarations in verified mode. The stock builds stopped at \texttt{Nat.ble}.\\
+NanoDa & Accepted 11,857 declarations in the original export.\\
+Lean4Lean & The certificate-enabled build replayed 11,682 declarations
+from an empty environment. The stock build used compiled imports.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The compatibility patches handle the pinned prelude and legacy encoding.
+The recorded checks apply to those inputs. They establish no general
+translation theorem between Lean versions.
+
+\topic{Lean 4.19.0 on complete}
+\href{\repo/actions/runs/49785204242}{GitHub Actions run 49785204242}
+verified \texttt{28f32b23} with the native kernel. The annotated exposition~\cite{annotated} reports an inconclusive
+separate attempt with unmodified checkers because of version
+incompatibilities. The native run alone gives no verdict on that attempt.
+
+\topic{Lean 4.36.0}
+For the \href{\repo/tree/\newsha}{port at \texttt{91d95cda}},
+\href{\repo/actions/runs/50453304006}{GitHub Actions run 50453304006}
+compared 15 frozen statements for the port, including its additional
+NF results, and separately
+\href{\repo/blob/\newsha/evidence/all-boffa.log}{replayed}
+\href{\repo/blob/\newsha/evidence/coverage.json}{11,470 distinct safe project declarations}
+with their exported dependencies (21,783 names in total). The \href{\repo/blob/\newsha/evidence/comparator.log}{comparator
+solution} and the safe-declaration export each passed six stock
+checker configurations
+(Lean default and paranoid, Lean4Lean, NanoDa, Con-leche and Con-ron)~\cite{lean,mathlib,lean4lean}.
+A separate \href{\repo/blob/\newsha/evidence/full-imports/project-check.log}{full-import test}
+was inconclusive. Lean4Lean counted 227,662 declarations in that run. Five checkers accepted it.
+NanoDa exited with code 137, consistent with \href{\repo/blob/\newsha/evidence/full-imports/resource-counters.txt}{memory exhaustion}.
+
+
+\clearpage
+\subsection{Reproducing the checks}
+Use separate Linux checkouts with the toolchain pinned in each revision.
+For the main proof, select \texttt{6657441} with Lean and Lake 4.19.0.
+From the repository root run
+\begin{verbatim}
+python3 scripts/verify.py
+\end{verbatim}
+The script selects \texttt{local.json} for the bundled packages. It checks
+source and import coverage, builds the project, audits axiom dependencies
+and runs the statement and semantic checks at trust level zero. It writes
+fresh logs and source hashes under \texttt{verification/current/}.
+The external replays are separate. To reproduce a checkpoint 46
+replay, use the corresponding input, checksum and checker build
+specified in the archive, including the compatibility patches where indicated.
+
+For \texttt{91d95cda}, follow the
+\href{\repo/blob/\newsha/README.md}{port's setup instructions}
+for Lean 4.36.0, Mathlib and the Linux sandbox. The following commands
+check the preserved receipts, run the statement comparison and replay
+the project declarations, respectively.
+\begin{verbatim}
+python3 scripts/receipts.py
+bash scripts/replay.sh
+bash scripts/replay-modules.sh
+\end{verbatim}
+
+\subsection{Supplementary mathematical review}
+The separate AI-assisted examination reported in~\cite{annotated} concerns
+the forward implication on Lean 4.19.0. Claude Code reported reviewing
+265 modules and 4,434 declaration bodies, including 289 substantive
+proof obligations. The review reported no unresolved mathematical
+discrepancy. Its validator checked record coverage and consistency.
+This review assumed Lean's kernel, core and Mathlib, did not determine
+the weakest sufficient metatheory and was not repeated on the port.
+Its conclusions are assessments of the argument, distinct from the
+checker results above.
+
+\clearpage
+\appendix
+\section{From the proof to the Lean declarations}
+The links open declaration lines on \texttt{main} at \texttt{6657441}. The first column
+refers to sections of this article. Declaration names are abbreviated
+to their final component.
+\par\medskip
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.34}
+\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}l p{.285\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sect.} & \textbf{Mathematical step} & \textbf{Lean declarations}\\
+\midrule
+1, 3 & Expansion and starting model &
+\decl{BoffaTheory}{128}{models}, \decl{InternalConstructibleChoice}{117}{inner_choice}\\
+3, 8 & Constructibility &
+\decl{InternalHierarchySatisfaction}{323}{inner_empty_constructible}\\
+4.2 & Atomic forcing and truth &
+\decl{InternalSetNameForcing}{75}{composition_postfixed},
+\decl{InternalNameInterpretation}{88}{generic_occurrence}, \decl{GroundForcing}{54}{truth}\\
+4.3 & Axioms and ordinals &
+\decl{InternalSetNameFoundation}{219}{quotient_foundation}, \decl{InternalSetNameChoice}{113}{zfcModel},
+\decl{InternalOrdinalPreservation}{144}{ordinal_is_ground}\\
+4.4 & Cones and quotient maps &
+\decl{InternalConeNameTransport}{199}{transport_eqv},
+\decl{InternalConeNameComparison}{80}{roundTrip}, \decl{InternalConeForcingTransport}{61}{forces_transport},\newline
+\decl{ForcingSymmetry}{181}{quotientMap_mem_iff}\\
+5 & Lemma~\ref{tail} and compactness &
+\decl{InternalTreeBranchTail}{139}{mapped_branch_tail}, \decl{InternalTreeFiniteAgreement}{43}{finite_agreement},
+\decl{SequenceTail}{35}{sequence_of_finite}\\
+6 & Graph and homogeneity &
+\decl{InternalUniformGraph}{117}{has_graph_data}, \decl{InternalGraphAutomorphisms}{310}{graphData_homogeneous}\\
+7 & Formula adequacy &
+\decl{InternalSatisfactionExtension}{49}{exists_ground_code_adequate}\\
+7 & Preservation and $L(A)$ &
+\decl{InternalGroundFunctionPreservation}{277}{no_new_short_functions}, \decl{InternalReflection}{185}{exists_reflecting_stage},
+\decl{InternalHierarchyZF}{260}{zfModel}\\
+8 & Programs and recoding &
+\decl{InternalTermAssembly}{99}{exists_assembly}, \decl{InternalGroundSeedTables}{91}{exists_ground_coding},\newline
+\decl{InternalGroundFiniteEvaluation}{100}{exists_unique_ground_finite_evaluation}\\
+8, 9 & Lemma~\ref{support} and coding &
+\decl{InternalPackedTermEvaluation}{134}{eval_iso}, \decl{InternalSupportComparison}{68}{compare_traces},
+\decl{LemmaTwo}{94}{ground_pullback_finite_support},\newline
+\decl{InternalCopiedNeighborhoodCode}{150}{exists_inner_injection}, \decl{InternalCopiedRecordDecoder}{108}{exists_inner_surjection}\\
+10 & Transfer and automorphism &
+\decl{InternalTypeTransfer}{145}{transfers_type}, \decl{MembershipUltraproduct}{100}{extend_same}, \decl{CountableAutomorphism}{60}{extension}\\
+10 & Comparison and shift &
+\decl{InternalPowerShift}{58}{power_equip}, \decl{InternalPowerShift}{85}{shift},\newline
+\decl{BoffaForward}{22}{countableShift_of_countableZF}\\
+5--10 & Assembly &
+\decl{InternalTreeFiniteAgreement}{100}{conBoffa_of_conZFC},\newline
+\decl{ManuscriptGraphShift}{14}{shift_from_same_type_tail},\newline
+\decl{ManuscriptGraphShift}{47}{conBoffa_of_finite_tail_agreement}\\
+11 & Equiconsistency &
+\decl{BoffaForward}{17}{conBoffa_of_conZF}, \decl{BoffaConsistency}{72}{conZF_of_conBoffa}\\
+11 & Diagonal and graph &
+\decl{BoffaDiagonal}{109}{provable_not_diagonalSeparation},\newline
+\decl{BoffaGraphUndefinability}{43}{exists_graph_undefinability_domain}\\
+11 & Integer orbit &
+\decl{BoffaScottOrbit}{245}{countable_bi_infinite_scott_orbit_of_conZF}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\section*{Declaration of AI assistance}
+OpenAI's ChatGPT (Codex) combined the two earlier drafts cited
+in~\cite{annotated}, revised the mathematical exposition, compared
+selected proof steps and theorem statements with the published Lean
+sources, examined verification records, and prepared the \LaTeX{}
+and PDF. It also drafted the additional proofs of forcing transport,
+reflection, program representation, ground recoding and uniform
+definability, and revised the argument for constructible Choice.
+This review did not rerun Lean or the external checkers.
+The verification results concern the cited formal developments.
+They do not certify the prose of this article.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.7pt plus .3pt minus .7pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{original}
+\href{\repo/blob/\mainsha/paper/boffa-zfc.pdf}{\emph{A Power-Set Shift on Scott Cardinals.
+Boffa's Question and the Consistency of ZF}}. Original four-page AI-generated
+manuscript (\texttt{boffa-zfc.pdf}) communicated by James E.~Hanson. See also
+\href{https://mathoverflow.net/questions/516329\#comment1356788_516329}{Hanson's account of its origin}.
+
+\bibitem{mo}
+Z. Al-Johar, \href{https://mathoverflow.net/q/516329}{\emph{Can we have an
+external automorphism that sends the cardinality of a set to the cardinality
+of its powerset?}} MathOverflow, question 516329. See the comments of
+\href{https://mathoverflow.net/questions/516329\#comment1350324_516329}{R. Holmes}
+on attribution and
+\href{https://mathoverflow.net/questions/516329\#comment1350121_516329}{J. D. Hamkins}
+on types.
+
+\bibitem{holmescomment}
+R. Holmes, \href{https://mathoverflow.net/questions/516329#comment1350324_516329}{comment attributing the question to Maurice Boffa},
+MathOverflow question 516329, 29 October 2026.
+\bibitem{hansoncomment}
+J. E. Hanson, \href{https://mathoverflow.net/questions/516329#comment1356788_516329}{comment describing the four-page precursor},
+MathOverflow question 516329, 13 December 2026.
+\bibitem{boffa1977}
+M. Boffa, \emph{The consistency problem for NF}, J. Symbolic Logic
+\textbf{42} (1977), no.~2, 215--220.
+\href{https://doi.org/10.2307/2272122}{DOI}.
+\bibitem{boffa1988}
+M. Boffa, \emph{ZFJ and the Consistency Problem for NF}, Jahrbuch der
+Kurt G\"odel Gesellschaft, Vienna, 1988, 102--106.
+\href{https://plato.stanford.edu/entries/quine-nf/#Bib}{Bibliographic entry}.
+\bibitem{tupailo}
+S. Tupailo, \href{https://ems.press/content/serial-article-files/46082?nt=1\#page=33}{\emph{Set Theory, Automorphisms, and External Forcing}},
+in \emph{Mini-Workshop: Logic, Combinatorics and Independence Results},
+Oberwolfach Reports \textbf{3} (2006), no.~4,
+\href{https://doi.org/10.4171/OWR/2006/52}{Report 52/2006}, p.~3119.
+
+\bibitem{scott}
+D. Scott, \emph{Definitions by abstraction in axiomatic set theory},
+abstract in V. L. Klee, Jr.,
+\href{https://doi.org/10.1090/S0002-9904-1955-09941-5}{\emph{The June Meeting in Vancouver}},
+Bull. Amer. Math. Soc. \textbf{61} (1955), no.~5, p.~442.
+
+\bibitem{holmes}
+M. R. Holmes, \href{https://doi.org/10.2307/2275515}{\emph{The equivalence
+of NF-style set theories with \lq\lq tangled\rq\rq\ type theories; the construction
+of $\om$-models of predicative NF (and more)}}, J. Symbolic Logic
+\textbf{60} (1995), 178--190, especially \S5.
+
+\bibitem{henkin}
+L. Henkin, \href{https://doi.org/10.2307/2267044}{\emph{The completeness
+of the first-order functional calculus}}, J. Symbolic Logic
+\textbf{14} (1949), 159--166.
+
+\bibitem{godel}
+K. G\"odel, \href{https://doi.org/10.1073/pnas.24.12.556}{\emph{The consistency of
+the axiom of choice and of the generalized continuum-hypothesis}},
+Proc. Natl. Acad. Sci. USA \textbf{24} (1938), 556--557.
+
+\bibitem{jech}
+T. Jech, \href{https://doi.org/10.1007/3-540-44761-X}{\emph{Set Theory}},
+third millennium edition, revised and expanded, Springer, 2003.
+See Chs.~3 and 7 for cardinals and ultrafilters, Ch.~13, p.~193, for
+$L(A)$, and Chs.~14--15 for forcing.
+
+\bibitem{cohen}
+P. J. Cohen, \href{https://doi.org/10.1073/pnas.50.6.1143}{\emph{The
+independence of the continuum hypothesis}} and
+\href{https://doi.org/10.1073/pnas.51.1.105}{\emph{The independence of the
+continuum hypothesis, II}}, Proc. Natl. Acad. Sci. USA
+\textbf{50} (1963), 1143--1148, and \textbf{51} (1964), 105--110.
+
+\bibitem{hs}
+J. D. Hamkins and D. E. Seabold,
+\href{https://arxiv.org/abs/1206.6075}{\emph{Well-founded Boolean ultrapowers as
+large cardinal embeddings}}, arXiv:1206.6075 (2012), \S2.
+For the Boolean-valued formulation of generic quotients.
+
+\bibitem{blass}
+A. Blass, \href{https://doi.org/10.1016/0168-0072(88)90027-9}{\emph{Selective ultrafilters
+and homogeneity}}, Ann. Pure Appl. Logic \textbf{38} (1988), 215--255, Theorem~9.
+
+\bibitem{tree}
+M. Goldstern, J. Kellner, S. Shelah and W. Wohofsky,
+\href{https://doi.org/10.1090/S0002-9947-2013-05783-2}{\emph{Borel conjecture and dual Borel
+conjecture}}, Trans. Amer. Math. Soc. \textbf{366} (2014), 245--307,
+Lemma~1.10.
+
+\bibitem{karagila}
+A. Karagila, \href{https://doi.org/10.1017/jsl.2018.73}{\emph{Iterating symmetric
+extensions}}, J. Symbolic Logic \textbf{84} (2019), 123--159.
+Background on symmetry and supports.
+
+\bibitem{los}
+J. \L o\'s, \href{https://doi.org/10.1016/S0049-237X(09)70306-4}{\emph{Quelques remarques,
+th\'eor\`emes et probl\`emes sur les classes d\'efinissables d'alg\`ebres}},
+in \emph{Mathematical Interpretation of Formal Systems},
+North-Holland, 1955, 98--113.
+
+\bibitem{ck}
+C. C. Chang and H. J. Keisler,
+\href{https://books.google.com/books?vid=ISBN0444880542}{\emph{Model Theory}},
+3rd ed., Studies in Logic and the Foundations of Mathematics 73,
+North-Holland, 1990.
+
+\bibitem{lean}
+L. de Moura and S. Ullrich,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{\emph{The Lean 4 theorem prover and
+programming language}}, in \emph{Automated Deduction---CADE 28},
+Lecture Notes in Computer Science 12699, Springer, 2021, 625--635.
+
+\bibitem{mathlib}
+The mathlib Community,
+\href{https://doi.org/10.1145/3372885.3373824}{\emph{The Lean mathematical library}},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs}, ACM, 2020, 367--381.
+
+\bibitem{lean4lean}
+M. Carneiro, \href{https://arxiv.org/abs/2403.14064}{\emph{Lean4Lean:
+Verifying a Typechecker for Lean, in Lean}}, arXiv:2403.14064 (2024).
+
+\bibitem{annotated}
+\href{\repo/blob/66574413304b72020787e3d181f0e94730d3b143/paper/FINAL-DRAFTS-AUDITED/boffa-zf-concise.pdf}{\emph{A Power-Set Shift on Scott Cardinals: Boffa's Question over ZF}},
+annotated exposition, Appendix~A, p.~11. See also the
+\href{\repo/blob/66574413304b72020787e3d181f0e94730d3b143/paper/boffaauto.pdf}{earlier account of the Lean formalization}.
+\end{thebibliography}
+\endgroup
+\end{document}
